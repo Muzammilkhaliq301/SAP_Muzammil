@@ -1,0 +1,14 @@
+# Captured source pages (large cache, not needed to run the app)
+**/saved-pages/
+
+# Dependencies and build output
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+
+# Environment and local files
+.env*
+*.pem
+.DS_Store
+*.tsbuildinfo
