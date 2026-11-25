@@ -147,7 +147,9 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   // would duplicate them and change the captured layout. This applies to the
   // community home and to every captured /t5/ community page.
   const isCommunityPage =
-    pathname.replace(/\/$/, "") === "/community" || pathname.startsWith("/t5/");
+    pathname.replace(/\/$/, "") === "/community" ||
+    pathname.startsWith("/community/") ||
+    pathname.startsWith("/t5/");
   const [query, setQuery] = useState("");
   const [countryBannerVisible, setCountryBannerVisible] = useState(true);
 

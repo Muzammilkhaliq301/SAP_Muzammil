@@ -1131,6 +1131,10 @@
     "title": "SAP Community",
     "description": "Official SAP Community. Search questions and answers, read the latest blog posts and curated content, connect with experts, and improve your SAP skills."
   },
+  "community/events/event-organizer": {
+    "title": "Become an Event Organizer | SAP Community",
+    "description": "Learn what it takes to be an SAP Community event organizer, discover the benefits of this role, and find out how to apply."
+  },
   "contact": {
     "title": "Connect with SAP",
     "description": "Whether you’re considering SAP or just want more information, fill out the form and we’ll connect you with the right team."
@@ -5639,6 +5643,10 @@
     "title": "All SAP Managed Tags | SAP Community",
     "description": "Check out the comprehensive A-Z list of SAP managed tags, our curated vocabulary to help you categorize and enhance your content creation in SAP Community."
   },
+  "t5/application-lifecycle-management/eb-p/alm-events": {
+    "title": "Application Lifecycle Management Events | SAP Community",
+    "description": "Discover global ALM events hosted by SAP. Join us on-site or virtually to learn everything you need to know about SAP Cloud ALM and SAP Focused Run."
+  },
   "t5/archived-content/ct-p/archive": {
     "title": "Archived Content - SAP Community",
     "description": "Archived content in SAP Community."
@@ -5651,9 +5659,17 @@
     "title": "CRM and Customer Experience | SAP Community",
     "description": "Ask questions and find answers about SAP CRM and Customer Experience software in the Q&A. Share knowledge and gain insights from community members and SAP in the Blog"
   },
+  "t5/devtoberfest/eb-p/devtoberfest-events": {
+    "title": "Devtoberfest Events | SAP Community",
+    "description": "Find out what's happening, and when, in the Devtoberfest schedule – don't miss out!"
+  },
   "t5/enterprise-resource-planning/ct-p/erp": {
     "title": "Enterprise Resource Planning | SAP Community",
     "description": "Ask questions and find answers about SAP S/4HANA, SAP S/4HANA Cloud, SAP ERP, SAP SME solutions, and Enterprise Resource Planning (ERP) software in the Q&A. Share"
+  },
+  "t5/events/ct-p/events": {
+    "title": "SAP Events | SAP Community",
+    "description": "If you have a Community event to list please email community@sap.com"
   },
   "t5/financial-management/ct-p/financial-management": {
     "title": "Financial Management | SAP Community",
@@ -5663,6 +5679,10 @@
     "title": "Human Capital Management | SAP Community",
     "description": "Unlock the power of the SAP HCM Community: connect with peers and experts to get real-world answers, discover best practices, and stay ahead with insights on SAP"
   },
+  "t5/industries/eb-p/industries": {
+    "title": "Industries - SAP Community",
+    "description": ""
+  },
   "t5/product-lifecycle-management/ct-p/plm": {
     "title": "Product Lifecycle Management | SAP Community",
     "description": "Ask questions and find answers about SAP solutions for product lifecycle management in the Q&A. Share knowledge and gain insights from community members and SAP in the"
@@ -5670,6 +5690,18 @@
   "t5/questions-about-sap-websites/qa-p/website-questions": {
     "title": "Questions about SAP Websites | SAP Community",
     "description": "Having trouble using the community or other SAP Websites? Ask questions for technical support with your account, moderation issues, or other general inquiries."
+  },
+  "t5/sap-codejam/eb-p/codejam-events": {
+    "title": "SAP CodeJam | SAP Community",
+    "description": "Developer focused, hands-on SAP events"
+  },
+  "t5/sap-community/eb-p/community-events": {
+    "title": "SAP Community Events | SAP Community",
+    "description": "SAP Community and Developer events"
+  },
+  "t5/sap-successfactors/eb-p/successfactorsevents": {
+    "title": "SAP SuccessFactors Events | SAP Community",
+    "description": "Join us for upcoming events, where we’ll explore the latest innovations, share customer success stories, and provide insights to help you maximize the value of your HCM"
   },
   "t5/spend-management/ct-p/spend-management": {
     "title": "Spend Management | SAP Community",
@@ -5682,6 +5714,10 @@
   "t5/technology/ct-p/technology": {
     "title": "Technology | SAP Community",
     "description": "Ask questions and find answers about SAP Technology topics in the Q&A. Share knowledge and gain insights from community members and SAP in the Blog Posts by Members and"
+  },
+  "t5/user-groups/eb-p/user-groups": {
+    "title": "User Groups | SAP Community",
+    "description": "Learning sessions for SAP User Groups"
   },
   "taiwan": {
     "title": "SAP 台灣 | 全球 ERP 系統與企業管理解決方案領導者",
