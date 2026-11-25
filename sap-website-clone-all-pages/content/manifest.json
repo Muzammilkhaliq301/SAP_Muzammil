@@ -1135,6 +1135,14 @@
     "title": "Become an Event Organizer | SAP Community",
     "description": "Learn what it takes to be an SAP Community event organizer, discover the benefits of this role, and find out how to apply."
   },
+  "community/help/legal-resources": {
+    "title": "Legal Resources",
+    "description": ""
+  },
+  "community/help/resources": {
+    "title": "SAP Community Resources",
+    "description": "Explore SAP Community resources, including exclusive partner groups, helpful how-to videos, rules of engagement, points of contact, privacy FAQs, and DSA."
+  },
   "contact": {
     "title": "Connect with SAP",
     "description": "Whether you’re considering SAP or just want more information, fill out the form and we’ll connect you with the right team."
@@ -5675,6 +5683,10 @@
     "title": "Financial Management | SAP Community",
     "description": "Ask questions and find answers about SAP Financial Management in the Q&A. Share knowledge and gain insights from community members and SAP in the Blog Posts by Members"
   },
+  "t5/help/faqpage": {
+    "title": "Help - SAP Community",
+    "description": "Official SAP Community. Search questions and answers, read the latest blog posts and curated content, connect with experts, and improve your SAP skills."
+  },
   "t5/human-capital-management/ct-p/hcm": {
     "title": "Human Capital Management | SAP Community",
     "description": "Unlock the power of the SAP HCM Community: connect with peers and experts to get real-world answers, discover best practices, and stay ahead with insights on SAP"
@@ -5718,6 +5730,14 @@
   "t5/user-groups/eb-p/user-groups": {
     "title": "User Groups | SAP Community",
     "description": "Learning sessions for SAP User Groups"
+  },
+  "t5/welcome-corner/gh-p/welcome-corner": {
+    "title": "Welcome Corner - SAP Community",
+    "description": "Who is SAP Community? Join the Welcome Corner to introduce yourself, make connections with like-minded community members, enjoy lively discussions, and more!"
+  },
+  "t5/what-s-new/bg-p/whats-new": {
+    "title": "What's New | SAP Community",
+    "description": "Stay informed about the latest in SAP Community. Explore new developments, strategy updates, and program announcements shaping the future of our community."
   },
   "taiwan": {
     "title": "SAP 台灣 | 全球 ERP 系統與企業管理解決方案領導者",

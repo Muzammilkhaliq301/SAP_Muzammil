@@ -397,6 +397,11 @@ a.masthead-menu-title:hover { color: #0057d2; text-decoration: none; }
 .page-community :is(h1, h2, h3, h4, h5, h6) { color: inherit; }
 .page-community img { display: inline; }
 
+/* Resource pages render their H1 in black on pages.community.sap.com. */
+.page-community-events-event-organizer h1,
+.page-community-help-resources h1,
+.page-community-help-legal-resources h1 { color: #000; }
+
 /* pages.community.sap.com resource pages use hydrated UDEX web components.
    The captured DOM keeps their light-content, but the live stylesheet hides
    undefined custom elements. Restore the captured breadcrumb and Requirements/
