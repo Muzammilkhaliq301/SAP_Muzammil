@@ -144,8 +144,10 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   const { account } = useAuth();
   const pathname = usePathname();
   // community.sap.com owns its own masthead and footer; the local SAP shell
-  // would duplicate them and change the captured layout.
-  const isCommunityPage = pathname.replace(/\/$/, "") === "/community";
+  // would duplicate them and change the captured layout. This applies to the
+  // community home and to every captured /t5/ community page.
+  const isCommunityPage =
+    pathname.replace(/\/$/, "") === "/community" || pathname.startsWith("/t5/");
   const [query, setQuery] = useState("");
   const [countryBannerVisible, setCountryBannerVisible] = useState(true);
 

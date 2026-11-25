@@ -5631,6 +5631,58 @@
     "title": "SAP Schweiz | Software, Geschäftsanwendungen & Tech",
     "description": "Werden Sie dank der besten Cloud-, Plattform- und Nachhaltigkeitslösungen von SAP zu einem intelligenten Unternehmen – unabhängig von Branche und Größe."
   },
+  "t5/all-sap-community-blogs/ct-p/all-blogs": {
+    "title": "All SAP Community Blogs | SAP Community",
+    "description": "Discover a wealth of SAP expertise! Explore diverse perspectives from SAP Community members and employees on technology, industry insights, and SAP innovations."
+  },
+  "t5/all-sap-managed-tags/ct-p/managed-tags": {
+    "title": "All SAP Managed Tags | SAP Community",
+    "description": "Check out the comprehensive A-Z list of SAP managed tags, our curated vocabulary to help you categorize and enhance your content creation in SAP Community."
+  },
+  "t5/archived-content/ct-p/archive": {
+    "title": "Archived Content - SAP Community",
+    "description": "Archived content in SAP Community."
+  },
+  "t5/blogs-about-sap-websites/bg-p/website-blog": {
+    "title": "Blog Posts about SAP Websites | SAP Community",
+    "description": "Stay up to date on essential SAP websites with the latest offerings and news about SAP for Me, SAP Help Portal, SAP Support Portal, and other properties."
+  },
+  "t5/crm-and-customer-experience/ct-p/crm": {
+    "title": "CRM and Customer Experience | SAP Community",
+    "description": "Ask questions and find answers about SAP CRM and Customer Experience software in the Q&A. Share knowledge and gain insights from community members and SAP in the Blog"
+  },
+  "t5/enterprise-resource-planning/ct-p/erp": {
+    "title": "Enterprise Resource Planning | SAP Community",
+    "description": "Ask questions and find answers about SAP S/4HANA, SAP S/4HANA Cloud, SAP ERP, SAP SME solutions, and Enterprise Resource Planning (ERP) software in the Q&A. Share"
+  },
+  "t5/financial-management/ct-p/financial-management": {
+    "title": "Financial Management | SAP Community",
+    "description": "Ask questions and find answers about SAP Financial Management in the Q&A. Share knowledge and gain insights from community members and SAP in the Blog Posts by Members"
+  },
+  "t5/human-capital-management/ct-p/hcm": {
+    "title": "Human Capital Management | SAP Community",
+    "description": "Unlock the power of the SAP HCM Community: connect with peers and experts to get real-world answers, discover best practices, and stay ahead with insights on SAP"
+  },
+  "t5/product-lifecycle-management/ct-p/plm": {
+    "title": "Product Lifecycle Management | SAP Community",
+    "description": "Ask questions and find answers about SAP solutions for product lifecycle management in the Q&A. Share knowledge and gain insights from community members and SAP in the"
+  },
+  "t5/questions-about-sap-websites/qa-p/website-questions": {
+    "title": "Questions about SAP Websites | SAP Community",
+    "description": "Having trouble using the community or other SAP Websites? Ask questions for technical support with your account, moderation issues, or other general inquiries."
+  },
+  "t5/spend-management/ct-p/spend-management": {
+    "title": "Spend Management | SAP Community",
+    "description": "Ask questions and find answers about SAP Ariba, SAP Fieldglass, SAP Concur solutions and Spend Management software in the Q&A. Share knowledge and gain insights from"
+  },
+  "t5/supply-chain-management/ct-p/scm": {
+    "title": "Supply Chain Management | SAP Community",
+    "description": "Ask questions and find answers about SAP Supply Chain Management in the Q&A. Share knowledge and gain insights from community members and SAP in the Blog Posts by"
+  },
+  "t5/technology/ct-p/technology": {
+    "title": "Technology | SAP Community",
+    "description": "Ask questions and find answers about SAP Technology topics in the Q&A. Share knowledge and gain insights from community members and SAP in the Blog Posts by Members and"
+  },
   "taiwan": {
     "title": "SAP 台灣 | 全球 ERP 系統與企業管理解決方案領導者",
     "description": "探索 SAP 領先市場的軟體與技術。無論您的所屬產業或規模大小，都能運用雲端最佳的平台與永續經營解決方案，成為智慧永續企業。"
