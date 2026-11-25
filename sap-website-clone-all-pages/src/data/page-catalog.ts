@@ -285,7 +285,7 @@ export const PAGE_CATALOG: PageCatalogItem[] = [
   ["Build a Future at SAP", "/careers", "Work on technology that helps the world run better, while building a career that grows with you."],
   ["Программные продукты для компаний | Программное обеспечение", "/central-asia-caucasus", "Откройте для себя лидирующие на рынке программные решения и технологии SAP. Станьте интеллектуальным и экологичным предприятием, используя лучшие облачные решения и платформы для у"],
   ["SAP中国官网（思爱普） - ERP系统与企业管理解决方案提供商", "/china", "SAP植根中国三十年，提供ERP、CRM、人力资源管理、数字化供应链、业务技术云平台、支出管理等解决方案。无论你的企业来自哪个行业、规模如何，SAP 都能为你提供卓越的云软件、数字化管理平台和可持续发展解决方案，助你转型成为新型中国企业。"],
-  ["SAP Community | Blogs, Q&A, and User Groups", "/community", "Connect with SAP experts, ask questions, read blogs, and join user groups."],
+  ["SAP Community", "/community", "Official SAP Community. Search questions and answers, read the latest blog posts and curated content, connect with experts, and improve your SAP skills."],
   ["Connect with SAP", "/contact", "Whether you’re considering SAP or just want more information, fill out the form and we’ll connect you with the right team."],
   ["SAP Software Solutions | Business Applications and Technology", "/content/s4m/help/access", "Explore market-leading software and technology from SAP. Become an intelligent, sustainable enterprise with the best in cloud, platform, and sustainability solutions – no matter yo"],
   ["SAP Software Solutions | Business Applications and Technology", "/content/s4m/help/finance/faq", "Explore market-leading software and technology from SAP. Become an intelligent, sustainable enterprise with the best in cloud, platform, and sustainability solutions – no matter yo"],

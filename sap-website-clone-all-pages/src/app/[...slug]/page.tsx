@@ -7,6 +7,10 @@ type Props = {
   params: Promise<{ slug: string[] }>;
 };
 
+// Page bodies are read from disk on demand, so these routes intentionally
+// block instead of being validated as instant navigations.
+export const instant = false;
+
 export function generateStaticParams() {
   return pageKeys
     .filter((key) => key !== "index")

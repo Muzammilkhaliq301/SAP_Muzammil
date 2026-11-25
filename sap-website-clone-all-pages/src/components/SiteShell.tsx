@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { MOBILE_NAV, SEARCH_INDEX } from "@/data/navigation";
 import {
@@ -141,6 +142,10 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   const [authOpen, setAuthOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const { account } = useAuth();
+  const pathname = usePathname();
+  // community.sap.com owns its own masthead and footer; the local SAP shell
+  // would duplicate them and change the captured layout.
+  const isCommunityPage = pathname.replace(/\/$/, "") === "/community";
   const [query, setQuery] = useState("");
   const [countryBannerVisible, setCountryBannerVisible] = useState(true);
 
@@ -199,6 +204,26 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         popover.classList.toggle("open", open);
         button.setAttribute("aria-expanded", String(open));
       });
+
+      // The captured SAP Community masthead uses the live site's JavaScript
+      // to toggle its mega menus. Reapply the same "is-open" class locally.
+      const communityMenuLink = target.closest<HTMLElement>(
+        ".custom-local-header li.has-submenu > a"
+      );
+      if (communityMenuLink) {
+        event.preventDefault();
+        const item = communityMenuLink.parentElement;
+        const open = item ? !item.classList.contains("is-open") : false;
+        document
+          .querySelectorAll<HTMLElement>(".custom-local-header li.has-submenu.is-open")
+          .forEach((el) => el.classList.remove("is-open"));
+        item?.classList.toggle("is-open", open);
+      }
+      document
+        .querySelectorAll<HTMLElement>(".custom-local-header li.has-submenu")
+        .forEach((item) => {
+          if (!item.contains(target)) item.classList.remove("is-open");
+        });
 
       // SAP "How is your experience with this page?" rating: nothing is sent
       // anywhere in the clone; acknowledge the vote in place.
@@ -297,6 +322,10 @@ export default function SiteShell({ children }: { children: ReactNode }) {
       document.removeEventListener("input", onInput);
     };
   }, []);
+
+  if (isCommunityPage) {
+    return <main id="main">{children}</main>;
+  }
 
   return (
     <>

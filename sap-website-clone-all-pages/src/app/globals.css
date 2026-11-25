@@ -392,6 +392,11 @@ a.masthead-menu-title:hover { color: #0057d2; text-decoration: none; }
 .captured-page :is(h1, h2, h3, h4, h5, h6),
 .sap-footer :is(h1, h2, h3, h4, h5, h6) { letter-spacing: normal; }
 
+/* The community page loads community.sap.com's own stylesheet. Undo the
+   local base rules that would otherwise leak into its captured markup. */
+.page-community :is(h1, h2, h3, h4, h5, h6) { color: inherit; }
+.page-community img { display: inline; }
+
 /* Footer columns become accordions below 980px, as on sap.com: the desktop
    title is swapped for SAP's opener button and the link list collapses. */
 .footer-mobile-opener { display: none !important; }
