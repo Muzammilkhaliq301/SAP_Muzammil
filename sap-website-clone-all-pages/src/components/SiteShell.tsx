@@ -4,7 +4,12 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { MOBILE_NAV, SEARCH_INDEX } from "@/data/navigation";
-import { MASTHEAD_MENUS, type MenuColumn } from "@/data/masthead-menu";
+import {
+  EXPLORE_SAP_MENU,
+  MASTHEAD_MENUS,
+  type MastheadMenu,
+  type MenuColumn,
+} from "@/data/masthead-menu";
 import { SITE_FOOTER_HTML } from "@/data/site-footer";
 import LoginDialog from "@/components/LoginDialog";
 import ProfileMenu from "@/components/ProfileMenu";
@@ -39,6 +44,70 @@ function MenuAnchor({
   );
 }
 
+function MastheadMenuPanel({
+  menu,
+  onLinkClick,
+}: {
+  menu: MastheadMenu;
+  onLinkClick: () => void;
+}) {
+  return (
+    <div
+      className={`masthead-menu masthead-menu-${menu.layout}`}
+      onClick={(event) => {
+        if ((event.target as HTMLElement).closest("a")) onLinkClick();
+      }}
+    >
+      <div
+        className="masthead-menu-grid"
+        style={{ ["--menu-cols" as string]: String(menuColumnCount(menu.columns)) }}
+      >
+        {menu.title && <p className="masthead-menu-heading">{menu.title}</p>}
+        {menu.columns.map((column, index) => (
+          <div
+            key={column.title ?? index}
+            className="masthead-menu-column"
+            style={column.row ? { gridRow: column.row + 1 } : undefined}
+          >
+            {column.title &&
+              (column.titleHref ? (
+                <MenuAnchor className="masthead-menu-title" href={column.titleHref}>
+                  <span>{column.title}</span>
+                  <span className="masthead-menu-chevron" aria-hidden="true" />
+                </MenuAnchor>
+              ) : (
+                <span className="masthead-menu-title masthead-menu-title-plain">
+                  {column.title}
+                </span>
+              ))}
+            <ul className="masthead-menu-list">
+              {column.groups.map((group, groupIndex) => (
+                <li key={group.label ?? groupIndex}>
+                  {group.label && (
+                    <span className="masthead-menu-group">{group.label}</span>
+                  )}
+                  <ul className={group.label ? "masthead-menu-grouped" : undefined}>
+                    {group.links.map((link) => (
+                      <li key={link.label}>
+                        <MenuAnchor className="masthead-menu-link" href={link.href}>
+                          {link.label}
+                          {link.external && (
+                            <span className="masthead-menu-external" aria-hidden="true" />
+                          )}
+                        </MenuAnchor>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // Masthead icons use SAP's own UI5 16x16 icon paths (filled), as on sap.com.
 const ICONS = {
   search:
@@ -66,6 +135,7 @@ function Icon({ name }: { name: IconName }) {
 
 export default function SiteShell({ children }: { children: ReactNode }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [exploreOpen, setExploreOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -86,6 +156,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpenMenu(null);
+        setExploreOpen(false);
         setMobileOpen(false);
         setSearchOpen(false);
         setAuthOpen(false);
@@ -99,6 +170,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     const onDocClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
       if (!target.closest(".nav-item")) setOpenMenu(null);
+      if (!target.closest(".explore-wrap")) setExploreOpen(false);
       if (!target.closest(".profile-wrap")) setProfileOpen(false);
     };
 
@@ -249,6 +321,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
                     aria-expanded={open}
                     onClick={(event) => {
                       event.stopPropagation();
+                      setExploreOpen(false);
                       setOpenMenu(open ? null : menu.label);
                     }}
                   >
@@ -256,61 +329,10 @@ export default function SiteShell({ children }: { children: ReactNode }) {
                   </button>
 
                   {open && (
-                    <div
-                      className={`masthead-menu masthead-menu-${menu.layout}`}
-                      onClick={(event) => {
-                        if ((event.target as HTMLElement).closest("a")) setOpenMenu(null);
-                      }}
-                    >
-                      <div
-                        className="masthead-menu-grid"
-                        style={{ ["--menu-cols" as string]: String(menuColumnCount(menu.columns)) }}
-                      >
-                        {menu.columns.map((column, index) => (
-                          <div
-                            key={column.title ?? index}
-                            className="masthead-menu-column"
-                            style={column.row ? { gridRow: column.row + 1 } : undefined}
-                          >
-                            {column.title &&
-                              (column.titleHref ? (
-                                <MenuAnchor
-                                  className="masthead-menu-title"
-                                  href={column.titleHref}
-                                >
-                                  <span>{column.title}</span>
-                                  <span className="masthead-menu-chevron" aria-hidden="true" />
-                                </MenuAnchor>
-                              ) : (
-                                <span className="masthead-menu-title masthead-menu-title-plain">
-                                  {column.title}
-                                </span>
-                              ))}
-                            <ul className="masthead-menu-list">
-                              {column.groups.map((group, groupIndex) => (
-                                <li key={group.label ?? groupIndex}>
-                                  {group.label && (
-                                    <span className="masthead-menu-group">{group.label}</span>
-                                  )}
-                                  <ul className={group.label ? "masthead-menu-grouped" : undefined}>
-                                    {group.links.map((link) => (
-                                      <li key={link.label}>
-                                        <MenuAnchor className="masthead-menu-link" href={link.href}>
-                                          {link.label}
-                                          {link.external && (
-                                            <span className="masthead-menu-external" aria-hidden="true" />
-                                          )}
-                                        </MenuAnchor>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                    <MastheadMenuPanel
+                      menu={menu}
+                      onLinkClick={() => setOpenMenu(null)}
+                    />
                   )}
                 </div>
               );
@@ -318,9 +340,26 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="masthead-actions">
-            <Link className="masthead-text hide-md" href="/all-pages">
-              Explore SAP
-            </Link>
+            <div className="explore-wrap hide-md">
+              <button
+                type="button"
+                className="masthead-text explore-btn"
+                aria-expanded={exploreOpen}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setOpenMenu(null);
+                  setExploreOpen((value) => !value);
+                }}
+              >
+                Explore SAP
+              </button>
+              {exploreOpen && (
+                <MastheadMenuPanel
+                  menu={EXPLORE_SAP_MENU}
+                  onLinkClick={() => setExploreOpen(false)}
+                />
+              )}
+            </div>
             <button
               type="button"
               id="searchOpen"

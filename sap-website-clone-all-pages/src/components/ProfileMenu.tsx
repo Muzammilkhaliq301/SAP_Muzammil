@@ -18,7 +18,7 @@ const ACCOUNT_LINKS = [
 
 const PRODUCT_LINKS = [
   { label: "SAP Ariba", href: "/product-login/ariba" },
-  { label: "SAP concur", href: "/product-login/concur" },
+  { label: "SAP Concur", href: "/product-login/concur" },
   { label: "SAP Fieldglass", href: "/product-login/fieldglass" },
   { label: "SAP SuccessFactors", href: "/product-login/successfactors" },
 ];

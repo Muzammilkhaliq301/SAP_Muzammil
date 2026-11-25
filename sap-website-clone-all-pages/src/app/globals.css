@@ -125,6 +125,17 @@ ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
   font-size: 14px; font-weight: 400; color: #223548; white-space: nowrap; text-decoration: none;
 }
 .masthead-actions .masthead-text:hover { color: #0057d2; text-decoration: none; }
+.explore-wrap { position: relative; }
+.masthead-actions .explore-btn {
+  appearance: none; background: none; border: 0; cursor: pointer;
+}
+.explore-wrap .masthead-menu-dropdown {
+  left: auto; right: 0; top: 60px; padding: 24px 24px 32px;
+}
+.masthead-menu-heading {
+  grid-column: 1 / -1; margin: 0 0 16px 8px;
+  font-size: 14px; font-weight: 500; color: #000;
+}
 .masthead-icon {
   appearance: none; display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;

@@ -5,7 +5,12 @@
 export type MenuLink = { label: string; href: string; external?: boolean };
 export type MenuGroup = { label?: string; links: MenuLink[] };
 export type MenuColumn = { title?: string; titleHref?: string; row?: number; groups: MenuGroup[] };
-export type MastheadMenu = { label: string; layout: "mega" | "dropdown"; columns: MenuColumn[] };
+export type MastheadMenu = {
+  label: string;
+  layout: "mega" | "dropdown";
+  title?: string;
+  columns: MenuColumn[];
+};
 
 export const MASTHEAD_MENUS: MastheadMenu[] = [
   {
@@ -619,3 +624,100 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
     ]
   }
 ];
+
+// Utility dropdown opened by "Explore SAP" in the live sap.com/mena masthead.
+export const EXPLORE_SAP_MENU: MastheadMenu = {
+  label: "Explore SAP",
+  layout: "dropdown",
+  title: "Explore all areas of SAP",
+  columns: [
+    {
+      title: "Products",
+      titleHref: "/products",
+      groups: [
+        {
+          links: [
+            { label: "Products", href: "/products" },
+            { label: "Autonomous Enterprise", href: "/products/business-suite" },
+            { label: "Artificial intelligence", href: "/products/artificial-intelligence" },
+            { label: "Data and analytics", href: "/products/data-cloud" },
+            { label: "Autonomous Suite", href: "/products/business-applications" },
+            { label: "AI platform", href: "/products/ai-platform" },
+            {
+              label: "Transformation management",
+              href: "/products/business-transformation-management",
+            },
+            { label: "Midsize business solutions", href: "/products/erp/grow" },
+            { label: "Financial management", href: "/products/financial-management" },
+            { label: "Spend management", href: "/products/spend-management" },
+            { label: "Supply chain management", href: "/products/scm" },
+            { label: "Human capital management", href: "/products/hcm" },
+            { label: "Customer experience", href: "/products/crm" },
+            { label: "Enterprise resource planning", href: "/products/erp" },
+            { label: "Business network", href: "/products/business-network" },
+            { label: "Sustainability management", href: "/products/sustainability" },
+            {
+              label: "SAP Store",
+              href: "https://www.sap.com/mena/store.html",
+              external: true,
+            },
+            {
+              label: "Try SAP",
+              href: "https://www.sap.com/mena/products/try-sap.html",
+              external: true,
+            },
+            { label: "View all industries", href: "/industries" },
+            { label: "Partners", href: "/partners" },
+            { label: "Services", href: "/services-support" },
+          ],
+        },
+      ],
+    },
+    {
+      title: "Learning and support",
+      groups: [
+        {
+          links: [
+            {
+              label: "Learning and certification",
+              href: "https://learning.sap.com",
+              external: true,
+            },
+            { label: "Support", href: "https://support.sap.com", external: true },
+            { label: "Documentation", href: "https://help.sap.com", external: true },
+            {
+              label: "Community",
+              href: "https://community.sap.com/",
+              external: true,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: "About",
+      groups: [
+        {
+          links: [
+            { label: "Company information", href: "/about/company" },
+            {
+              label: "Careers",
+              href: "https://jobs.sap.com/?utm_source=CareerSite&utm_campaign=CorpSite_HD",
+              external: true,
+            },
+            { label: "Customer stories", href: "/about/customer-stories" },
+            { label: "Ethics and compliance", href: "/about/ethics-and-compliance" },
+            { label: "Events", href: "/events" },
+            {
+              label: "Investor Relations",
+              href: "https://www.sap.com/investors/en.html",
+              external: true,
+            },
+            { label: "News center", href: "https://news.sap.com/mena/", external: true },
+            { label: "SAP Trust Center", href: "/about/trust-center" },
+          ],
+        },
+      ],
+    },
+  ],
+};
