@@ -77,6 +77,16 @@ export default function SignInForm({
         Don&apos;t have a SAP ID? <Link href={registerHref}>Register</Link>
       </p>
 
+      <p className="sap-signin-forgot">
+        <Link
+          href={`/forgot-password?email=${encodeURIComponent(email)}&next=${encodeURIComponent(
+            safeNext(next)
+          )}`}
+        >
+          Forgot your password?
+        </Link>
+      </p>
+
       <div className="sap-signin-footer">
         <a href="https://www.sap.com/about/legal/privacy.html">Privacy Policy</a>
         <a href="https://www.sap.com/about/legal/terms.html">Terms of Use</a>

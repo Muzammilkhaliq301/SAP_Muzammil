@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import AccountForm from "@/components/AccountForm";
 import { useAuth } from "@/components/AuthProvider";
 import { getAccountPage, type AccountPageKey } from "@/data/account-pages";
 import type { SapAccount } from "@/lib/auth";
@@ -10,6 +11,8 @@ import type { SapAccount } from "@/lib/auth";
 function fill(template: string, account: SapAccount) {
   return template
     .replaceAll("{name}", account.displayName)
+    .replaceAll("{firstName}", account.firstName)
+    .replaceAll("{lastName}", account.lastName)
     .replaceAll("{email}", account.email)
     .replaceAll("{company}", account.company)
     .replaceAll("{country}", account.country)
@@ -55,6 +58,15 @@ export default function AccountPageContent({
     for (const section of page.sections) {
       for (const preference of section.preferences ?? []) {
         initial[preference.label] = Boolean(preference.defaultOn);
+      }
+    }
+    return initial;
+  });
+  const [choiceValues, setChoiceValues] = useState<Record<string, string>>(() => {
+    const initial: Record<string, string> = {};
+    for (const section of page.sections) {
+      for (const choice of section.choices ?? []) {
+        initial[choice.label] = choice.defaultValue ?? choice.options[0] ?? "";
       }
     }
     return initial;
@@ -179,8 +191,59 @@ export default function AccountPageContent({
               ))}
             </div>
           )}
+
+          {section.choices && (
+            <div className="account-panel account-choices">
+              {section.choices.map((choice) => (
+                <fieldset className="account-choice" key={choice.label}>
+                  <legend>{choice.label}</legend>
+                  <div className="account-choice-options">
+                    {choice.options.map((option) => (
+                      <label key={option}>
+                        <input
+                          type="radio"
+                          name={`choice-${choice.label}`}
+                          value={option}
+                          checked={(choiceValues[choice.label] ?? "") === option}
+                          onChange={() =>
+                            setChoiceValues((current) => ({
+                              ...current,
+                              [choice.label]: option,
+                            }))
+                          }
+                        />
+                        <span>{option}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
+              <div className="account-form-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setProductDone(true)}
+                >
+                  Save
+                </button>
+              </div>
+              {productDone && (
+                <p className="account-success" role="status">
+                  Your preferences have been saved.
+                </p>
+              )}
+            </div>
+          )}
         </section>
       ))}
+
+      {page.form && (
+        <section className="account-section">
+          <div className="account-panel">
+            <AccountForm variant={page.form} />
+          </div>
+        </section>
+      )}
 
       {page.product && (
         <section className="account-section">

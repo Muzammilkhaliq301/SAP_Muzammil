@@ -8,6 +8,25 @@ export type AccountCard = {
   badge?: string;
 };
 
+export type AccountChoice = {
+  label: string;
+  options: string[];
+  defaultValue?: string;
+};
+
+export type AccountFormVariant =
+  | "interests"
+  | "personal"
+  | "company"
+  | "contact"
+  | "password"
+  | "mfa"
+  | "certificates"
+  | "sessions"
+  | "tokens"
+  | "data"
+  | "social";
+
 export type AccountSection = {
   title: string;
   description?: string;
@@ -16,6 +35,7 @@ export type AccountSection = {
   table?: { headers: string[]; rows: string[][] };
   messages?: { subject: string; from: string; date: string; unread?: boolean }[];
   preferences?: { label: string; description: string; defaultOn?: boolean }[];
+  choices?: AccountChoice[];
 };
 
 export type AccountPageConfig = {
@@ -24,96 +44,103 @@ export type AccountPageConfig = {
   subtitle: string;
   sections: AccountSection[];
   product?: { label: string; placeholder: string; help: string };
+  form?: AccountFormVariant;
 };
 
 export const ACCOUNT_PAGES = {
   dashboard: {
-    eyebrow: "My SAP",
-    title: "Welcome back, {name}",
+    eyebrow: "SAP.com Dashboard",
+    title: "Welcome to your dashboard",
     subtitle:
-      "Manage your SAP account, trials, learning, orders and product logins in one place.",
+      "Access your demos, trials, events, newsletters, courses, and tutorials all in one place. The content below is based on your selected interests. Want to make changes?",
     sections: [
       {
-        title: "Your account",
-        description: "Keep your details and communication preferences up to date.",
+        title: "Selected interests",
+        description: "The content below is based on your selected interests.",
         cards: [
           {
-            title: "Account and activity",
-            description: "Review your profile, sign-ins and recent SAP activity.",
-            href: "/account",
-            action: "Open",
-          },
-          {
-            title: "Manage my E-mail preferences",
-            description: "Choose which SAP news, events and updates you receive.",
-            href: "/account/email-preferences",
-            action: "Manage",
+            title: "Product",
+            description: "SAP S/4HANA Cloud",
+            href: "/dashboard/interests",
+            action: "Select your interests",
           },
         ],
       },
       {
-        title: "Get started",
+        title: "Your dashboard",
         cards: [
           {
-            title: "trials",
-            description: "Explore SAP software with free, no-commitment trials.",
-            href: "/trials",
-            action: "Explore",
+            title: "What's new?",
+            description: "99+ since the last login",
+            href: "/dashboard/what-is-new",
+            action: "View all new content",
+            badge: "99+",
           },
           {
-            title: "Learning",
-            description: "Build skills with guided courses, missions and tutorials.",
-            href: "/learning",
-            action: "Learn",
+            title: "Demos",
+            description: "Recommended demos",
+            href: "/dashboard/demos",
+            action: "View all demos",
+            badge: "90",
           },
           {
-            title: "Orders",
-            description: "Track your SAP Store orders and subscriptions.",
-            href: "/orders",
-            action: "View",
+            title: "Free trials",
+            description: "0 active · 0 recommended",
+            href: "/dashboard/trials",
+            action: "View all trials",
+            badge: "0",
           },
           {
-            title: "Shopping cart",
-            description: "Pick up where you left off with saved items.",
-            href: "/shopping-cart",
-            action: "Open",
+            title: "Active learnings",
+            description: "21 courses · 29 developer tutorials",
+            href: "/dashboard/learnings",
+            action: "View all learnings",
+            badge: "21",
           },
           {
-            title: "Inbox",
-            description: "Messages and notifications from SAP.",
-            href: "/inbox",
-            action: "Open",
-            badge: "8",
+            title: "Events",
+            description: "Recommended events",
+            href: "/dashboard/events",
+            action: "View all events",
+            badge: "0",
+          },
+          {
+            title: "Newsletters",
+            description: "0 selected",
+            href: "/dashboard/newsletters",
+            action: "View all newsletters",
+            badge: "0",
           },
         ],
       },
       {
-        title: "Product login",
-        description: "Jump straight into the SAP applications you use.",
+        title: "Your library",
         cards: [
           {
-            title: "SAP Ariba",
-            description: "Procurement and supplier collaboration.",
-            href: "/product-login/ariba",
-            action: "Log on",
+            title: "Recently viewed",
+            description: "Pick up where you left off.",
+            href: "/dashboard/recently-viewed",
+            action: "View all",
           },
           {
-            title: "SAP concur",
-            description: "Travel and expense management.",
-            href: "/product-login/concur",
-            action: "Log on",
+            title: "Saved items",
+            description: "All saved content",
+            href: "/dashboard/saved-items",
+            action: "All saved content",
+            badge: "0",
           },
           {
-            title: "SAP Fieldglass",
-            description: "Contingent workforce and services.",
-            href: "/product-login/fieldglass",
-            action: "Log on",
+            title: "Content recommendations",
+            description: "Explore popular content related to your interests.",
+            href: "/dashboard/recommendations",
+            action: "View all",
           },
           {
-            title: "SAP SuccessFactors",
-            description: "Human experience management.",
-            href: "/product-login/successfactors",
-            action: "Log on",
+            title: "Marketing preferences",
+            description: "Manage your marketing preferences.",
+            href: "/dashboard/marketing-preferences",
+            action: "View all marketing preferences",
+            badge: "0",
           },
         ],
       },
@@ -135,6 +162,18 @@ export const ACCOUNT_PAGES = {
           { label: "Department", value: "{department}" },
           { label: "Relationship to SAP", value: "{relationship}" },
           { label: "Phone", value: "{phone}" },
+        ],
+      },
+      {
+        title: "Manage your SAP ID",
+        description: "Update your profile, password, authentication methods and sessions.",
+        cards: [
+          {
+            title: "Profile Management",
+            description: "SAP Universal ID profile, security and sessions.",
+            href: "/account/manage",
+            action: "Open",
+          },
         ],
       },
       {
@@ -359,6 +398,566 @@ export const ACCOUNT_PAGES = {
         ],
       },
     ],
+  },
+
+  "what-is-new": {
+    eyebrow: "SAP.com Dashboard",
+    title: "What's New?",
+    subtitle:
+      "The content below is based on your selected interests. Want to make changes?",
+    sections: [
+      {
+        title: "Selected interests",
+        cards: [
+          {
+            title: "Content types",
+            description:
+              "Customer Stories · Events · Partner · Product Information · SAP Corporate",
+            href: "/dashboard/interests",
+            action: "View all",
+            badge: "+2",
+          },
+        ],
+      },
+      {
+        title: "3212 results",
+        cards: [
+          {
+            title: "Jinhong Fashion: Building Standardized End-to-End Digital Processes",
+            description: "Customer Stories · November 25, 2026",
+            href: "/dashboard/what-is-new",
+            action: "Read",
+          },
+          {
+            title: "ABeam Consulting – Sales and Manufacturing Platform for SAP GROW",
+            description: "Product Information · November 25, 2026",
+            href: "/dashboard/what-is-new",
+            action: "Read",
+          },
+          {
+            title: "How did multiple global systems move to the cloud unnoticed?",
+            description: "Customer Stories · November 25, 2026",
+            href: "/dashboard/what-is-new",
+            action: "Read",
+          },
+          {
+            title: "Sanwa Needle Bearing Co., Ltd.: Renewing Core Systems on SAP Cloud ERP",
+            description: "Customer Stories · November 24, 2026",
+            href: "/dashboard/what-is-new",
+            action: "Read",
+          },
+        ],
+      },
+    ],
+  },
+
+  "marketing-preferences": {
+    eyebrow: "SAP.com Dashboard",
+    title: "Marketing communication preferences",
+    subtitle:
+      "Select and manage the marketing communications and newsletter subscriptions you receive from SAP.",
+    sections: [
+      {
+        title: "Manage your marketing preferences",
+        description:
+          "Please select the type of updates you would like to receive. To make changes, adjust the options below and submit your preferences.",
+        choices: [
+          {
+            label: "ERP and Financial Management",
+            options: ["Interested", "Not interested", "No preference"],
+            defaultValue: "Interested",
+          },
+          {
+            label: "CRM and Customer Experience",
+            options: ["Interested", "Not interested", "No preference"],
+            defaultValue: "No preference",
+          },
+          {
+            label: "Spend Management",
+            options: ["Interested", "Not interested", "No preference"],
+            defaultValue: "No preference",
+          },
+          {
+            label: "Supply Chain Management",
+            options: ["Interested", "Not interested", "No preference"],
+            defaultValue: "Interested",
+          },
+          {
+            label: "Human Capital Management",
+            options: ["Interested", "Not interested", "No preference"],
+            defaultValue: "No preference",
+          },
+          {
+            label: "Business Technology Platform",
+            options: ["Interested", "Not interested", "No preference"],
+            defaultValue: "Interested",
+          },
+        ],
+      },
+      {
+        title: "Additional Marketing Communication Preferences",
+        rows: [
+          { label: "Company", value: "{company}" },
+          { label: "Industry", value: "Information Technology" },
+          { label: "Department", value: "{department}" },
+          { label: "Relationship to SAP", value: "{relationship}" },
+          { label: "Function", value: "Consulting" },
+          { label: "Language", value: "English" },
+        ],
+      },
+    ],
+  },
+
+  "dashboard-learnings": {
+    eyebrow: "SAP.com Dashboard",
+    title: "Learnings",
+    subtitle:
+      "The content below is based on your selected interests. Want to make changes?",
+    sections: [
+      {
+        title: "Selected interests",
+        cards: [
+          {
+            title: "Product",
+            description: "SAP S/4HANA Cloud",
+            href: "/dashboard/interests",
+            action: "Select your interests",
+          },
+        ],
+      },
+      {
+        title: "Active learnings",
+        cards: [
+          {
+            title: "Course",
+            description: "21 courses assigned to your learning plan.",
+            href: "/learning",
+            action: "View all learnings",
+            badge: "21",
+          },
+          {
+            title: "Developer Tutorial",
+            description: "29 developer tutorials based on your interests.",
+            href: "/learning",
+            action: "View all tutorials",
+            badge: "29",
+          },
+        ],
+      },
+    ],
+  },
+
+  "dashboard-trials": {
+    eyebrow: "SAP.com Dashboard",
+    title: "Free Trials",
+    subtitle:
+      "The content below is based on your selected interests. Want to make changes?",
+    sections: [
+      {
+        title: "Your Trials",
+        cards: [
+          {
+            title: "Active trials",
+            description: "0 active",
+            href: "/trials",
+            action: "View all trials",
+            badge: "0",
+          },
+          {
+            title: "Recommended trials",
+            description: "0 recommended",
+            href: "/trials",
+            action: "Explore trials",
+            badge: "0",
+          },
+        ],
+      },
+    ],
+  },
+
+  events: {
+    eyebrow: "SAP.com Dashboard",
+    title: "Events",
+    subtitle: "Select virtual or in-person events in your language or country",
+    sections: [
+      {
+        title: "Recommended events",
+        description: "0 results",
+        cards: [
+          {
+            title: "SAP NOW AI Tour Riyadh",
+            description: "December 2, 2026 · SARAJ, Riyadh",
+            href: "/dashboard/events",
+            action: "Register now",
+          },
+        ],
+      },
+    ],
+  },
+
+  demos: {
+    eyebrow: "SAP.com Dashboard",
+    title: "Demos",
+    subtitle:
+      "The content below is based on your selected interests. Want to make changes?",
+    sections: [
+      {
+        title: "Recommended demos",
+        description: "90 results",
+        cards: [
+          {
+            title: "Advanced Intercompany Sales in SAP Cloud ERP",
+            description: "Expert Talk · 1 of 20",
+            href: "/dashboard/demos",
+            action: "Watch demo",
+          },
+          {
+            title: "AI for Engineering, Construction and Operations (EC&O)",
+            description: "Demo · SAP Business AI",
+            href: "/dashboard/demos",
+            action: "Watch demo",
+          },
+          {
+            title: "RISE with SAP",
+            description: "Demo · Cloud ERP",
+            href: "/dashboard/demos",
+            action: "Watch demo",
+          },
+        ],
+      },
+    ],
+  },
+
+  newsletters: {
+    eyebrow: "SAP.com Dashboard",
+    title: "Newsletters",
+    subtitle:
+      "Subscribe for updates on SAP strategy, news, and events for SAP customers, prospects, and partners.",
+    sections: [
+      {
+        title: "Newsletter categories",
+        preferences: [
+          {
+            label: "General newsletters",
+            description: "SAP strategy, company news and executive updates.",
+            defaultOn: true,
+          },
+          {
+            label: "Product newsletters",
+            description: "Updates about the SAP products you follow.",
+            defaultOn: true,
+          },
+          {
+            label: "Learning newsletters",
+            description: "Courses, missions and certification updates.",
+          },
+          {
+            label: "Services and support newsletters",
+            description: "Support news, best practices and service updates.",
+          },
+          {
+            label: "Industries newsletters",
+            description: "News and insights for your industry.",
+          },
+          {
+            label: "My newsletters",
+            description: "Newsletters you have already subscribed to.",
+            defaultOn: true,
+          },
+        ],
+      },
+    ],
+  },
+
+  "recently-viewed": {
+    eyebrow: "SAP.com Dashboard",
+    title: "Recently Viewed",
+    subtitle: "Pick up where you left off by accessing recently viewed content.",
+    sections: [
+      {
+        title: "Recently viewed content",
+        description:
+          "To access your recently viewed content, functional cookies need to be accepted.",
+        cards: [
+          {
+            title: "Update cookie consent",
+            description: "Enable functional cookies to see the pages you visited.",
+            href: "/account/email-preferences",
+            action: "Update cookie consent",
+          },
+        ],
+      },
+    ],
+  },
+
+  "saved-items": {
+    eyebrow: "SAP.com Dashboard",
+    title: "Saved Items",
+    subtitle:
+      "Access all your saved content in one place to quickly find information on your selected interests.",
+    sections: [
+      {
+        title: "Saved content",
+        description: "We're sorry, but your search didn't return any results.",
+        cards: [
+          {
+            title: "Browse new content",
+            description: "Find content to save for later.",
+            href: "/dashboard/what-is-new",
+            action: "Browse",
+          },
+        ],
+      },
+    ],
+  },
+
+  recommendations: {
+    eyebrow: "SAP.com Dashboard",
+    title: "Content Recommendations",
+    subtitle: "Explore popular content related to your interests.",
+    sections: [
+      {
+        title: "Other content",
+        description:
+          "To access your recommended content, functional cookies need to be accepted.",
+        cards: [
+          {
+            title: "Update cookie consent",
+            description: "Enable functional cookies to personalize recommendations.",
+            href: "/dashboard/interests",
+            action: "Update cookie consent",
+          },
+        ],
+      },
+    ],
+  },
+
+  interests: {
+    eyebrow: "SAP.com Dashboard",
+    title: "What are your interests?",
+    subtitle: "Select from the portfolio categories, subcategories or products",
+    sections: [],
+    form: "interests",
+  },
+
+  "manage-account": {
+    eyebrow: "Profile Management",
+    title: "Profile Management",
+    subtitle:
+      "Manage your SAP Universal ID profile, authentication methods, social sign-on and sessions.",
+    sections: [
+      {
+        title: "Profile",
+        cards: [
+          {
+            title: "Personal Information",
+            description: "Name, e-mail, login name, phone, language and time zone.",
+            href: "/account/personal-information",
+            action: "Edit",
+          },
+          {
+            title: "Company Information",
+            description: "Company country/region and city.",
+            href: "/account/company-information",
+            action: "Edit",
+          },
+          {
+            title: "Contact Preferences",
+            description: "Choose how SAP may contact you.",
+            href: "/account/contact-preferences",
+            action: "Edit",
+          },
+          {
+            title: "My Data",
+            description: "View or download your SAP Universal ID data.",
+            href: "/account/my-data",
+            action: "View",
+          },
+        ],
+      },
+      {
+        title: "Authentication",
+        cards: [
+          {
+            title: "Password",
+            description: "Change the password for your SAP ID.",
+            href: "/account/password",
+            action: "Change",
+          },
+          {
+            title: "Multi-Factor Authentication",
+            description: "Two-factor, TOTP two-factor and Web two-factor authentication.",
+            href: "/account/multi-factor-authentication",
+            action: "Manage",
+          },
+          {
+            title: "Certificates",
+            description: "Generate a certificate for passwordless sign-on.",
+            href: "/account/certificates",
+            action: "Generate",
+          },
+          {
+            title: "Social Sign-On",
+            description: "Link your account with a social sign-on provider.",
+            href: "/account/social-sign-on",
+            action: "View",
+          },
+        ],
+      },
+      {
+        title: "Sessions and Tokens",
+        cards: [
+          {
+            title: "Active Sessions",
+            description: "See and control your active sign-in sessions.",
+            href: "/account/sessions",
+            action: "View",
+          },
+          {
+            title: "Application Access Tokens",
+            description: "Review and delete tokens issued to applications.",
+            href: "/account/access-tokens",
+            action: "View",
+          },
+        ],
+      },
+    ],
+  },
+
+  "personal-information": {
+    eyebrow: "Profile Management",
+    title: "Personal Information",
+    subtitle: "Your SAP Universal ID personal details.",
+    sections: [
+      {
+        title: "Personal Information",
+        rows: [
+          { label: "First Name", value: "{firstName}" },
+          { label: "Last Name", value: "{lastName}" },
+          { label: "Email", value: "{email}" },
+          { label: "Login Name", value: "--" },
+          { label: "Display Name", value: "{email}" },
+          { label: "User ID", value: "P2013485534" },
+          { label: "Phone", value: "{phone}" },
+          { label: "Language", value: "--" },
+          { label: "Time Zone", value: "--" },
+        ],
+      },
+    ],
+    form: "personal",
+  },
+
+  "company-information": {
+    eyebrow: "Profile Management",
+    title: "Company Information",
+    subtitle: "The organization details associated with your SAP ID.",
+    sections: [
+      {
+        title: "Company Information",
+        rows: [
+          { label: "Company Country/Region", value: "{country}" },
+          { label: "Company City", value: "--" },
+        ],
+      },
+    ],
+    form: "company",
+  },
+
+  "contact-preferences": {
+    eyebrow: "Profile Management",
+    title: "Contact Preferences",
+    subtitle: "Choose how SAP may contact you about your account.",
+    sections: [
+      {
+        title: "Contact Preferences",
+        rows: [
+          { label: "By email", value: "--" },
+          { label: "By telephone", value: "--" },
+        ],
+      },
+    ],
+    form: "contact",
+  },
+
+  password: {
+    eyebrow: "Profile Management",
+    title: "Password",
+    subtitle:
+      "Your password grants you access to any platform connected to Identity Authentication.",
+    sections: [],
+    form: "password",
+  },
+
+  "multi-factor-authentication": {
+    eyebrow: "Profile Management",
+    title: "Multi-Factor Authentication",
+    subtitle: "Add a second factor when authenticating with your SAP ID.",
+    sections: [
+      {
+        title: "Authentication methods",
+        rows: [
+          {
+            label: "Two-Factor Authentication",
+            value: "Enable — always provide a second factor when authenticating.",
+          },
+          {
+            label: "TOTP Two-Factor Authentication",
+            value: "Activate — no devices are currently activated.",
+          },
+          {
+            label: "Web Two-Factor Authentication",
+            value: "Add Device — no devices are currently activated.",
+          },
+        ],
+      },
+    ],
+    form: "mfa",
+  },
+
+  certificates: {
+    eyebrow: "Profile Management",
+    title: "Certificates",
+    subtitle: "Generate a certificate for passwordless sign-on with your SAP ID.",
+    sections: [],
+    form: "certificates",
+  },
+
+  sessions: {
+    eyebrow: "Profile Management",
+    title: "Active Sessions",
+    subtitle: "You are able to see and control your active sessions.",
+    sections: [],
+    form: "sessions",
+  },
+
+  "access-tokens": {
+    eyebrow: "Profile Management",
+    title: "Application Access Tokens",
+    subtitle: "You are able to see and control application access tokens.",
+    sections: [],
+    form: "tokens",
+  },
+
+  "my-data": {
+    eyebrow: "Profile Management",
+    title: "Your Profile Information",
+    subtitle: "View or download the data stored with your SAP Universal ID.",
+    sections: [],
+    form: "data",
+  },
+
+  "social-sign-on": {
+    eyebrow: "Profile Management",
+    title: "Social Sign-On",
+    subtitle: "Link your account with a social sign-on provider.",
+    sections: [
+      {
+        title: "Social Sign-On",
+        description:
+          "Your account does not currently use social sign-on. To link your account with a social sign-on provider, click one of the social network buttons next time you log on.",
+      },
+    ],
+    form: "social",
   },
 
   ariba: {

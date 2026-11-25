@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { useAuth } from "@/components/AuthProvider";
-import { makeAccount } from "@/lib/auth";
 
 const COUNTRIES = [
   "Pakistan",
@@ -40,7 +38,6 @@ export default function RegistrationForm({
   next?: string;
 }) {
   const router = useRouter();
-  const { signIn } = useAuth();
   const [error, setError] = useState("");
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -51,7 +48,6 @@ export default function RegistrationForm({
     const firstName = String(data.get("firstName") || "").trim();
     const lastName = String(data.get("lastName") || "").trim();
     const company = String(data.get("company") || "").trim();
-    const phone = String(data.get("phone") || "").trim();
 
     if (!email || !firstName || !lastName || !company) {
       setError("Please complete all required fields.");
@@ -67,19 +63,11 @@ export default function RegistrationForm({
     }
 
     setError("");
-    signIn(
-      makeAccount({
-        email,
-        firstName,
-        lastName,
-        country: String(data.get("country") || "Pakistan"),
-        company,
-        department: String(data.get("department") || "Inform. Technology"),
-        relationship: String(data.get("relationship") || "Consultant"),
-        phone: phone ? `+92 ${phone}` : "+92 xx xxxxxxxx",
-      })
+    router.push(
+      `/verify-email?email=${encodeURIComponent(email)}&next=${encodeURIComponent(
+        safeNext(next)
+      )}`
     );
-    router.push(safeNext(next));
   }
 
   const backHref = `/login?email=${encodeURIComponent(

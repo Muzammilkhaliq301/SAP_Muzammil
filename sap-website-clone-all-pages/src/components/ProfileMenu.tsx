@@ -6,10 +6,11 @@ import { useAuth } from "@/components/AuthProvider";
 import { accountInitials } from "@/lib/auth";
 
 const ACCOUNT_LINKS = [
-  { label: "Account and activity", href: "/account" },
-  { label: "Manage my E-mail preferences", href: "/account/email-preferences" },
-  { label: "trials", href: "/trials" },
-  { label: "Learning", href: "/learning" },
+  { label: "Manage my account", href: "/account/manage" },
+  { label: "Dashboard", href: "/dashboard" },
+  { label: "E-mail preferences", href: "/dashboard/marketing-preferences" },
+  { label: "Free trials", href: "/dashboard/trials" },
+  { label: "Learning", href: "/dashboard/learnings" },
   { label: "Orders", href: "/orders" },
   { label: "Shopping cart", href: "/shopping-cart" },
   { label: "Inbox", href: "/inbox", badge: "8" },
