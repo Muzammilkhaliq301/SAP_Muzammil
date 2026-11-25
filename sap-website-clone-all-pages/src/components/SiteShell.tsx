@@ -189,8 +189,228 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // The captured SAP Community page has no live JavaScript. These helpers
+    // reproduce the header behaviour from community.sap.com without jQuery.
+    const closeCommunityMenus = () => {
+      const header = document.querySelector<HTMLElement>(".custom-local-header");
+      header?.querySelectorAll<HTMLElement>(".is-open").forEach((el) => {
+        el.classList.remove("is-open");
+      });
+      document.querySelector<HTMLElement>(".user-menu")?.classList.remove("mobile-menu-open");
+      document.body.classList.remove("custom-mobile-open");
+      header?.classList.remove("show-search");
+    };
+
+    const renderCommunityMobileMenu = (root: Element | null) => {
+      const list = document.querySelector<HTMLUListElement>(".sub-menu-mobile .visible-menu ul");
+      if (!list || !root) return;
+
+      const links: HTMLAnchorElement[] = [];
+      Array.from(root.children)
+        .filter((child): child is HTMLUListElement => child.tagName === "UL")
+        .forEach((ul) => {
+          Array.from(ul.children)
+            .filter((child): child is HTMLLIElement => child.tagName === "LI")
+            .forEach((li) => {
+              const link = li.querySelector<HTMLAnchorElement>(":scope > a");
+              if (link) links.push(link);
+            });
+        });
+
+      list.replaceChildren(
+        ...links.map((link) => {
+          const item = document.createElement("li");
+          item.appendChild(link.cloneNode(true));
+          if (link.closest("li")?.classList.contains("custom-explore-menu")) {
+            item.classList.add("hidden");
+          }
+          return item;
+        })
+      );
+    };
+
+    const executeCommunitySearch = (input: HTMLInputElement | null) => {
+      const query = encodeURIComponent(input?.value ?? "");
+      window.location.href =
+        `https://community.sap.com/t5/forums/searchpage/tab/message?ct=all&q=${query}`;
+    };
+
+    const handleCommunityHeader = (event: MouseEvent, target: HTMLElement) => {
+      const header = document.querySelector<HTMLElement>(".custom-local-header");
+      if (!header) return;
+
+      const searchToggle = target.closest<HTMLAnchorElement>(".user-menu-search > a");
+      if (searchToggle) {
+        event.preventDefault();
+        header.classList.add("show-search");
+        window.requestAnimationFrame(() => {
+          header
+            .querySelector<HTMLInputElement>(".desktop-sap-search input.execute-search")
+            ?.focus();
+        });
+        return;
+      }
+
+      const closeButton = target.closest<HTMLAnchorElement>(".user-menu-close a");
+      if (closeButton) {
+        event.preventDefault();
+        closeCommunityMenus();
+        return;
+      }
+
+      const mobileToggle = target.closest<HTMLAnchorElement>(".mobile-menu-toggle");
+      if (mobileToggle) {
+        event.preventDefault();
+        renderCommunityMobileMenu(header.querySelector<HTMLElement>(".shadow-menu"));
+        header.querySelectorAll<HTMLElement>(".mobile-selected").forEach((el) => {
+          el.classList.remove("mobile-selected");
+        });
+        header.querySelector<HTMLElement>(".user-menu-mobile")?.classList.add("mobile-selected");
+        header.querySelector<HTMLElement>(".sub-menu-mobile")?.classList.add("is-open");
+        header
+          .querySelector<HTMLElement>(".sub-menu-mobile .user-menu-avatar .sub-menu")
+          ?.classList.remove("is-open");
+        const visibleMenu = header.querySelector<HTMLElement>(".visible-menu");
+        if (visibleMenu) visibleMenu.style.display = "block";
+        header.querySelector<HTMLElement>(".user-menu")?.classList.add("mobile-menu-open");
+        document.body.classList.add("custom-mobile-open");
+        return;
+      }
+
+      const visibleLink = target.closest<HTMLAnchorElement>(".visible-menu a");
+      if (visibleLink && !visibleLink.classList.contains("mobile-explore-button")) {
+        const exploreSap = header.querySelector<HTMLElement>(".explore-sap");
+        const mobileSearch = header.querySelector<HTMLElement>(".mobile-sap-search");
+        if (visibleLink.classList.contains("trigger-explore-menu")) {
+          if (exploreSap) exploreSap.style.display = "none";
+          if (mobileSearch) mobileSearch.style.display = "none";
+        } else {
+          if (exploreSap) exploreSap.style.display = "flex";
+          if (mobileSearch) mobileSearch.style.display = "flex";
+        }
+
+        if (visibleLink.getAttribute("href") !== "#") {
+          closeCommunityMenus();
+          return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+        const id = Number(visibleLink.dataset.id);
+        const root =
+          id === 0
+            ? header.querySelector<HTMLElement>(".shadow-menu")
+            : header
+                .querySelector<HTMLElement>(`.shadow-menu a[data-id="${id}"]`)
+                ?.closest<HTMLElement>("li");
+        renderCommunityMobileMenu(root ?? null);
+        return;
+      }
+
+      const exploreButton = target.closest<HTMLAnchorElement>(".explore-sap > a");
+      if (exploreButton) {
+        event.preventDefault();
+        header.querySelector<HTMLAnchorElement>(".visible-menu li.hidden > a")?.click();
+        return;
+      }
+
+      const avatarLink = target.closest<HTMLAnchorElement>(".user-menu-avatar a.avatar");
+      if (avatarLink) {
+        event.preventDefault();
+        const item = avatarLink.closest<HTMLElement>(".user-menu-avatar");
+        if (window.innerWidth < 1280) {
+          const visibleMenu = header.querySelector<HTMLElement>(".visible-menu");
+          if (visibleMenu) visibleMenu.style.display = "none";
+          header
+            .querySelector<HTMLElement>(".sub-menu-mobile .user-menu-avatar .sub-menu")
+            ?.classList.add("is-open");
+          header.querySelectorAll<HTMLElement>(".mobile-selected").forEach((el) => {
+            el.classList.remove("mobile-selected");
+          });
+          header.querySelectorAll<HTMLElement>(".user-menu-avatar").forEach((el) => {
+            el.classList.add("mobile-selected");
+          });
+          return;
+        }
+
+        const wasOpen = item?.classList.contains("is-open") ?? false;
+        header
+          .querySelectorAll<HTMLElement>(
+            ".logo-navigation li.has-submenu, .user-menu-avatar, .explore-menu.has-submenu"
+          )
+          .forEach((el) => el.classList.remove("is-open"));
+        if (!wasOpen) item?.classList.add("is-open");
+        return;
+      }
+
+      const menuLink = target.closest<HTMLAnchorElement>(
+        ".logo-navigation li.has-submenu > a," +
+          " .user-menu .explore-menu.has-submenu > a"
+      );
+      if (menuLink) {
+        if (menuLink.getAttribute("href") !== "#") {
+          closeCommunityMenus();
+          return;
+        }
+
+        event.preventDefault();
+        // The live site does not open desktop mega menus in the mobile layout.
+        if (window.innerWidth < 1280) return;
+
+        const item = menuLink.closest<HTMLElement>("li");
+        const wasOpen = item?.classList.contains("is-open") ?? false;
+        header
+          .querySelectorAll<HTMLElement>(
+            ".logo-navigation li.has-submenu, .user-menu-avatar, .explore-menu.has-submenu"
+          )
+          .forEach((el) => el.classList.remove("is-open"));
+        if (!wasOpen) item?.classList.add("is-open");
+        return;
+      }
+
+      const searchButton = target.closest<HTMLButtonElement>("button.execute-search");
+      if (searchButton) {
+        const input = searchButton
+          .closest<HTMLElement>("div")
+          ?.querySelector<HTMLInputElement>("input.execute-search");
+        executeCommunitySearch(input ?? null);
+        return;
+      }
+
+      if (window.innerWidth >= 1280) {
+        const isClickInDesktopNav =
+          !!target.closest(".logo-navigation") ||
+          !!target.closest(".user-menu-avatar") ||
+          !!target.closest(".explore-menu");
+        if (
+          !isClickInDesktopNav ||
+          (!target.closest("a") && !target.closest(".sub-menu"))
+        ) {
+          header
+            .querySelectorAll<HTMLElement>(".logo-navigation .is-open, .user-menu .is-open")
+            .forEach((el) => el.classList.remove("is-open"));
+        }
+      }
+    };
+
+    const onCommunityKeydown = (event: KeyboardEvent) => {
+      const input = event.target;
+      if (
+        event.key === "Enter" &&
+        input instanceof HTMLInputElement &&
+        input.matches("input.execute-search")
+      ) {
+        event.preventDefault();
+        executeCommunitySearch(input);
+      }
+    };
+
+    const onCommunityResize = () => closeCommunityMenus();
+
     const onClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
+
+      handleCommunityHeader(event, target);
 
       // SAP secondary navigation "More" dropdown (tablet/phone): toggle the
       // same "open" classes SAP's component sets; any other click closes it.
@@ -204,26 +424,6 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         popover.classList.toggle("open", open);
         button.setAttribute("aria-expanded", String(open));
       });
-
-      // The captured SAP Community masthead uses the live site's JavaScript
-      // to toggle its mega menus. Reapply the same "is-open" class locally.
-      const communityMenuLink = target.closest<HTMLElement>(
-        ".custom-local-header li.has-submenu > a"
-      );
-      if (communityMenuLink) {
-        event.preventDefault();
-        const item = communityMenuLink.parentElement;
-        const open = item ? !item.classList.contains("is-open") : false;
-        document
-          .querySelectorAll<HTMLElement>(".custom-local-header li.has-submenu.is-open")
-          .forEach((el) => el.classList.remove("is-open"));
-        item?.classList.toggle("is-open", open);
-      }
-      document
-        .querySelectorAll<HTMLElement>(".custom-local-header li.has-submenu")
-        .forEach((item) => {
-          if (!item.contains(target)) item.classList.remove("is-open");
-        });
 
       // SAP "How is your experience with this page?" rating: nothing is sent
       // anywhere in the clone; acknowledge the vote in place.
@@ -313,13 +513,17 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     };
 
     document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onCommunityKeydown);
     document.addEventListener("submit", onSubmit);
     document.addEventListener("input", onInput);
+    window.addEventListener("resize", onCommunityResize);
 
     return () => {
       document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onCommunityKeydown);
       document.removeEventListener("submit", onSubmit);
       document.removeEventListener("input", onInput);
+      window.removeEventListener("resize", onCommunityResize);
     };
   }, []);
 
