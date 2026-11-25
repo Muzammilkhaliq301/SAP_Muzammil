@@ -645,3 +645,329 @@ body:has(.captured-page ds-secondary-navigation) .sap-country-banner { top: 132p
 @media (max-width: 639px) {
   .sap-country-banner-inner { padding: 0 24px; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   SAP login, registration, logged-in profile menu and member pages
+   Measured from the live SAP lightbox / accounts.sap.com screens.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --sap-blue: #0057d2;
+  --sap-blue-bright: #0070f2;
+  --sap-ink: #1a2733;
+  --sap-muted: #475e75;
+  --sap-line: #e3e7ea;
+  --sap-field-border: #5b738b;
+}
+
+/* Email-start lightbox */
+.sap-auth-overlay {
+  position: fixed; inset: 0; z-index: 230; background: rgba(18, 33, 47, .58);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.sap-auth-modal {
+  width: min(600px, 100%); background: #fff; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 24px 70px rgba(18, 33, 47, .3);
+}
+.sap-auth-header {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 64px; padding: 16px 56px; border-bottom: 1px solid #eaecee;
+}
+.sap-auth-header h2 {
+  margin: 0; font-size: 16px; font-weight: 500; line-height: 22px;
+  color: #000; text-align: center;
+}
+.sap-auth-close {
+  position: absolute; top: 50%; right: 16px; transform: translateY(-50%);
+  width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%; background: transparent; color: var(--sap-muted); cursor: pointer;
+}
+.sap-auth-close:hover { background: #f5f6f7; color: var(--sap-ink); }
+.sap-auth-close svg { fill: currentColor; }
+.sap-auth-body { padding: 40px 48px 44px; }
+.sap-auth-field { display: flex; flex-direction: column; gap: 8px; }
+.sap-auth-field label { font-size: 16px; font-weight: 500; color: var(--sap-ink); }
+.sap-auth-field label span { color: #b00020; }
+.sap-auth-input {
+  width: 320px; max-width: 100%; height: 42px; padding: 0 12px;
+  font: 400 16px/22px var(--font); color: var(--sap-ink); background: #fff;
+  border: 1px solid var(--sap-field-border); border-radius: 4px;
+}
+.sap-auth-input:focus {
+  border-color: var(--sap-blue-bright); outline: 2px solid rgba(0, 112, 242, .2); outline-offset: 0;
+}
+.sap-auth-button {
+  min-width: 80px; height: 42px; margin-top: 24px; padding: 0 18px;
+  border: 1px solid var(--sap-blue); border-radius: 8px;
+  background: var(--sap-blue); color: #fff; cursor: pointer;
+  font: 500 16px/17.6px var(--font);
+}
+.sap-auth-button:hover { background: #0048ad; border-color: #0048ad; }
+.sap-auth-error {
+  margin: 16px 0 0; padding: 10px 12px; border: 1px solid #f3b7b7;
+  border-radius: 4px; background: #fff0f0; color: #a01010; font-size: 14px;
+}
+
+/* accounts.sap.com style sign-in page */
+.sap-signin-page {
+  min-height: calc(100vh - 60px); display: flex; align-items: center; justify-content: center;
+  background: #fff; padding: 56px 24px;
+}
+.sap-signin-card { width: 416px; max-width: 100%; }
+.sap-signin-brand {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 36px;
+  font-size: 14px; font-weight: 600; color: var(--sap-muted);
+}
+.sap-signin-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 26px; border-radius: 3px; background: #0a6ed1; color: #fff;
+  font-size: 14px; font-weight: 900; letter-spacing: .04em;
+}
+.sap-signin-title {
+  margin: 0 0 24px; font: 900 24px/30px var(--font); letter-spacing: 0;
+  color: var(--sap-ink);
+}
+.sap-signin-label {
+  display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600;
+  color: var(--sap-ink);
+}
+.sap-signin-input {
+  width: 100%; height: 32px; padding: 0 12px;
+  font: 400 14px/20px var(--font); color: var(--sap-ink);
+  background: #f5f6f7; border: 1px solid #d5dadd; border-radius: 6px;
+}
+.sap-signin-input:focus { border-color: var(--sap-blue-bright); outline: 2px solid rgba(0, 112, 242, .18); }
+.sap-signin-button {
+  width: 100%; height: 40px; margin-top: 16px; border: 0; border-radius: 6px;
+  background: var(--sap-blue-bright); color: #fff; cursor: pointer;
+  font: 600 14px/20px var(--font);
+}
+.sap-signin-button:hover { background: #005ec7; }
+.sap-signin-register { margin: 24px 0 0; font-size: 14px; color: var(--sap-muted); }
+.sap-signin-register a { color: var(--sap-blue-bright); font-weight: 600; }
+.sap-signin-footer {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px;
+  margin-top: 56px; font-size: 12px; color: #5b738b;
+}
+.sap-signin-footer a { color: #5b738b; }
+
+/* Registration / verify e-mail page */
+.sap-register-page {
+  min-height: calc(100vh - 60px); padding: 32px 24px 72px; background: #f5f6f7;
+}
+.sap-register-card {
+  width: min(1000px, 100%); margin: 0 auto; background: #fff;
+  border-radius: 20px; box-shadow: 0 12px 40px rgba(29, 45, 62, .12); overflow: hidden;
+}
+.sap-register-steps {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 69px; border-bottom: 1px solid #eaecee;
+}
+.sap-register-step {
+  display: flex; align-items: center; gap: 10px; padding: 0 24px;
+  font-size: 14px; color: #5b738b; border-right: 1px solid #eaecee;
+}
+.sap-register-step:last-child { border-right: 0; }
+.sap-register-step.active { color: var(--sap-ink); font-weight: 600; }
+.sap-register-step-num {
+  width: 24px; height: 24px; flex: 0 0 auto; display: grid; place-items: center;
+  border: 1px solid currentColor; border-radius: 50%; font-size: 12px;
+}
+.sap-register-step.active .sap-register-step-num {
+  background: var(--sap-blue); border-color: var(--sap-blue); color: #fff;
+}
+.sap-register-body { padding: 36px 48px 44px; }
+.sap-register-heading {
+  margin: 0 0 8px; font: 500 20px/22px var(--font); color: #000; text-transform: none;
+}
+.sap-register-sub { margin: 0 0 28px; font-size: 16px; color: var(--sap-muted); }
+.sap-register-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.sap-register-field { margin-bottom: 20px; }
+.sap-register-label {
+  display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: var(--sap-ink);
+}
+.sap-register-label span { color: #b00020; }
+.sap-register-input, .sap-register-select {
+  width: 100%; height: 42px; padding: 0 12px; font: 400 16px/22px var(--font);
+  color: var(--sap-ink); background: #fff;
+  border: 1px solid var(--sap-field-border); border-radius: 4px;
+}
+.sap-register-input:focus, .sap-register-select:focus {
+  border-color: var(--sap-blue-bright); outline: 2px solid rgba(0, 112, 242, .18);
+}
+.sap-phone-row { display: flex; gap: 8px; }
+.sap-phone-prefix {
+  height: 42px; padding: 0 12px; border: 1px solid var(--sap-field-border);
+  border-radius: 4px; background: #f5f6f7; color: var(--sap-ink); font: 400 14px/20px var(--font);
+}
+.sap-register-legal { margin: 8px 0 16px; font-size: 13px; line-height: 1.55; color: var(--sap-muted); }
+.sap-register-checks { display: flex; gap: 32px; margin-bottom: 14px; }
+.sap-register-checks label, .sap-register-check {
+  display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--sap-ink);
+}
+.sap-register-check { margin-bottom: 12px; }
+.sap-register-checks input, .sap-register-check input {
+  width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--sap-blue-bright);
+}
+.sap-register-recaptcha { margin: 0 0 20px; font-size: 12px; color: #5b738b; }
+.sap-register-actions { display: flex; align-items: center; gap: 20px; }
+.sap-register-actions .sap-auth-button { margin-top: 0; }
+.sap-register-back, .sap-register-support { font-size: 14px; font-weight: 600; }
+
+/* Logged-in profile menu */
+.profile-wrap { position: relative; display: inline-flex; }
+.profile-menu {
+  position: absolute; top: 42px; right: 0; z-index: 150; width: 320px;
+  padding: 8px 0; background: #fff; border: 1px solid #eaecee; border-radius: 8px;
+  box-shadow: 0 12px 34px rgba(29, 45, 62, .22); color: var(--navy);
+  font-size: 14px; text-align: left;
+}
+.profile-menu-user {
+  display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+  border-bottom: 1px solid #eaecee;
+}
+.profile-menu-avatar {
+  width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center;
+  border-radius: 50%; background: #0a6ed1; color: #fff; font-size: 13px; font-weight: 700;
+}
+.profile-menu-user strong { display: block; color: var(--sap-ink); font-size: 14px; }
+.profile-menu-user small {
+  display: block; max-width: 230px; overflow-wrap: anywhere;
+  color: #5b738b; font-size: 12px;
+}
+.profile-menu-section { padding: 8px 0; border-bottom: 1px solid #eaecee; }
+.profile-menu-section-last { border-bottom: 0; }
+.profile-menu-heading {
+  margin: 4px 0 6px; padding: 0 18px; color: #5b738b;
+  font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+}
+.profile-menu-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 9px 18px; color: var(--navy); text-decoration: none;
+}
+.profile-menu-link:hover { background: #f5f6f7; color: var(--sap-blue); text-decoration: none; }
+.profile-menu-badge {
+  min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center;
+  border-radius: 11px; background: #e5f3ff; color: var(--sap-blue);
+  font-size: 12px; font-weight: 700;
+}
+.profile-menu-signout {
+  width: 100%; padding: 11px 18px; border: 0; background: none;
+  color: var(--sap-blue); font: inherit; text-align: left; cursor: pointer;
+}
+.profile-menu-signout:hover { background: #f5f6f7; }
+
+/* Logged-in member pages */
+.account-loading { min-height: 50vh; display: grid; place-items: center; color: var(--muted); }
+.account-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 44px 0 80px; }
+.account-breadcrumb {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
+  font-size: 12px; color: #5b738b;
+}
+.account-breadcrumb a { color: #5b738b; }
+.account-breadcrumb a:hover { color: var(--sap-blue); }
+.account-hero { margin-bottom: 40px; }
+.account-hero .eyebrow { margin-bottom: 10px; }
+.account-hero h1 {
+  margin: 0 0 12px; font: 700 36px/1.15 var(--font); letter-spacing: -.02em; color: var(--sap-ink);
+}
+.account-hero > p:last-child { max-width: 680px; margin: 0; font-size: 16px; color: var(--sap-muted); }
+.account-section { margin-top: 36px; }
+.account-section > h2 { margin: 0 0 6px; font-size: 22px; color: var(--sap-ink); }
+.account-section-description { margin: 0 0 18px; font-size: 14px; color: var(--sap-muted); }
+.account-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.account-card {
+  display: flex; flex-direction: column; min-height: 168px; padding: 22px;
+  border: 1px solid var(--sap-line); border-radius: 8px; background: #fff;
+  color: var(--navy); text-decoration: none; transition: border-color .15s, box-shadow .15s;
+}
+.account-card:hover {
+  border-color: var(--sap-blue); box-shadow: 0 6px 18px rgba(29, 45, 62, .12); text-decoration: none;
+}
+.account-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.account-card h3 { margin: 0 0 8px; font-size: 17px; color: var(--sap-ink); }
+.account-card p { margin: 0 0 18px; font-size: 14px; color: #5b738b; }
+.account-card-action { margin-top: auto; color: var(--sap-blue); font-size: 14px; font-weight: 600; }
+.account-badge {
+  min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center;
+  border-radius: 11px; background: var(--sap-blue); color: #fff; font-size: 12px; font-weight: 700;
+}
+.account-panel {
+  padding: 24px; border: 1px solid var(--sap-line); border-radius: 8px; background: #fff;
+}
+.account-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; margin: 0; }
+.account-row { padding-bottom: 12px; border-bottom: 1px solid #eaecee; }
+.account-row dt { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #5b738b; }
+.account-row dd { margin: 4px 0 0; font-size: 16px; color: var(--sap-ink); }
+.account-table-wrap { overflow-x: auto; border: 1px solid var(--sap-line); border-radius: 8px; background: #fff; }
+.account-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.account-table th, .account-table td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #eaecee; }
+.account-table th { background: #f5f6f7; color: var(--sap-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.account-table tr:last-child td { border-bottom: 0; }
+.account-messages { padding: 0; }
+.account-message {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  padding: 15px 18px; border-bottom: 1px solid #eaecee;
+}
+.account-message:last-child { border-bottom: 0; }
+.account-unread { width: 8px; height: 8px; border-radius: 50%; background: var(--sap-blue-bright); }
+.account-message strong { display: block; color: var(--sap-ink); font-size: 14px; }
+.account-message small { display: block; color: #5b738b; font-size: 12px; }
+.account-message-date { font-size: 12px; color: #5b738b; }
+.account-pref {
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid #eaecee;
+}
+.account-pref:last-child { border-bottom: 0; }
+.account-pref input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--sap-blue-bright); }
+.account-pref strong { display: block; color: var(--sap-ink); font-size: 15px; }
+.account-pref small { display: block; color: #5b738b; font-size: 13px; }
+.account-product-card { max-width: 520px; }
+.account-product-card h2 { margin: 0 0 18px; font-size: 22px; color: var(--sap-ink); }
+.account-product-card form { display: flex; flex-direction: column; gap: 10px; }
+.account-product-label { font-size: 14px; font-weight: 600; color: var(--sap-ink); }
+.account-product-input {
+  height: 42px; padding: 0 12px; border: 1px solid var(--sap-field-border);
+  border-radius: 4px; font: 400 16px/22px var(--font);
+}
+.account-product-card .btn { align-self: flex-start; }
+.account-product-help { margin: 14px 0 0; font-size: 13px; color: #5b738b; }
+.account-success { margin: 16px 0 0; padding: 10px 12px; border-radius: 4px; background: #e5f3ff; color: #0048ad; font-size: 14px; }
+.account-gate {
+  min-height: calc(100vh - 60px); display: flex; align-items: center; justify-content: center;
+  padding: 64px 24px; background: #f5f6f7;
+}
+.account-gate-card {
+  width: min(560px, 100%); padding: 44px 48px; text-align: center;
+  border: 1px solid var(--sap-line); border-radius: 12px; background: #fff;
+  box-shadow: 0 12px 40px rgba(29, 45, 62, .1);
+}
+.account-gate-icon {
+  width: 56px; height: 56px; margin: 0 auto 20px; display: grid; place-items: center;
+  border-radius: 50%; background: #e5f3ff; color: var(--sap-blue);
+}
+.account-gate-icon svg { fill: currentColor; }
+.account-gate-kicker { margin: 0 0 8px; color: var(--sap-blue); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.account-gate-card h1 { margin: 0 0 12px; font-size: 26px; color: var(--sap-ink); }
+.account-gate-card > p:not(.account-gate-kicker) { margin: 0 0 24px; color: var(--sap-muted); }
+.account-gate-button { min-width: 200px; }
+
+@media (max-width: 979px) {
+  .account-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sap-register-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 639px) {
+  .sap-auth-body { padding: 28px 24px 32px; }
+  .sap-auth-input { width: 100%; }
+  .sap-register-page { padding: 16px 12px 48px; }
+  .sap-register-card { border-radius: 12px; }
+  .sap-register-steps { grid-template-columns: 1fr; min-height: 0; }
+  .sap-register-step { min-height: 46px; border-right: 0; border-bottom: 1px solid #eaecee; }
+  .sap-register-body { padding: 24px 20px 32px; }
+  .sap-register-actions { flex-wrap: wrap; }
+  .sap-signin-page { padding: 32px 20px; }
+  .profile-menu { right: -8px; width: min(320px, calc(100vw - 24px)); }
+  .account-shell { width: calc(100% - 32px); padding: 28px 0 64px; }
+  .account-hero h1 { font-size: 28px; }
+  .account-grid { grid-template-columns: 1fr; }
+  .account-rows { grid-template-columns: 1fr; }
+  .account-gate-card { padding: 32px 24px; }
+}

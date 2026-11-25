@@ -6,6 +6,9 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { MOBILE_NAV, SEARCH_INDEX } from "@/data/navigation";
 import { MASTHEAD_MENUS, type MenuColumn } from "@/data/masthead-menu";
 import { SITE_FOOTER_HTML } from "@/data/site-footer";
+import LoginDialog from "@/components/LoginDialog";
+import ProfileMenu from "@/components/ProfileMenu";
+import { useAuth } from "@/components/AuthProvider";
 
 // Columns per row in a masthead menu (Industries wraps onto a second row).
 function menuColumnCount(columns: MenuColumn[]) {
@@ -65,6 +68,9 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const { account } = useAuth();
   const [query, setQuery] = useState("");
   const [countryBannerVisible, setCountryBannerVisible] = useState(true);
 
@@ -82,6 +88,8 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         setOpenMenu(null);
         setMobileOpen(false);
         setSearchOpen(false);
+        setAuthOpen(false);
+        setProfileOpen(false);
       }
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -91,6 +99,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     const onDocClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
       if (!target.closest(".nav-item")) setOpenMenu(null);
+      if (!target.closest(".profile-wrap")) setProfileOpen(false);
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -322,9 +331,31 @@ export default function SiteShell({ children }: { children: ReactNode }) {
             >
               <Icon name="search" />
             </button>
-            <Link className="masthead-icon masthead-avatar hide-md" href="/careers" aria-label="Profile">
-              <Icon name="employee" />
-            </Link>
+            <div className="profile-wrap">
+              <button
+                type="button"
+                id="profile"
+                className="masthead-icon masthead-avatar hide-md"
+                aria-label={
+                  account
+                    ? `Account menu for ${account.displayName}`
+                    : "Profile — login or sign up"
+                }
+                aria-expanded={profileOpen || authOpen}
+                onClick={() => {
+                  if (account) {
+                    setProfileOpen((value) => !value);
+                  } else {
+                    setAuthOpen(true);
+                  }
+                }}
+              >
+                <Icon name="employee" />
+              </button>
+              {profileOpen && account && (
+                <ProfileMenu onClose={() => setProfileOpen(false)} />
+              )}
+            </div>
             <Link className="masthead-icon hide-md" href="/regions" aria-label="Country Selector">
               <Icon name="world" />
             </Link>
@@ -350,6 +381,24 @@ export default function SiteShell({ children }: { children: ReactNode }) {
               {label}
             </Link>
           ))}
+          {account ? (
+            <Link
+              href="/dashboard"
+              onClick={() => setMobileOpen(false)}
+            >
+              My account — {account.displayName}
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                setAuthOpen(true);
+              }}
+            >
+              Login or sign up
+            </button>
+          )}
         </div>
       </header>
 
@@ -442,6 +491,8 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       )}
+
+      {authOpen && <LoginDialog onClose={() => setAuthOpen(false)} />}
 
       <main id="main">{children}</main>
 
