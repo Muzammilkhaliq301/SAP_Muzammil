@@ -9,6 +9,13 @@
 
 # Environment and local files
 .env*
+!.env.example
 *.pem
 .DS_Store
 *.tsbuildinfo
+
+# Python
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
