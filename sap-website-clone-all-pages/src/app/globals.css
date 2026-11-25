@@ -397,6 +397,43 @@ a.masthead-menu-title:hover { color: #0057d2; text-decoration: none; }
 .page-community :is(h1, h2, h3, h4, h5, h6) { color: inherit; }
 .page-community img { display: inline; }
 
+/* pages.community.sap.com resource pages use hydrated UDEX web components.
+   The captured DOM keeps their light-content, but the live stylesheet hides
+   undefined custom elements. Restore the captured breadcrumb and Requirements/
+   Benefits table until the components are hydrated. */
+.page-community-events-event-organizer udex-table {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(20ch, 1fr));
+}
+.page-community-events-event-organizer udex-table-header-row,
+.page-community-events-event-organizer udex-table-row {
+  display: contents !important;
+}
+.page-community-events-event-organizer udex-table-header-cell,
+.page-community-events-event-organizer udex-table-cell {
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: flex-start !important;
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid #d5dadd;
+  color: #223548;
+  font-family: var(--sapFontFamily, Arial, sans-serif);
+  font-size: 16px;
+  line-height: 24px;
+}
+.page-community-events-event-organizer udex-table-header-cell {
+  align-items: center;
+  background: #f5f6f7;
+  font-weight: 500;
+  line-height: 18px;
+}
+.page-community-events-event-organizer .Subheader_root__6CPpW udex-link {
+  display: flex !important;
+  color: #5b738b;
+  font-family: var(--sapFontFamily, Arial, sans-serif);
+  font-size: 12px;
+}
+
 /* Footer columns become accordions below 980px, as on sap.com: the desktop
    title is swapped for SAP's opener button and the link list collapses. */
 .footer-mobile-opener { display: none !important; }
