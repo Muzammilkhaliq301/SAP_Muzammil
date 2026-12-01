@@ -1,3 +1,4 @@
+import os
 import threading
 from contextvars import ContextVar
 
@@ -64,14 +65,15 @@ def reset_request_token(marker) -> None:
 def get_data_client() -> Client:
     """Client for database operations on behalf of the current request.
 
-    With a service-role key configured, the backend uses it (bypasses RLS).
-    Otherwise every query runs as the signed-in user: the anon key plus the
+    A signed-in request always runs as that user: the anon key plus the
     user's access token, so Supabase row-level security only exposes that
-    user's own rows. No secret key is needed for this mode.
+    user's own rows (and works on projects where the service role has no
+    table grants). Requests without a user use the anon key, which reads the
+    public tables (catalog, page content). Set SUPABASE_USE_SERVICE_ROLE=1 to
+    use the service-role key for them instead (only on projects where that
+    role has table grants).
     """
     settings = get_settings()
-    if settings.service_role_configured:
-        return _client_for("service_role", settings.supabase_service_role_key)
     if not settings.supabase_configured:
         raise BackendConfigurationError(
             "Supabase is not configured. Copy backend/.env.example to backend/.env "
@@ -79,6 +81,8 @@ def get_data_client() -> Client:
         )
     token = _request_token.get()
     if not token:
+        if settings.service_role_configured and os.environ.get("SUPABASE_USE_SERVICE_ROLE") == "1":
+            return _client_for("service_role", settings.supabase_service_role_key)
         return get_auth_client()
     # One client per access token, reused across requests: keeps the HTTPS
     # connection to Supabase open instead of a new handshake per query.

@@ -9,14 +9,15 @@ type MenuLink = { label: string; href: string; external?: boolean };
 
 // Same entries, order and external-link markers as sap.com's profile menu.
 const ACCOUNT_LINKS: MenuLink[] = [
-  { label: "Manage my account", href: "/account/manage", external: true },
+  { label: "Manage my account", href: "/profile", external: true },
   { label: "Dashboard", href: "/dashboard" },
   { label: "E-mail preferences", href: "/dashboard/marketing-preferences" },
   { label: "Free trials", href: "/dashboard/trials" },
   { label: "Learning", href: "/dashboard/learnings" },
   { label: "Orders", href: "/orders", external: true },
   { label: "Shopping cart", href: "/shopping-cart" },
-  { label: "Inbox", href: "/inbox", external: true },
+  { label: "Inbox", href: "/notifications", external: true },
+  { label: "SAP for Me", href: "/sap-for-me", external: true },
 ];
 
 const PRODUCT_LINKS: MenuLink[] = [

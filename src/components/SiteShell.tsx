@@ -5,112 +5,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { MOBILE_NAV, SEARCH_INDEX } from "@/data/navigation";
-import {
-  EXPLORE_SAP_MENU,
-  MASTHEAD_MENUS,
-  type MastheadMenu,
-  type MenuColumn,
-} from "@/data/masthead-menu";
+import { EXPLORE_SAP_MENU, MASTHEAD_MENUS } from "@/data/masthead-menu";
 import { SITE_FOOTER_HTML } from "@/data/site-footer";
+import { localizeFooterHtml } from "@/data/site-footer-i18n";
+import CapturedMastheadMenu from "@/components/CapturedMastheadMenu";
+import CapturedRuntimeEnhancer from "@/components/CapturedRuntimeEnhancer";
 import LoginDialog from "@/components/LoginDialog";
+import MastheadMenuPanel from "@/components/MastheadMenuPanel";
+import { useLocale } from "@/components/LocaleProvider";
 import ProfileMenu from "@/components/ProfileMenu";
 import RecentTracker from "@/components/RecentTracker";
+import RegionSwitcher from "@/components/RegionSwitcher";
+import { localizedHref } from "@/data/regions";
+
+const COUNTRY_BANNER_KEY = "sap-country-banner";
 import SecondaryNavSticky from "@/components/SecondaryNavSticky";
 import ShadowRootHydrator from "@/components/ShadowRootHydrator";
 import { useAuth } from "@/components/AuthProvider";
-
-// Columns per row in a masthead menu (Industries wraps onto a second row).
-function menuColumnCount(columns: MenuColumn[]) {
-  return columns.filter((column) => !column.row).length;
-}
-
-// Local routes use client navigation; sap.com and other sites open normally.
-function MenuAnchor({
-  href,
-  className,
-  children,
-}: {
-  href: string;
-  className: string;
-  children: ReactNode;
-}) {
-  if (href.startsWith("/")) {
-    return (
-      <Link className={className} href={href}>
-        {children}
-      </Link>
-    );
-  }
-  return (
-    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
-  );
-}
-
-function MastheadMenuPanel({
-  menu,
-  onLinkClick,
-}: {
-  menu: MastheadMenu;
-  onLinkClick: () => void;
-}) {
-  return (
-    <div
-      className={`masthead-menu masthead-menu-${menu.layout}`}
-      onClick={(event) => {
-        if ((event.target as HTMLElement).closest("a")) onLinkClick();
-      }}
-    >
-      <div
-        className="masthead-menu-grid"
-        style={{ ["--menu-cols" as string]: String(menuColumnCount(menu.columns)) }}
-      >
-        {menu.title && <p className="masthead-menu-heading">{menu.title}</p>}
-        {menu.columns.map((column, index) => (
-          <div
-            key={column.title ?? index}
-            className="masthead-menu-column"
-            style={column.row ? { gridRow: column.row + 1 } : undefined}
-          >
-            {column.title &&
-              (column.titleHref ? (
-                <MenuAnchor className="masthead-menu-title" href={column.titleHref}>
-                  <span>{column.title}</span>
-                  <span className="masthead-menu-chevron" aria-hidden="true" />
-                </MenuAnchor>
-              ) : (
-                <span className="masthead-menu-title masthead-menu-title-plain">
-                  {column.title}
-                </span>
-              ))}
-            <ul className="masthead-menu-list">
-              {column.groups.map((group, groupIndex) => (
-                <li key={group.label ?? groupIndex}>
-                  {group.label && (
-                    <span className="masthead-menu-group">{group.label}</span>
-                  )}
-                  <ul className={group.label ? "masthead-menu-grouped" : undefined}>
-                    {group.links.map((link) => (
-                      <li key={link.label}>
-                        <MenuAnchor className="masthead-menu-link" href={link.href}>
-                          {link.label}
-                          {link.external && (
-                            <span className="masthead-menu-external" aria-hidden="true" />
-                          )}
-                        </MenuAnchor>
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 // Masthead icons use SAP's own UI5 16x16 icon paths (filled), as on sap.com.
 const ICONS = {
@@ -145,16 +56,47 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   const [authOpen, setAuthOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const { account } = useAuth();
+  const { region, t, tt } = useLocale();
+  const footerHtml = useMemo(() => localizeFooterHtml(SITE_FOOTER_HTML, region), [region]);
   const pathname = usePathname();
   // community.sap.com owns its own masthead and footer; the local SAP shell
   // would duplicate them and change the captured layout. This applies to the
   // community home and to every captured /t5/ community page.
+  const normalizedPath = pathname.replace(/\/$/, "");
   const isCommunityPage =
-    pathname.replace(/\/$/, "") === "/community" ||
-    pathname.startsWith("/community/") ||
-    pathname.startsWith("/t5/");
+    normalizedPath === "/community" ||
+    normalizedPath.startsWith("/community/") ||
+    normalizedPath.startsWith("/t5/");
+  // These routes are rendered from their exact sap.com captures, including
+  // their own header, footer, and main landmark. The clone shell would
+  // duplicate them (and inject the MENA country banner), so it is omitted here.
+  const isExactCapturedPage =
+    normalizedPath === "/products/spend-management" ||
+    normalizedPath === "/canada/products/spend-management" ||
+    normalizedPath === "/industries/autonomous-adaptive-production" ||
+    normalizedPath === "/industries/autonomous-asset-management" ||
+    normalizedPath === "/industries/autonomous-commodity-management";
+  // Separate SAP apps with their own header (SAP ID profile, SAP for Me,
+  // Notification Center): no sap.com masthead or footer.
+  const isStandaloneApp =
+    normalizedPath === "/profile" ||
+    normalizedPath === "/notifications" ||
+    normalizedPath === "/sap-for-me" ||
+    normalizedPath.startsWith("/sap-for-me/");
   const [query, setQuery] = useState("");
   const [countryBannerVisible, setCountryBannerVisible] = useState(true);
+  // "Stay on the local site" / close is remembered, as on sap.com.
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(COUNTRY_BANNER_KEY) === "dismissed") setCountryBannerVisible(false);
+    } catch {}
+  }, []);
+  const dismissCountryBanner = () => {
+    setCountryBannerVisible(false);
+    try {
+      window.localStorage.setItem(COUNTRY_BANNER_KEY, "dismissed");
+    } catch {}
+  };
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -534,10 +476,26 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  if (isStandaloneApp) return <>{children}</>;
+
+  if (isExactCapturedPage) {
+    return (
+      <>
+        <ShadowRootHydrator />
+        <CapturedRuntimeEnhancer />
+        <CapturedMastheadMenu />
+        <SecondaryNavSticky />
+        <RecentTracker />
+        {children}
+      </>
+    );
+  }
+
   if (isCommunityPage) {
     return (
       <main id="main">
         <ShadowRootHydrator />
+        <CapturedMastheadMenu />
         <SecondaryNavSticky />
         <RecentTracker />
         {children}
@@ -547,15 +505,16 @@ export default function SiteShell({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <a className="skip-link" href="#main">Skip to Content</a>
+      <a className="skip-link" href="#main">{t("skipToContent")}</a>
+      <CapturedMastheadMenu />
 
       <header className="site-header">
         <div className="container masthead">
-          <Link className="brand" href="/" aria-label="SAP home">
+          <Link className="brand" href="/" aria-label={t("home")}>
             <img src="/assets/sap-logo.svg" alt="SAP" />
           </Link>
 
-          <nav className="desktop-nav" aria-label="Main navigation">
+          <nav className="desktop-nav" aria-label={t("mainNavigation")}>
             {MASTHEAD_MENUS.map((menu) => {
               const open = openMenu === menu.label;
               return (
@@ -572,13 +531,14 @@ export default function SiteShell({ children }: { children: ReactNode }) {
                       setOpenMenu(open ? null : menu.label);
                     }}
                   >
-                    {menu.label}
+                    {tt(menu.label)}
                   </button>
 
                   {open && (
                     <MastheadMenuPanel
                       menu={menu}
                       onLinkClick={() => setOpenMenu(null)}
+                      tt={tt}
                     />
                   )}
                 </div>
@@ -598,12 +558,13 @@ export default function SiteShell({ children }: { children: ReactNode }) {
                   setExploreOpen((value) => !value);
                 }}
               >
-                Explore SAP
+                {t("exploreSap")}
               </button>
               {exploreOpen && (
                 <MastheadMenuPanel
                   menu={EXPLORE_SAP_MENU}
                   onLinkClick={() => setExploreOpen(false)}
+                  tt={tt}
                 />
               )}
             </div>
@@ -611,7 +572,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
               type="button"
               id="searchOpen"
               className="masthead-icon hide-md"
-              aria-label="Search"
+              aria-label={t("search")}
               aria-expanded={searchOpen}
               onClick={() => setSearchOpen(true)}
             >
@@ -624,8 +585,8 @@ export default function SiteShell({ children }: { children: ReactNode }) {
                 className="masthead-icon masthead-avatar hide-md"
                 aria-label={
                   account
-                    ? `Account menu for ${account.displayName}`
-                    : "Profile — login or sign up"
+                    ? t("accountMenuFor", { name: account.displayName })
+                    : t("profileLogin")
                 }
                 aria-expanded={profileOpen || authOpen}
                 onClick={() => {
@@ -642,14 +603,12 @@ export default function SiteShell({ children }: { children: ReactNode }) {
                 <ProfileMenu onClose={() => setProfileOpen(false)} />
               )}
             </div>
-            <Link className="masthead-icon hide-md" href="/regions" aria-label="Country Selector">
-              <Icon name="world" />
-            </Link>
+            <RegionSwitcher />
             <button
               type="button"
               id="menuToggle"
               className="masthead-icon menu-toggle"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-label={mobileOpen ? t("closeMenu") : t("openMenu")}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((value) => !value)}
             >
@@ -664,7 +623,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         >
           {MOBILE_NAV.map(([label, href]) => (
             <Link key={label} href={href} onClick={() => setMobileOpen(false)}>
-              {label}
+              {tt(label)}
             </Link>
           ))}
           {account ? (
@@ -672,7 +631,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
               href="/dashboard"
               onClick={() => setMobileOpen(false)}
             >
-              My account — {account.displayName}
+              {t("myAccount")} — {account.displayName}
             </Link>
           ) : (
             <button
@@ -682,40 +641,46 @@ export default function SiteShell({ children }: { children: ReactNode }) {
                 setAuthOpen(true);
               }}
             >
-              Login or sign up
+              {t("loginOrSignUp")}
             </button>
           )}
         </div>
       </header>
 
       {countryBannerVisible && (
-        <section className="sap-country-banner" aria-label="Region selection">
+        <section className="sap-country-banner" aria-label={t("countrySelector")}>
           <div className="sap-country-banner-inner">
-            <p>Visit our local site for more information and offerings for your country.</p>
+            <p>{t("countryBannerText")}</p>
             <div className="sap-country-banner-actions">
-              <Link className="sap-country-btn sap-country-btn-primary" href="/regions">
+              <a
+                className="sap-country-btn sap-country-btn-primary"
+                href={`/region-switch?to=${encodeURIComponent(
+                  localizedHref(pathname ?? "/", "/mena")
+                )}&home=${encodeURIComponent("/mena")}`}
+                onClick={dismissCountryBanner}
+              >
                 <img
                   src="/assets/sa-flag.png"
                   srcSet="/assets/sa-flag.png 1x, /assets/sa-flag@2x.png 2x"
-                  alt="SAP MENA"
+                  alt={region?.siteName ?? "SAP MENA"}
                   width={24}
                   height={24}
                 />
-                <span>SAP MENA</span>
-              </Link>
+                <span>{region?.siteName ?? "SAP MENA"}</span>
+              </a>
               <button
                 type="button"
                 className="sap-country-btn sap-country-btn-secondary"
-                onClick={() => setCountryBannerVisible(false)}
+                onClick={dismissCountryBanner}
               >
-                Stay on the MENA site
+                {t("stayOnLocalSite", { site: region?.siteName ?? "SAP MENA" })}
               </button>
             </div>
             <button
               type="button"
               className="sap-country-close"
-              aria-label="Close"
-              onClick={() => setCountryBannerVisible(false)}
+              aria-label={t("close")}
+              onClick={dismissCountryBanner}
             >
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
                 <path d="M12.2 13a.8.8 0 0 1-.57-.23L8 9.14l-3.63 3.63a.8.8 0 1 1-1.13-1.13L6.87 8 3.24 4.37A.8.8 0 1 1 4.37 3.24L8 6.87l3.63-3.63A.8.8 0 1 1 12.76 4.37L9.13 8l3.63 3.63c.31.31.31.82 0 1.13A.8.8 0 0 1 12.2 13Z" />
@@ -731,7 +696,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           id="searchOverlay"
           role="dialog"
           aria-modal="true"
-          aria-label="Search SAP"
+          aria-label={t("searchSap")}
           onClick={(event) => {
             if (event.target === event.currentTarget) setSearchOpen(false);
           }}
@@ -744,8 +709,8 @@ export default function SiteShell({ children }: { children: ReactNode }) {
               <input
                 id="searchInput"
                 type="search"
-                placeholder="Search SAP.com"
-                aria-label="Search SAP.com"
+                placeholder={t("searchPlaceholder")}
+                aria-label={t("searchPlaceholder")}
                 autoComplete="off"
                 autoFocus
                 value={query}
@@ -757,20 +722,20 @@ export default function SiteShell({ children }: { children: ReactNode }) {
                 id="searchClose"
                 onClick={() => setSearchOpen(false)}
               >
-                Cancel
+                {t("cancel")}
               </button>
             </form>
             <div className="search-results" id="searchResults">
               {results.length > 0 ? (
                 results.map(([label, href, description]) => (
                   <Link key={label} href={href} onClick={() => setSearchOpen(false)}>
-                    {label}
-                    <small>{description}</small>
+                    {tt(label)}
+                    <small>{tt(description)}</small>
                   </Link>
                 ))
               ) : (
                 <p className="text-muted" style={{ padding: 10 }}>
-                  No results found.
+                  {t("noResultsFound")}
                 </p>
               )}
             </div>
@@ -782,6 +747,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
 
       <main id="main">
         <ShadowRootHydrator />
+        <CapturedRuntimeEnhancer />
         <SecondaryNavSticky />
         <RecentTracker />
         {children}
@@ -816,7 +782,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
             event.preventDefault();
           }
         }}
-        dangerouslySetInnerHTML={{ __html: SITE_FOOTER_HTML }}
+        dangerouslySetInnerHTML={{ __html: footerHtml }}
       />
     </>
   );

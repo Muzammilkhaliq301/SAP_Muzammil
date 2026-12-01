@@ -296,6 +296,38 @@ def inbox(user: CurrentUser = Depends(get_current_user)) -> list[dict]:
     return sorted(messages, key=lambda m: m.get("created_at") or "", reverse=True)
 
 
+class MessageIn(_Model):
+    subject: str = Field(min_length=1, max_length=300)
+    sender: str = Field(default="SAP", max_length=120)
+    body: str = Field(default="", max_length=5000)
+
+
+@router.post("/inbox")
+def add_message(payload: MessageIn, user: CurrentUser = Depends(get_current_user)) -> dict:
+    """A notification for the signed-in user (authorization requests, replies…)."""
+    ensure_profile(user)
+    return first(run(
+        "add the notification",
+        lambda c: c.table("inbox_messages").insert({"user_id": user.id, **payload.model_dump()}).execute(),
+    ))
+
+
+@router.post("/inbox/read-all", response_model=ApiMessage)
+def read_all(user: CurrentUser = Depends(get_current_user)) -> ApiMessage:
+    run(
+        "update the messages",
+        lambda c: c.table("inbox_messages").update({"is_read": True}).eq("user_id", user.id).eq("is_read", False).execute(),
+    )
+    broadcasts = run(
+        "load messages",
+        lambda c: c.table("broadcast_messages").select("id").eq("active", True).execute(),
+    ) or []
+    data = _state(user.id)
+    data["readBroadcasts"] = sorted({*data.get("readBroadcasts", []), *(b["id"] for b in broadcasts)})
+    _save_state(user.id, data)
+    return ApiMessage(message="All notifications marked as read.")
+
+
 @router.post("/inbox/{message_id}/read", response_model=ApiMessage)
 def read_message(message_id: str, source: str = "user", user: CurrentUser = Depends(get_current_user)) -> ApiMessage:
     if source == "broadcast":

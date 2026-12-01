@@ -8,6 +8,10 @@ const root = process.cwd();
 const styleDir = path.join(root, "public/captured/styles/live");
 fs.mkdirSync(styleDir, { recursive: true });
 const SITE = "https://www.sap.com";
+// SVG <use href> is blocked cross-origin, so the shared icon sprite is served
+// from public/ instead of sap.com. The file is a verbatim live capture.
+const LOCAL_SVG_SPRITE =
+  "/etc.clientlibs/sapdx/front-layer/dist/resources/assets/images/SapIconsSprite.svg";
 
 function readCaptures(file) {
   const text = fs.readFileSync(file, "utf8");
@@ -75,7 +79,9 @@ function localizeBody(html, keys) {
     .replace(/\s(data-activity-map-[a-z-]+|data-analytics-[a-z-]+)="[^"]*"/g, "")
     .replace(/<script\b[\s\S]*?<\/script>/gi, "")
     // Site links: absolute sap.com or root-relative .html -> local route when we have it.
-    .replace(/href="(?:https:\/\/www\.sap\.com)?(\/[^"#?]*?)(?:\.html)?([?#][^"]*)?"/g, (whole, p, suffix = "") => {
+    // Live pages also use protocol-relative "//www.sap.com/..." links.
+    .replace(/href="(?:(?:https:)?\/\/www\.sap\.com)?(\/[^"#?]*?)(?:\.html)?([?#][^"]*)?"/g, (whole, p, suffix = "") => {
+      if (p === LOCAL_SVG_SPRITE) return `href="${p}${suffix}"`;
       if (/^\/(dam|etc\.clientlibs|bin|content)\//.test(p)) return `href="${SITE}${p}${suffix}"`;
       const key = p.replace(/^\/|\/$/g, "").replace(/\/index$/, "") || "index";
       if (keys.has(key) || key.startsWith("mena")) return `href="/${key === "index" ? "" : key}${suffix}"`;

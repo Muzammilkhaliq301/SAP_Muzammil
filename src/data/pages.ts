@@ -42,3 +42,18 @@ export async function getPage(slug: string): Promise<SitePage | undefined> {
   const body = await readFile(path.join(pagesDir, `${slug}.html`), "utf8");
   return { ...meta, body };
 }
+
+const isLiveCapture = (page: SitePage | undefined) => !!page?.body.includes('class="captured-body');
+
+/**
+ * Some country sites exist twice: an older scrape at `/canada` and a fresh
+ * live capture at `/canada/index` (the URL sap.com itself uses). Serve the
+ * live capture for both URLs whenever the plain one is the older copy.
+ */
+export async function getBestPage(slug: string): Promise<SitePage | undefined> {
+  const page = await getPage(slug);
+  if (slug.endsWith("/index") || isLiveCapture(page)) return page;
+  const indexPage = await getPage(`${slug}/index`);
+  if (isLiveCapture(indexPage)) return indexPage;
+  return page ?? indexPage;
+}

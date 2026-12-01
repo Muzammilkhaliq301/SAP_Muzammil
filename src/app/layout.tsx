@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AuthProvider } from "@/components/AuthProvider";
+import { LocaleProvider } from "@/components/LocaleProvider";
 import SiteShell from "@/components/SiteShell";
 // SAP loads this component CSS in a late JS chunk on the live site.
 import "../../public/captured/styles/2d8b0e7ff5c84878.css";
@@ -23,9 +24,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
-        <AuthProvider>
-          <SiteShell>{children}</SiteShell>
-        </AuthProvider>
+        <LocaleProvider>
+          <AuthProvider>
+            <SiteShell>{children}</SiteShell>
+          </AuthProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

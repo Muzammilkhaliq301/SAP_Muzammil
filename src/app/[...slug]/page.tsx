@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import AnimatedHome from "@/components/AnimatedHome";
 import PageContent from "@/components/PageContent";
-import { getPage, getPageMeta, pageKeys, slugFromSegments } from "@/data/pages";
+import { getBestPage, getPageMeta, pageKeys, slugFromSegments } from "@/data/pages";
+import { regionFromPathname, stripRegionPrefix } from "@/data/regions";
 
 type Props = {
   params: Promise<{ slug: string[] }>;
@@ -19,7 +21,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const meta = getPageMeta(slugFromSegments(slug));
+  const key = slugFromSegments(slug);
+  // Untranslated country pages show the global page (see below).
+  const meta = getPageMeta(key) ?? getPageMeta(stripRegionPrefix(`/${key}`).slice(1));
   if (!meta) return { title: "Not found | SAP" };
   return {
     title: meta.title,
@@ -30,17 +34,50 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SitePageRoute({ params }: Props) {
   const { slug } = await params;
   const key = slugFromSegments(slug);
-  const page = await getPage(key);
+  // Country sites share the one signed-in dashboard and account apps, as on
+  // sap.com (/mena/dashboard/... opens the dashboard).
+  const regionRest = regionFromPathname(`/${key}`) ? stripRegionPrefix(`/${key}`) : "";
+  if (/^\/(dashboard|profile|notifications|sap-for-me|shopping-cart)(\/|$)/.test(regionRest)) redirect(regionRest);
+  const page = await getBestPage(key);
   if (!page) {
-    // A MENA link whose page only exists as the global version locally.
-    const global = key.startsWith("mena/") ? key.slice(5) : null;
-    if (global && getPageMeta(global)) redirect(`/${global}`);
+    // A region-prefixed page without a localized capture falls back to the
+    // global capture, then to that region's homepage. This keeps the current
+    // page when switching regions instead of always landing on the homepage.
+    const region = regionFromPathname(`/${key}`);
+    if (region) {
+      const rest = stripRegionPrefix(`/${key}`);
+      if (rest !== "/") {
+        // Like sap.com, a page the country site hasn't translated is shown in
+        // English, but the visitor stays on that country site (its header,
+        // footer and language for everything around the page).
+        const globalKey = rest.slice(1);
+        const globalPage = await getBestPage(globalKey);
+        if (globalPage) {
+          return (
+            <div dir="ltr" lang="en">
+              <PageContent page={globalPage} slug={globalKey} />
+            </div>
+          );
+        }
+      }
+      if (key !== region.href.slice(1)) redirect(region.href);
+      notFound();
+    }
     // Any other sap.com page that isn't part of the local clone: open the
     // live page instead of a dead end (files like .js/.png stay 404s).
     if (/^[\w][\w/.-]*$/.test(key) && !/\.[a-z0-9]{2,4}$/i.test(key)) {
       redirect(`https://www.sap.com/${key}.html`);
     }
     notFound();
+  }
+  // Country home pages (/mena-ar, /germany, ...) share the global home's
+  // template, so they get the same tab, video and flyout behaviour.
+  if (page.body.includes('class="captured-body is-publish-true homepage')) {
+    return (
+      <AnimatedHome>
+        <PageContent page={page} slug={key} />
+      </AnimatedHome>
+    );
   }
   return <PageContent page={page} slug={key} />;
 }

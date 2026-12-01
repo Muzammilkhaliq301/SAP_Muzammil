@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-const ACTIVE_TAB = "Tabs__active--ECNLz";
-const ACTIVE_VERTICAL = "VerticalTabs__active--quRB8";
-
+// Home pages (global and every country site): the inline demo video. Tabs,
+// accordions and the contact panel are handled for all pages in
+// CapturedRuntimeEnhancer.
 export default function AnimatedHome({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -14,137 +14,107 @@ export default function AnimatedHome({ children }: { children: ReactNode }) {
 
     const cleanups: Array<() => void> = [];
 
-    // Restore the official SAP tab animations. The captured markup already
-    // contains every panel and the CSS transitions; only the class toggling
-    // done by SAP's JavaScript is missing in this static local clone.
-    root.querySelectorAll<HTMLElement>(".Tabs__tabs--rRraH").forEach((group) => {
-      const containers = Array.from(
-        group.querySelectorAll<HTMLElement>(".Tabs__tabContainer--G48TE")
-      );
-      if (containers.length < 2) return;
+    // Inline demo videos (<udex-media-player> in a VideoBlock): sap.com builds
+    // the player when the block scrolls into view and plays it muted on a
+    // loop, with its round play/pause button underneath. The captured markup
+    // only holds a frozen copy of that player (hidden by CSS), so build a real
+    // one from the element's own source.
+    root.querySelectorAll<HTMLElement>(".VideoBlock__root--Fb5fx").forEach((block) => {
+      const frozen = block.querySelector<HTMLElement>("udex-media-player[source]");
+      const button = block.querySelector<HTMLButtonElement>(".InlinePlayButton__root--GlfFs");
+      const source = frozen?.getAttribute("source");
+      if (!frozen || !source) return;
 
-      const verticalRoot = group.closest<HTMLElement>(
-        '[data-component-name="VerticalTabs"]'
-      );
-      const sideWrappers = verticalRoot
-        ? Array.from(
-            verticalRoot.querySelectorAll<HTMLElement>(
-              ".VerticalTabs__contentWrapper--zYd1a"
-            )
-          )
-        : [];
+      const host = document.createElement("udex-media-player");
+      for (const name of ["source", "type", "aspect-ratio", "class", "aria-describedby"]) {
+        const value = frozen.getAttribute(name);
+        if (value != null) host.setAttribute(name, value);
+      }
+      host.dataset.cloneReady = "true";
+      const shadow = host.attachShadow({ mode: "open" });
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "/captured/styles/live/video-js.min.css";
+      const hostStyle = document.createElement("style");
+      hostStyle.textContent =
+        ":host{display:block;width:100%}.video-js{width:100%;background:transparent}" +
+        ".vjs-loading-spinner,.vjs-big-play-button,.vjs-control-bar{display:none!important}";
+      const video = document.createElement("video");
+      video.className = "udex-media-player__video video-js vjs-16-9 vjs-fluid";
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      video.crossOrigin = "anonymous";
+      shadow.append(css, hostStyle, video);
+      frozen.replaceWith(host);
 
-      containers.forEach((container, index) => {
-        const button = container.querySelector<HTMLButtonElement>(
-          ".Tabs__tabButton--LoQ0y"
-        );
+      let player: { play: () => Promise<void> | undefined; pause: () => void; paused: () => boolean; dispose: () => void } | null = null;
+      let userPaused = false;
+      const setButton = (playing: boolean) => {
         if (!button) return;
-
-        const activate = () => {
-          containers.forEach((item, itemIndex) => {
-            const active = itemIndex === index;
-
-            item
-              .querySelectorAll<HTMLElement>(
-                ".Tabs__tabWrapper--rwkuF, .Tabs__tabButton--LoQ0y, .Tabs__animationWrapper--WHwdS, .Tabs__tabContent--kBDJk"
-              )
-              .forEach((element) => element.classList.toggle(ACTIVE_TAB, active));
-
-            const itemButton = item.querySelector<HTMLButtonElement>(
-              ".Tabs__tabButton--LoQ0y"
-            );
-            itemButton?.setAttribute("aria-expanded", String(active));
-
-            item
-              .querySelectorAll<HTMLElement>(".Tabs__animationWrapper--WHwdS")
-              .forEach((element) =>
-                element.setAttribute("aria-hidden", String(!active))
-              );
-
-            item.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
-              link.tabIndex = active ? 0 : -1;
-            });
+        button.classList.toggle("sapcom__buttonPlay--piu9s", !playing);
+        button.classList.toggle("sapcom__buttonPause--fg_Xc", playing);
+        const label = playing ? "Pause" : "Play";
+        button.setAttribute("aria-label", label);
+        button.title = label;
+      };
+      const play = () => void player?.play()?.catch?.(() => undefined);
+      const start = async () => {
+        if (player) return;
+        try {
+          const videoModule = await import("video.js");
+          const videojs = (videoModule.default ?? videoModule) as unknown as (
+            el: HTMLVideoElement,
+            options: Record<string, unknown>
+          ) => typeof player;
+          if (!video.isConnected) return;
+          player = videojs(video, {
+            controls: false,
+            muted: true,
+            loop: true,
+            fluid: true,
+            aspectRatio: "16:9",
+            preload: "auto",
+            sources: [{ src: source, type: frozen.getAttribute("type") ?? "application/x-mpegURL" }],
+            // Full-quality stream from the start, not the smallest rendition.
+            html5: { vhs: { limitRenditionByPlayerDimensions: false, enableLowInitialPlaylist: false } },
           });
-
-          sideWrappers.forEach((wrapper, wrapperIndex) => {
-            wrapper.classList.toggle(
-              ACTIVE_VERTICAL,
-              wrapperIndex === index
-            );
-          });
-        };
-
-        button.addEventListener("click", activate);
-        cleanups.push(() => button.removeEventListener("click", activate));
+          video.addEventListener("play", () => setButton(true));
+          video.addEventListener("pause", () => setButton(false));
+          if (!userPaused) play();
+        } catch (error) {
+          // Leave the block as a still if the player can't start.
+          console.warn("Inline video could not start", error);
+        }
+      };
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) {
+          player?.pause();
+          return;
+        }
+        if (!player) void start();
+        else if (!userPaused) play();
+      }, { threshold: 0.25 });
+      observer.observe(block);
+      const onButton = () => {
+        if (!player || player.paused()) {
+          userPaused = false;
+          if (player) play();
+          else void start();
+        } else {
+          userPaused = true;
+          player.pause();
+        }
+      };
+      button?.addEventListener("click", onButton);
+      cleanups.push(() => {
+        observer.disconnect();
+        button?.removeEventListener("click", onButton);
+        player?.dispose();
       });
     });
-
-    // Joule video: muted, looping autoplay with SAP's inline play/pause
-    // button underneath (live sap.com behaviour).
-    const video = root.querySelector<HTMLVideoElement>("video");
-    const toggle = root.querySelector<HTMLButtonElement>(".home-video-toggle");
-    if (video) {
-      const syncToggle = () => {
-        if (!toggle) return;
-        const label = video.paused ? "Play" : "Pause";
-        toggle.setAttribute("aria-label", label);
-        toggle.title = label;
-        toggle.dataset.state = video.paused ? "paused" : "playing";
-      };
-      const startVideo = () => {
-        video.muted = true;
-        video.loop = true;
-        void video.play().catch(() => undefined);
-      };
-      const onToggle = () => {
-        if (video.paused) startVideo();
-        else video.pause();
-      };
-      startVideo();
-      syncToggle();
-      video.addEventListener("canplay", startVideo, { once: true });
-      video.addEventListener("play", syncToggle);
-      video.addEventListener("pause", syncToggle);
-      toggle?.addEventListener("click", onToggle);
-      cleanups.push(() => {
-        video.removeEventListener("canplay", startVideo);
-        video.removeEventListener("play", syncToggle);
-        video.removeEventListener("pause", syncToggle);
-        toggle?.removeEventListener("click", onToggle);
-      });
-    }
-
-    // Floating "Contact us" flyout: SAP toggles these classes on the opener,
-    // portal and panel; closes on outside click or Escape.
-    const opener = root.querySelector<HTMLButtonElement>(".Flyout__opener--i_uwb");
-    const portal = root.querySelector<HTMLElement>(".home-contact-flyout");
-    const panel = portal?.querySelector<HTMLElement>(".Flyout__content--opPgp");
-    if (opener && portal && panel) {
-      const setOpen = (open: boolean) => {
-        opener.classList.toggle("Flyout__active--SqrgJ", open);
-        opener.setAttribute("aria-expanded", String(open));
-        portal.classList.toggle("Flyout__portalActive--_jAym", open);
-        panel.classList.toggle("Flyout__contentActive--WWJWo", open);
-      };
-      const onOpenerClick = (event: MouseEvent) => {
-        event.stopPropagation();
-        setOpen(opener.getAttribute("aria-expanded") !== "true");
-      };
-      const onDocumentClick = (event: MouseEvent) => {
-        if (!panel.contains(event.target as Node)) setOpen(false);
-      };
-      const onKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") setOpen(false);
-      };
-      opener.addEventListener("click", onOpenerClick);
-      document.addEventListener("click", onDocumentClick);
-      document.addEventListener("keydown", onKeyDown);
-      cleanups.push(() => {
-        opener.removeEventListener("click", onOpenerClick);
-        document.removeEventListener("click", onDocumentClick);
-        document.removeEventListener("keydown", onKeyDown);
-      });
-    }
 
     return () => cleanups.forEach((cleanup) => cleanup());
   }, []);

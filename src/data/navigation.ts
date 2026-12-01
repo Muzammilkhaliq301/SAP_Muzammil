@@ -78,7 +78,7 @@ export const PRIMARY_NAV: NavItem[] = [
           links: [
             ["Industry AI solutions", "/industries"],
             ["Use cases", "/use-cases"],
-            ["Customer stories", "/customers"],
+            ["Customer stories", "/about/customer-stories"],
             ["SAP Business Network", "/products/business-network"],
           ],
         },
@@ -118,15 +118,15 @@ export const PRIMARY_NAV: NavItem[] = [
   },
   {
     label: "Transform and Support",
-    href: "/support",
+    href: "/services-support",
     mega: {
       columns: [
         {
           title: "Services and support",
           links: [
-            ["SAP Services and Support", "/support"],
+            ["SAP Services and Support", "/services-support"],
             ["SAP Help Portal", "/help"],
-            ["Contact us", "/contact"],
+            ["Contact us", "/registration/contact"],
           ],
         },
         {
@@ -149,7 +149,7 @@ export const PRIMARY_NAV: NavItem[] = [
           title: "Community",
           links: [
             ["SAP Community", "/community"],
-            ["Customer stories", "/customers"],
+            ["Customer stories", "/about/customer-stories"],
             ["Trust Center", "/about/trust-center"],
           ],
         },
@@ -158,7 +158,7 @@ export const PRIMARY_NAV: NavItem[] = [
         title: "Orchestrating your success",
         text: "Guidance, engagement, and continuity for every stage of your journey.",
         img: "/assets/govern.jpg",
-        href: "/support",
+        href: "/services-support",
       },
     },
   },
@@ -187,7 +187,7 @@ export const PRIMARY_NAV: NavItem[] = [
           title: "Inspiration",
           links: [
             ["Technology topics", "/topics"],
-            ["Customer stories", "/customers"],
+            ["Customer stories", "/about/customer-stories"],
             ["SAP Community", "/community"],
           ],
         },
@@ -218,7 +218,7 @@ export const PRIMARY_NAV: NavItem[] = [
           links: [
             ["SAP Community", "/community"],
             ["Technology topics", "/topics"],
-            ["Customer stories", "/customers"],
+            ["Customer stories", "/about/customer-stories"],
           ],
         },
         {
@@ -241,7 +241,7 @@ export const PRIMARY_NAV: NavItem[] = [
           title: "Careers",
           links: [
             ["Careers at SAP", "/careers"],
-            ["Contact us", "/contact"],
+            ["Contact us", "/registration/contact"],
           ],
         },
       ],
@@ -271,7 +271,7 @@ export const PRIMARY_NAV: NavItem[] = [
           links: [
             ["Partner solutions", "/products/erp/grow"],
             ["RISE with SAP", "/products/erp/rise"],
-            ["Customer stories", "/customers"],
+            ["Customer stories", "/about/customer-stories"],
           ],
         },
         {
@@ -286,7 +286,7 @@ export const PRIMARY_NAV: NavItem[] = [
           title: "Explore",
           links: [
             ["About SAP", "/about"],
-            ["Contact us", "/contact"],
+            ["Contact us", "/registration/contact"],
           ],
         },
       ],
@@ -316,7 +316,7 @@ export const PRIMARY_NAV: NavItem[] = [
           title: "News & stories",
           links: [
             ["SAP News", "/news"],
-            ["Customer stories", "/customers"],
+            ["Customer stories", "/about/customer-stories"],
             ["Technology topics", "/topics"],
           ],
         },
@@ -331,7 +331,7 @@ export const PRIMARY_NAV: NavItem[] = [
         {
           title: "Contact",
           links: [
-            ["Contact us", "/contact"],
+            ["Contact us", "/registration/contact"],
             ["Site information", "/legal"],
           ],
         },
@@ -348,12 +348,12 @@ export const PRIMARY_NAV: NavItem[] = [
 
 export const MOBILE_NAV: NavLink[] = [
   ...PRIMARY_NAV.map((item) => [item.label, item.href] as NavLink),
-  ["Customers", "/customers"],
+  ["Customers", "/about/customer-stories"],
   ["Events", "/events/sapphire"],
   ["News", "/news"],
   ["Help Portal", "/help"],
   ["Careers", "/careers"],
-  ["Contact us", "/contact"],
+  ["Contact us", "/registration/contact"],
   ["Regions", "/regions"],
   ["All pages", "/all-pages"],
 ];
@@ -368,10 +368,10 @@ export const FOOTER_COLUMNS = [
       ["Use Cases", "/use-cases"],
       ["Technology Topics", "/topics"],
       ["SAP Help Portal", "/help"],
-      ["Find services", "/support"],
+      ["Find services", "/services-support"],
       ["Worldwide sites", "/regions"],
       ["All pages", "/all-pages"],
-      ["Contact us", "/contact"],
+      ["Contact us", "/registration/contact"],
     ] as NavLink[],
   },
   {
@@ -394,7 +394,7 @@ export const FOOTER_COLUMNS = [
       ["Investor Relations", "/investors"],
       ["Careers", "/careers"],
       ["News and press", "/news"],
-      ["Customer stories", "/customers"],
+      ["Customer stories", "/about/customer-stories"],
       ["Events", "/events/sapphire"],
       ["SAP Community", "/community"],
     ] as NavLink[],
@@ -441,7 +441,7 @@ const CURATED_SEARCH_INDEX: Array<[label: string, href: string, description: str
   ["GROW with SAP", "/products/erp/grow", "Cloud ERP for growing businesses"],
   ["Industries", "/industries", "Industry AI solutions from SAP"],
   ["Use cases", "/use-cases", "Turn intent into action with Joule"],
-  ["Customer stories", "/customers", "See how companies run better with SAP"],
+  ["Customer stories", "/about/customer-stories", "See how companies run better with SAP"],
   ["Partners and SAP Store", "/partners", "Partner ecosystem and marketplace"],
   ["Technology topics", "/topics", "Business and technology insights"],
   ["SAP Sapphire", "/events/sapphire", "Flagship annual event"],

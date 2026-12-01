@@ -149,6 +149,116 @@ ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
   content: ""; position: absolute; top: -1px; right: -1px;
   width: 7px; height: 7px; border-radius: 50%; background: #e90b0b;
 }
+/* Country selector: mirrors sap.com's UDEX masthead dropdown. */
+.region-switcher:not(.captured-page *) { position: relative; }
+.region-switcher-flag:not(.captured-page *) {
+  display: block; width: 20px; height: auto; max-height: 18px;
+}
+.region-switcher-panel:not(.captured-page *) {
+  position: absolute; top: 46px; right: 0; z-index: 140;
+  width: 344px; max-width: 400px; background: #fff;
+  box-shadow: 0 10px 30px 0 rgba(34, 54, 73, .25);
+  color: #000; font-family: var(--sapFontFamily, Arial, sans-serif);
+}
+.region-switcher-head:not(.captured-page *) {
+  padding: 16px 0; text-align: center;
+}
+.region-switcher-head-bordered:not(.captured-page *) {
+  border-bottom: 1px solid #eaecee;
+}
+.region-switcher-title:not(.captured-page *) {
+  font-size: 12px; font-weight: 500; line-height: 1.4; color: #000;
+}
+.region-switcher-list:not(.captured-page *) {
+  list-style: none; margin: 0; padding: 0;
+}
+.region-switcher-region:not(.captured-page *) {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 16px 12px; appearance: none;
+  border: 0; border-bottom: 1px solid #eaecee; background: transparent;
+  font: inherit; font-size: 14px; line-height: 1.4;
+  color: #223548; text-align: left; cursor: pointer;
+}
+.region-switcher-region:hover:not(.captured-page *),
+.region-switcher-back:hover:not(.captured-page *),
+.region-switcher-country:hover:not(.captured-page *) {
+  background: transparent; text-decoration: underline;
+}
+.region-switcher-chevron:not(.captured-page *) {
+  width: 7px; height: 7px; flex: 0 0 7px;
+  border: solid #223548; border-width: 0 1px 1px 0;
+  transform: rotate(-45deg);
+}
+.region-switcher-back:not(.captured-page *) {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; padding: 16px 12px; appearance: none;
+  border: 0; background: transparent;
+  font: inherit; font-size: 14px; font-weight: 500;
+  color: #000; text-align: left; cursor: pointer;
+}
+.region-switcher-back-icon:not(.captured-page *) {
+  width: 7px; height: 7px; flex: 0 0 7px;
+  border: solid #000; border-width: 0 0 1px 1px;
+  transform: rotate(45deg);
+}
+.region-switcher-search:not(.captured-page *) {
+  position: relative; margin: 2px 12px 16px;
+}
+.region-switcher-search input:not(.captured-page *) {
+  box-sizing: border-box; width: 100%; height: 36px;
+  padding: 0 36px 0 14px; border: 1px solid #5b738b; border-radius: 24px;
+  background: #f5f6f7; color: #223548;
+  font: inherit; font-size: 14px;
+  -webkit-appearance: none; appearance: none;
+}
+.region-switcher-search input:not(.captured-page *)::placeholder {
+  color: #5b738b; opacity: 1;
+}
+.region-switcher-search input:not(.captured-page *):focus {
+  outline: 2px solid #0057d2; outline-offset: 1px;
+  border-color: #0057d2; background: #fff;
+}
+.region-switcher-search-clear:not(.captured-page *) {
+  position: absolute; top: 50%; right: 7px;
+  width: 22px; height: 22px; padding: 0;
+  transform: translateY(-50%); appearance: none;
+  border: 0; border-radius: 50%; background: #d5dadd; cursor: pointer;
+}
+.region-switcher-search-clear:not(.captured-page *)::before,
+.region-switcher-search-clear:not(.captured-page *)::after {
+  content: ""; position: absolute; top: 10px; left: 6px;
+  width: 10px; height: 1px; background: #223548;
+}
+.region-switcher-search-clear:not(.captured-page *)::before { transform: rotate(45deg); }
+.region-switcher-search-clear:not(.captured-page *)::after { transform: rotate(-45deg); }
+.region-switcher-sr-only:not(.captured-page *) {
+  position: absolute; width: 0; height: 0; margin: -1px;
+  padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0;
+}
+.region-switcher-list-wrap:not(.captured-page *) {
+  position: relative; max-height: 375px; overflow-y: auto;
+}
+.region-switcher-list-wrap-scrollable:not(.captured-page *)::after {
+  content: ""; position: sticky; display: block; bottom: 0;
+  height: 40px; margin-top: -40px; z-index: 1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 100%);
+  pointer-events: none;
+}
+.region-switcher-country:not(.captured-page *) {
+  display: block; width: 100%; padding: 8px 12px;
+  appearance: none; border: 0; background: transparent;
+  font: inherit; font-size: 14px; line-height: 1.4;
+  color: #223548; text-align: left; cursor: pointer;
+}
+.region-switcher-country.active:not(.captured-page *) {
+  font-weight: 500; color: #223548;
+}
+@media (max-width: 1279px) {
+  .region-switcher-list-wrap:not(.captured-page *) { max-height: none; }
+  .region-switcher-country:not(.captured-page *) {
+    padding: 16px 12px; border-bottom: 1px solid #eaecee;
+  }
+}
 .menu-toggle:not(.captured-page *) { display: none; }
 @media (max-width: 1279px) {
   .desktop-nav:not(.captured-page *) { display: none; }
@@ -166,6 +276,9 @@ ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
   position: absolute; top: 59px; z-index: 110;
   background: #fff; box-shadow: 0 10px 30px rgba(34, 54, 73, .25);
 }
+/* Captured pages reuse the same menu panel, portalled above the captured DOM. */
+.captured-masthead-menu-layer { position: fixed; inset: 0; z-index: 1000; pointer-events: none; }
+.captured-masthead-menu-layer > .masthead-menu { pointer-events: auto; }
 .masthead-menu-mega:not(.captured-page *) { left: 0; right: 0; top: 60px; padding: 32px 72px 40px; }
 .masthead-menu-mega:not(.captured-page *) .masthead-menu-grid {
   display: grid; grid-template-columns: repeat(var(--menu-cols), minmax(0, 1fr));
@@ -182,6 +295,8 @@ ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
 .masthead-menu-title:not(.captured-page *) {
   display: flex; align-items: center; justify-content: space-between; box-sizing: border-box;
   height: 37px; padding: 8px 12px 12px 8px; border-bottom: 1px solid #eaecee;
+  /* sap.com: the title row (and its underline) starts 8px before the links. */
+  margin-inline-start: -8px;
   font-size: 14px; font-weight: 500; line-height: 16px; color: #000; text-decoration: none;
 }
 .masthead-menu-title-plain:not(.captured-page *) { align-items: flex-start; padding: 1px 12px 12px 0; }
@@ -362,12 +477,13 @@ a.masthead-menu-title:hover { color: #0057d2; text-decoration: none; }
   .stats:not(.captured-page *) { grid-template-columns: 1fr; }
 }
 
-/* SAP's captured loader class hides images until its own JS runs.
-   This local clone has no such JS, so keep every captured image visible. */
-.Image__placeholder--Oj7M3 { opacity: 1 !important; }
-/* The captured class reserves height with padding for SAP's lazy loader.
-   Local images are real files, so that padding would double their height. */
-.captured-page .Image__placeholder--Oj7M3 {
+/* Older scraped pages have no SAP runtime, so their lazy-loader placeholders
+   must be forced visible. Live captures (.captured-body) carry real <picture>
+   elements and SAP's own placeholder styles (transparent, sized by script),
+   so they keep SAP's state. */
+.captured-page:not(:has(.captured-body))
+  .Image__placeholder--Oj7M3 {
+  opacity: 1 !important;
   padding-top: 0 !important;
   height: auto !important;
 }
@@ -516,20 +632,6 @@ body:not(:has(.captured-page [data-component="BannerCountrySelector"])):has(.cap
 .home-page .TileHomepage__imageFullHeight--wduxC picture { height: 100%; }
 .home-page .TileHomepage__image--XWCEK { width: 100%; height: 100%; object-fit: cover; }
 
-/* Joule video play/pause button. SAP draws the glyph with its "SAPcom icons"
-   font, which is not captured, so use equivalent circle glyphs as masks. */
-.home-page .home-video-toggle {
-  margin-top: 16px;
-  cursor: pointer;
-  background-color: currentColor;
-  -webkit-mask: var(--home-video-glyph) center / 24px 24px no-repeat;
-  mask: var(--home-video-glyph) center / 24px 24px no-repeat;
-  --home-video-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22Zm0 1.6a9.4 9.4 0 1 0 0 18.8 9.4 9.4 0 0 0 0-18.8ZM9.6 7.8c.44 0 .8.36.8.8v6.8a.8.8 0 0 1-1.6 0V8.6c0-.44.36-.8.8-.8Zm4.8 0c.44 0 .8.36.8.8v6.8a.8.8 0 0 1-1.6 0V8.6c0-.44.36-.8.8-.8Z'/%3E%3C/svg%3E");
-}
-.home-page .home-video-toggle[data-state="paused"] {
-  --home-video-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22Zm0 1.6a9.4 9.4 0 1 0 0 18.8 9.4 9.4 0 0 0 0-18.8ZM9.8 7.6a.8.8 0 0 1 .8-.1l6 4a.8.8 0 0 1 0 1.33l-6 4A.8.8 0 0 1 9.4 16.2V8.2c0-.25.13-.48.4-.6Z'/%3E%3C/svg%3E");
-}
-
 /* "Contact us" flyout panel layout (rules from the live ContactUs chunk,
    which the captured styles don't include). */
 .Content__row--MeiRF { align-items: center; display: flex; flex-direction: column; }
@@ -569,27 +671,11 @@ body:not(:has(.captured-page [data-component="BannerCountrySelector"])):has(.cap
   .home-page .LegoBackground__containerFixed--Z_OTv { height: 550px !important; }
 }
 
-/* Size variants SAP's JS picks per breakpoint after hydration. The captured
-   markup carries the desktop (>=1280px) variants; step them down to the
-   classes live uses at smaller widths (measured at 1300/1000/800/400px). */
-@media (max-width: 1279px) {
-  /* Promo tile headlines: headline-s -> headline-xs. */
-  .home-page .TilePromoItem__headline--TVisb.Headline__headline-s--cO80X.Headline__medium--irDyM {
-    font-size: var(--udexTypographyHeadingMediumXSFontSize);
-  }
-  /* Floating "Contact us": label pill -> square icon button. */
-  .home-page .Flyout__opener--i_uwb { padding: var(--udexSpacer16); }
-  .home-page .Flyout__opener--i_uwb > .Flyout__title--Y5t3N { display: none; }
-}
+/* Class variants SAP's JS swaps per breakpoint (headline sizes, buttons,
+   the Contact us button...) are applied in CapturedRuntimeEnhancer. */
 @media (max-width: 979px) {
-  /* Hero text column: 50% -> full width. */
+  /* Hero text column: 50% -> full width (an inline style on live). */
   .home-page .LegoContainer__content--IlXI7 > * { width: 100% !important; }
-  /* Promo tile buttons: Button__l -> Button__m. */
-  .home-page .TilePromoItem__button--lZicU.Button__l--wew_t { min-height: 36px; padding: 8px 9px; }
-  /* Joule titles: headline-xxs (20px) -> headline-xxxs (18px). */
-  .home-page .TextItem__title--fbWFy.Headline__headline-xxs--MKrVj.Headline__medium--irDyM {
-    font-size: var(--udexTypographyHeadingMediumXXXSFontSize);
-  }
 }
 
 /* Official SAP MENA country banner (overlay bar over the hero). */
@@ -1140,4 +1226,33 @@ body:has(.captured-page ds-secondary-navigation) .sap-country-banner { top: 132p
   .account-interest-search-row { flex-direction: column; align-items: stretch; }
   .account-interest-search-row .account-form-input { max-width: none; }
   .account-form-actions .btn { flex: 1 1 auto; }
+}
+
+/* Canadian spend-management capture: sap.com renders the masthead as an
+   empty 60px bar once its web components hydrate; the captured light DOM is
+   hidden, so keep the bar and color without exposing those raw menu labels.
+   The MENA capture on /products/spend-management keeps SAP's real masthead. */
+.page-canada-products-spend-management #header {
+  height: 60px;
+  background: #f5f6f7;
+}
+.page-canada-products-spend-management #header > * {
+  display: none !important;
+}
+
+/* Captured pages hold a frozen copy of sap.com's inline video player; it is
+   replaced by a working one in AnimatedHome (hidden until then, as on sap.com
+   where the block is empty until the player loads). */
+.captured-page .VideoContainer__root--KB9gf udex-media-player:not([data-clone-ready]) {
+  display: none;
+}
+.captured-page .VideoContainer__root--KB9gf {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Images sap.com renders only below its 1280px breakpoint (no desktop
+   rendition), added to captured pages that were taken at desktop width. */
+@media (min-width: 1280px) {
+  .captured-page .clone-below-1280 { display: none; }
 }

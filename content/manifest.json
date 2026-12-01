@@ -569,7 +569,7 @@
   },
   "about/legal/copyright": {
     "title": "Copyright | About SAP",
-    "description": "Learn about SAP"
+    "description": "Learn about SAP's copyright policy and how you can use SAP's intellectual property."
   },
   "about/legal/impressum": {
     "title": "Legal Disclosure | SAP",
@@ -585,11 +585,11 @@
   },
   "about/legal/privacy": {
     "title": "SAP Privacy Statement",
-    "description": "Learn about SAP"
+    "description": "Learn about SAP's privacy policy and how we collect and use personal data."
   },
   "about/legal/privacy/cookies": {
     "title": "Cookie Statement | SAP Privacy Statement",
-    "description": "Learn about SAP"
+    "description": "Learn about SAP's privacy policy and how we use cookies."
   },
   "about/legal/privacy/cpra-metrics": {
     "title": "SAP CPRA Metrics",
@@ -597,11 +597,11 @@
   },
   "about/legal/terms-of-use": {
     "title": "Terms of Use for SAP Websites | About SAP",
-    "description": "Local copy of terms of use."
+    "description": ""
   },
   "about/legal/trademark": {
     "title": "Trademark",
-    "description": "Explore SAP"
+    "description": "Explore SAP's comprehensive list of registered and unregistered trademarks in Germany and globally. Stay updated on SAP's trademark usage guidelines and notices."
   },
   "about/regional-management-team": {
     "title": "SAP Americas Management Team",
@@ -1103,6 +1103,10 @@
     "title": "SAP Österreich | Software, Geschäftsanwendungen & Tech",
     "description": "Werden Sie dank der besten Cloud-, Plattform- und Nachhaltigkeitslösungen von SAP zu einem intelligenten Unternehmen – unabhängig von Branche und Größe."
   },
+  "austria/index": {
+    "title": "SAP Österreich | Software, Geschäftsanwendungen & Tech",
+    "description": "Werden Sie dank der besten Cloud-, Plattform- und Nachhaltigkeitslösungen von SAP zu einem intelligenten Unternehmen  –  unabhängig von Branche und Größe."
+  },
   "author/annalee-mcwilliams": {
     "title": "SAP Author",
     "description": ""
@@ -1411,19 +1415,79 @@
     "title": "SAP Brasil | Software e Soluções Inteligentes na Nuvem",
     "description": "Explore o software e a tecnologia líderes de mercado da SAP. Torne-se uma Empresa Inteligente e sustentável com as melhores soluções em nuvem, plataformas e sustentabilidade, seja qual for o setor ou o porte de sua empresa."
   },
+  "brazil/index": {
+    "title": "SAP Brasil | Software e Soluções Inteligentes na Nuvem",
+    "description": "Explore o software e a tecnologia líderes de mercado da SAP. Torne-se uma Empresa Inteligente e sustentável com as melhores soluções em nuvem, plataformas e sustentabilidade, seja qual for o setor ou o porte de sua empresa."
+  },
   "bulgaria": {
     "title": "Търговски софтуер | Софтуер за управление на бизнеса | SAP",
     "description": "Разгледайте водещите на пазара софтуер и технологии от SAP. Превърнете се в интелигентно и устойчиво предприятие с най-добрите решения за облак, платформа и устойчивост независимо от отрасла и размерите на предприятието ви."
   },
+  "bulgaria/index": {
+    "title": "Търговски софтуер | Софтуер за управление на бизнеса | SAP",
+    "description": "Разгледайте водещите на пазара софтуер и технологии от SAP. Превърнете се в интелигентно и устойчиво предприятие с най-добрите решения за облак, платформа и устойчивост независимо от отрасла и размерите на предприятието ви."
+  },
+  "campaigns/nl/customer-experience-connect": {
+    "title": "Customer Experience Connect subscription page",
+    "description": "Subscription page for Customer Experience Connect event updates."
+  },
+  "campaigns/nl/finance-connect": {
+    "title": "Finance Connect subscription page",
+    "description": "Subscription page for Finance Connect event updates."
+  },
+  "campaigns/nl/fusion": {
+    "title": "Fusion subscription page",
+    "description": "Subscription page that collects interest in getting updates about the Fusion event."
+  },
+  "campaigns/nl/innovation-and-transformation-newsletter": {
+    "title": "Innovation & Transformation Newsletter SAP Services and Support",
+    "description": "Stay informed around innovation and transformation from SAP Digital Business Services and its related service and support offerings."
+  },
+  "campaigns/nl/sap-connect-virtual": {
+    "title": "SAP Connect Virtual subscription page",
+    "description": "Subscription page for SAP Connect Virtual"
+  },
+  "campaigns/nl/sap-sapphire": {
+    "title": "SAP Sapphire Virtual Subscription",
+    "description": "Subscription to be notified when SAP Sapphire Virtual related updates become available"
+  },
+  "campaigns/nl/sap-sapphire-emea": {
+    "title": "SAP Sapphire Barcelona subscription page",
+    "description": "SAP Sapphire, EMEA, Europe, Business AI, Bring out your best in your business"
+  },
+  "campaigns/nl/sap-sapphire-orlando": {
+    "title": "SAP Sapphire & ASUG Annual Conference Orlando subscription page",
+    "description": "Sign up to be notified when new information related to SAP Sapphire & ASUG Annual Conference Orlando becomes available and registration opens."
+  },
+  "campaigns/nl/sap-spend-connect": {
+    "title": "Spend Connect subscription page",
+    "description": "Subscription page for Spend Connect event updates."
+  },
+  "campaigns/nl/sap-teched-emea": {
+    "title": "SAP TechEd Barcelona notification page",
+    "description": "Subscription to be notified when SAP TechEd Barcelona related updates become available."
+  },
   "campaigns/nl/sap-teched-subscription": {
     "title": "SAP TechEd Subscription",
     "description": "Subscription to be notified when SAP TechEd related updates become available."
+  },
+  "campaigns/nl/success-connect": {
+    "title": "Success Connect subscription page",
+    "description": "Subscription page for Success Connect event updates."
+  },
+  "campaigns/nl/supply-chain-connect": {
+    "title": "Supply Chain Connect subscription page",
+    "description": "Subscription page for Supply Chain Connect event updates."
   },
   "canada": {
     "title": "SAP Software Solutions | Business Applications and Technology",
     "description": "Explore market-leading software and technology from SAP. Become an intelligent, sustainable enterprise with the best in cloud, platform, and sustainability solutions – no matter your industry or size."
   },
   "canada-fr": {
+    "title": "SAP | Logiciels innovants de gestion d’entreprise",
+    "description": "Découvrez les logiciels et les technologies de SAP, qui font partie des leaders du marché. Devenez une entreprise intelligente et durable avec le meilleur du cloud, des plateformes et des solutions de durabilité, peu importe votre secteur et votre taille."
+  },
+  "canada-fr/index": {
     "title": "SAP | Logiciels innovants de gestion d’entreprise",
     "description": "Découvrez les logiciels et les technologies de SAP, qui font partie des leaders du marché. Devenez une entreprise intelligente et durable avec le meilleur du cloud, des plateformes et des solutions de durabilité, peu importe votre secteur et votre taille."
   },
@@ -1487,6 +1551,10 @@
     "title": "What is an HRMS? | SAP",
     "description": "Discover how HRMS software solutions can help businesses optimize performance management, talent management, payroll, people analytics, and more."
   },
+  "canada/products/spend-management": {
+    "title": "Spend Management Software Solutions | SAP",
+    "description": "Learn how AI-powered spend management software from SAP can help you execute, govern, and optimize spend at scale."
+  },
   "canada/products/technology-platform/integration": {
     "title": "Integration Suite | Business Process Integration | SAP",
     "description": "With SAP Integration Suite, seamlessly connect applications and automate business processes across diverse environments to drive efficiency and scale."
@@ -1500,8 +1568,8 @@
     "description": ""
   },
   "careers": {
-    "title": "Build a Future at SAP | SAP Careers",
-    "description": "Work on technology that helps the world run better, while building a career that grows with you."
+    "title": "Build a future at SAP | SAP Careers",
+    "description": "Build your career at SAP. Explore roles across technology, consulting, sales, and more — and join a global team powering businesses worldwide."
   },
   "central-asia-caucasus": {
     "title": "Программные продукты для компаний | Программное обеспечение | SAP",
@@ -1555,6 +1623,10 @@
     "title": "Poslovni programi za mala i srednja poduzeća | SAP",
     "description": "Istražite vodeći softver i tehnologiju na tržištu iz SAP-a. Postanite inteligentno, održivo poduzeće s najboljim rješenjima u oblaku, na platformi i s obzirom na održivost - bez obzira na granu industrije ili veličinu."
   },
+  "croatia/index": {
+    "title": "Poslovni programi za mala i srednja poduzeća | SAP",
+    "description": "Istražite vodeći softver i tehnologiju na tržištu iz SAP-a. Postanite inteligentno, održivo poduzeće s najboljim rješenjima u oblaku, na platformi i s obzirom na održivost - bez obzira na granu industrije ili veličinu."
+  },
   "customers": {
     "title": "What Companies Use SAP? | SAP Customer Reviews & Stories",
     "description": "Explore customer reviews from some of the 320,000 satisfied SAP clients who are transforming their businesses with SAP software and services."
@@ -1563,7 +1635,83 @@
     "title": "Podnikové informační systémy SAP pro vaše podnikání | SAP",
     "description": "Seznamte se se špičkovým softwarem a technologiemi od SAP. Staňte se inteligentním a udržitelným podnikem pomocí nejlepších cloudových, platformních a udržitelných řešení – bez ohledu na odvětví nebo velikost."
   },
+  "cz/index": {
+    "title": "Podnikové informační systémy SAP pro vaše podnikání | SAP",
+    "description": "Seznamte se se špičkovým softwarem a technologiemi od SAP. Staňte se inteligentním a udržitelným podnikem pomocí nejlepších cloudových, platformních a udržitelných řešení – bez ohledu na odvětví nebo velikost."
+  },
+  "dashboard": {
+    "title": "SAP.com Dashboard",
+    "description": "Optimize your SAP experience with access to recommended courses, tutorials, and free trials based on your business needs and interests."
+  },
+  "dashboard/demos": {
+    "title": "Demos",
+    "description": "View recommended SAP product demos based on your selected interests."
+  },
+  "dashboard/events": {
+    "title": "Events",
+    "description": "View recommended SAP events based on your selected interests, and search for more events that meet your business needs."
+  },
+  "dashboard/learnings": {
+    "title": "Learnings",
+    "description": "View recommended SAP courses and developer tutorials based on your selected interests, and search for more courses and tutorials that meet your needs."
+  },
+  "dashboard/marketing-preferences": {
+    "title": "Marketing Communication Preferences",
+    "description": "Manage the marketing communications and newsletter subscriptions you receive from SAP."
+  },
+  "dashboard/newsletters": {
+    "title": "Newsletters",
+    "description": "View recommended SAP newsletters based on your selected interests, and search for more newsletters that meet your business needs."
+  },
+  "dashboard/newsletters-group/general": {
+    "title": "Newsletters",
+    "description": "View recommended SAP newsletters based on your selected interests, and search for more newsletters that meet your business needs."
+  },
+  "dashboard/newsletters-group/industries": {
+    "title": "Newsletters",
+    "description": "View recommended SAP newsletters based on your selected interests, and search for more newsletters that meet your business needs."
+  },
+  "dashboard/newsletters-group/learning": {
+    "title": "Newsletters",
+    "description": "View recommended SAP newsletters based on your selected interests, and search for more newsletters that meet your business needs."
+  },
+  "dashboard/newsletters-group/mynewsletters": {
+    "title": "Newsletters",
+    "description": "View recommended SAP newsletters based on your selected interests, and search for more newsletters that meet your business needs."
+  },
+  "dashboard/newsletters-group/products": {
+    "title": "Newsletters",
+    "description": "View recommended SAP newsletters based on your selected interests, and search for more newsletters that meet your business needs."
+  },
+  "dashboard/newsletters-group/services-and-support": {
+    "title": "Newsletters",
+    "description": "View recommended SAP newsletters based on your selected interests, and search for more newsletters that meet your business needs."
+  },
+  "dashboard/recently-viewed": {
+    "title": "Recently Viewed",
+    "description": "Optimize your SAP experience by accessing recently viewed content and saving it for later."
+  },
+  "dashboard/recommendations": {
+    "title": "Content Recommendations",
+    "description": "Get more from your SAP experience with content recommendations based on your interests."
+  },
+  "dashboard/saved-items": {
+    "title": "Saved Items",
+    "description": "Customize your SAP experience by viewing all your saved content in one place."
+  },
+  "dashboard/trials": {
+    "title": "Free Trials",
+    "description": "View recommended SAP software trials based on your selected interests, and search for more free trials that meet your business needs."
+  },
+  "dashboard/what-is-new": {
+    "title": "What’s New?",
+    "description": "Find new content based on your selected interests and content types. If you change your selections at any point, the system will remember when you log in again."
+  },
   "denmark": {
+    "title": "SAP software-løsninger - Forretningsløsninger | SAP",
+    "description": "SAP software og forretningsløsninger kan hjælpe din virksomhed uanset branche og størrelse. Gør din virksomhed mere intelligent og bæredygtig."
+  },
+  "denmark/index": {
     "title": "SAP software-løsninger - Forretningsløsninger | SAP",
     "description": "SAP software og forretningsløsninger kan hjælpe din virksomhed uanset branche og størrelse. Gør din virksomhed mere intelligent og bæredygtig."
   },
@@ -1586,6 +1734,10 @@
   "design/stories-resources/people-at-the-center-of-digital-transformation": {
     "title": "Putting People at the Center of Digital Transformation | SAP Design",
     "description": "Schaeffler and SAP teamed up to apply a human-centered design approach for more successful change management."
+  },
+  "discover/art-at-sap/index": {
+    "title": "Art at SAP: Explore On-site and Virtual Exhibits | SAP",
+    "description": "SAP supports contemporary art in all its forms – and the artists who create it. We welcome you to visit ongoing exhibitions at our Walldorf training center and online."
   },
   "engage/sap-sales-and-service-cloud-evolution": {
     "title": "SAP Sales and Service Cloud Evolution",
@@ -1670,6 +1822,10 @@
   "events/connect/virtual/flow/sap/scv25/catalog-virtual/page/catalog/session/1754955535678001mncy": {
     "title": "1754955535678001mncy",
     "description": "Local copy of 1754955535678001mncy."
+  },
+  "events/eur-sap-cloud-erp-spotlight": {
+    "title": "SAP Cloud ERP Spotlight",
+    "description": ""
   },
   "events/finder": {
     "title": "Events Finder | SAP Events",
@@ -1831,6 +1987,10 @@
     "title": "SAP Enterprise Cloud Services SOC 1 Audit Report Q1 2025",
     "description": ""
   },
+  "germany/index": {
+    "title": "SAP Unternehmenssoftware | Geschäftsanwendungen und Technologie",
+    "description": "Informieren Sie sich über marktführende Software und Technologie von SAP. Werden Sie dank der besten Cloud-, Plattform- und Nachhaltigkeitslösungen zu einem intelligenten, nachhaltigen Unternehmen – unabhängig von Ihrer Branche und Größe."
+  },
   "germany/office-locations": {
     "title": "Seite nicht gefunden | SAP",
     "description": "Leider kann diese Seite nicht gefunden werden. Durchsuchen Sie SAP.com oder sehen Sie sich die auf Ihrer Suche basierenden Empfehlungen an."
@@ -1868,8 +2028,8 @@
     "description": "Fedezze fel az SAP piacvezető szoftvereit és technológiáit. Legyen vállalata intelligens és fenntartható a legjobb felhő-, platform- és fenntarthatósági megoldásokkal – iparágtól és mérettől függetlenül."
   },
   "index": {
-    "title": "SAP Software Solutions | Business Applications and Technology",
-    "description": "Explore market-leading software and technology from SAP. Become an intelligent, sustainable enterprise with cloud, platform, and sustainability solutions."
+    "title": "SAP MENA | ERP System  Business Software Solutions | SAP",
+    "description": "Read how the software & business solutions from SAP Saudi KSA can help you turn data into better decisions and find the ERP system that's right for you and your business."
   },
   "india": {
     "title": "SAP India: Business Software Solutions",
@@ -1909,7 +2069,7 @@
   },
   "industries/autonomous-project-delivery": {
     "title": "Autonomous Project Delivery | SAP",
-    "description": "Elevate project delivery with AI to boost margins, optimize resources, and improve client satisfaction across the project lifecycle."
+    "description": "Elevate project delivery with AI to boost margins, optimize resources, and improve client satisfaction across the project lifecycle."
   },
   "industries/autonomous-regulated-manufacturing": {
     "title": "Autonomous Regulated Manufacturing | SAP",
@@ -1917,7 +2077,7 @@
   },
   "industries/autonomous-revenue-growth-management": {
     "title": "Autonomous Revenue Growth Management | SAP",
-    "description": "Learn about Autonomous Revenue Growth Management including core challenges faced by industries and benefits driven by SAP solutions."
+    "description": "Learn about Autonomous Revenue Growth Management including core challenges faced by industries and benefits driven by SAP solutions."
   },
   "industries/autonomous-unified-commerce": {
     "title": "Autonomous Unified Commerce | SAP",
@@ -1937,7 +2097,7 @@
   },
   "industries/defense-security": {
     "title": "Defense and Security Solutions | SAP",
-    "description": "Learn how defense security strategies integrate SAP Business AI and innovation to enhance your organization"
+    "description": "Learn how defense security strategies integrate SAP Business AI and innovation to enhance your organization's competitiveness and risk management globally."
   },
   "industries/education-research": {
     "title": "Education Software and Research Software | SAP",
@@ -1973,7 +2133,7 @@
   },
   "industries/media-sports-entertainment": {
     "title": "Media, Sports, and Entertainment Solutions | SAP",
-    "description": "Explore SAP"
+    "description": "Explore SAP's AI-powered software for media, entertainment, and sports to optimize costs, maximize asset value and personalize customer engagements."
   },
   "industries/mill-products": {
     "title": "Mill Products Industry Software | SAP",
@@ -1981,7 +2141,7 @@
   },
   "industries/mining": {
     "title": "Mining Industry Software | SAP",
-    "description": "Transform your operations using SAP"
+    "description": "Transform your operations using SAP's AI-enhanced mining industry software to drive efficiency, sustainability, and growth for enterprises."
   },
   "industries/oil-gas-energy": {
     "title": "Oil and Gas Software and Energy Software | SAP",
@@ -1993,7 +2153,7 @@
   },
   "industries/retail": {
     "title": "Retail Industry Software | SAP",
-    "description": "Enhance your business with AI-powered retail industry software with cloud for retail and ai in retail industry to boost efficiency for customers."
+    "description": "Enhance your business with AI-powered retail industry software with cloud for retail and ai in retail industry to boost efficiency for customers. "
   },
   "industries/telecommunications": {
     "title": "Telecommunications Industry Software | SAP",
@@ -2005,7 +2165,7 @@
   },
   "industries/travel-transportation": {
     "title": "Travel and Transportation Industry Software | SAP",
-    "description": "Transform passenger and cargo operations across airlines, rail, public transit, and trucking and logistics with integrated, AI-enabled solutions from SAP."
+    "description": "Transform passenger and cargo operations across airlines, rail, public transit, and trucking and logistics with integrated, AI-enabled solutions from SAP. "
   },
   "industries/utilities": {
     "title": "Utilities Software | SAP",
@@ -2013,7 +2173,7 @@
   },
   "industries/wholesale-distribution": {
     "title": "Wholesale Distribution Industry Software | SAP",
-    "description": "Wholesale distribution software and technologies from SAP can help with inventory management, logistics, CRM, and financial management."
+    "description": "Wholesale distribution software and technologies from SAP can help with inventory management, logistics, CRM, and financial management. "
   },
   "insights/viewpoints/a-playbook-for-machine-learning-projects-that-work": {
     "title": "A Playbook for Machine Learning Projects That Work | SAP",
@@ -2207,13 +2367,433 @@
     "title": "SAP الشرق الأوسط وشمال أفريقيا | حلول برامج الأعمال ونظام إدارة موارد المؤسسات | SAP",
     "description": "استكشف التقنيات والبرامج الرائدة في السوق من SAP. ويمكنك أن تصبح مؤسسة ذكية ومستدامة من خلال استخدام أفضل الحلول السحابية وحلول النظام الأساسي والاستدامة – بغض النظر عن مجال عملك أو حجمه."
   },
+  "mena-ar/about": {
+    "title": "حول SAP",
+    "description": "About SAP: إكتشف ما هو SAP وكيف بإمكانه أن يخدم شركتك. إحصل على معلومات عن وظائف SAP و فرص تدريبية ومعلومات للمستثمرين والمحللين أيضا.\n\n"
+  },
+  "mena-ar/about/company": {
+    "title": "معلومات الشركة | حول SAP SE",
+    "description": "تعرف على المزيد عن شركتنا – الحصول على حقائق SAP وملف تعريف الشركة ومعلومات الأعمال."
+  },
+  "mena-ar/about/csr": {
+    "title": "CSR & Corporate Citizenship | About SAP SE",
+    "description": "SAP is driving corporate social responsibility (CSR) initiatives to ensure a sustainable future for our communities, our customers, and our company."
+  },
+  "mena-ar/about/customer-appreciation-network": {
+    "title": "Join SAP Customer Appreciation Network | About SAP ",
+    "description": " Expand your network, unlock exclusive perks, and stay informed. Join SAP Customer Appreciation Network today and watch your benefits grow with you. "
+  },
+  "mena-ar/about/customer-stories": {
+    "title": "ما الشركات التي تستخدم حلول SAP؟ | تقييمات عملاء شركة SAP وقصصهم",
+    "description": "استكشف تقييمات العملاء من بين 320000 عميل من عملاء شركة SAP الراضين الذين يجرون تحوُّلاً حقيقيًا في شركاتهم باستخدام برامج شركة SAP وخدماتها."
+  },
+  "mena-ar/about/ethics-and-compliance": {
+    "title": "Ethics and Compliance | About SAP",
+    "description": "SAP maintains an ethics and compliance program based on its global code of conduct, governance policies, employee training, and confidential reporting and investigation procedures."
+  },
+  "mena-ar/about/inclusion": {
+    "title": "Inclusion at SAP",
+    "description": "At SAP, we embrace and encourage different perspectives and believe we are made stronger by our unique combination of culture, race, ethnicity, age, gender, sexual orientation, gender identity or expression, physical or mental ability, and work-life situations. "
+  },
+  "mena-ar/about/influence-adopt": {
+    "title": "Customer Influence and adoption | SAP",
+    "description": "Shape SAP product development, share feedback, test upcoming innovations, and adopt new solutions early through SAP Customer Influence programs."
+  },
+  "mena-ar/about/regional-management-team": {
+    "title": "SAP Americas Management Team",
+    "description": "Meet the SAP Americas Leadership Team. Learn more about how they help companies run better."
+  },
+  "mena-ar/about/startups": {
+    "title": "حول SAP",
+    "description": "About SAP: إكتشف ما هو SAP وكيف بإمكانه أن يخدم شركتك. إحصل على معلومات عن وظائف SAP و فرص تدريبية ومعلومات للمستثمرين والمحللين أيضا.\n\n"
+  },
+  "mena-ar/about/trust-center": {
+    "title": "SAP Trust Center | Security, Privacy, Cloud Status & More",
+    "description": "Learn about our security and data protection measures, regular compliance checks through internal reviews and audits, and availability of our cloud services worldwide."
+  },
+  "mena-ar/about/user-groups": {
+    "title": "SAP User Groups | Customer Engagement | SAP",
+    "description": "SAP user groups are independent, not-for-profit organizations dedicated to educating members, facilitating customer involvement, and influencing SAP's strategy."
+  },
+  "mena-ar/about/what-is-sap": {
+    "title": "ما المقصود بشركة SAP؟ | التعريف والمعنى",
+    "description": "تشير SAP إلى تطبيقات ومنتجات النظام في معالجة البيانات. شركة SAP هي الشركة الرائدة في مجال برامج تخطيط موارد المؤسسة (ERP) وتقدّم خدماتها لجميع الشركات بمختلف أحجامها. اقرأ المزيد."
+  },
+  "mena-ar/about/workplace-health-well-being": {
+    "title": "Health and Well-Being",
+    "description": "Learn how SAP fosters a healthy workplace culture by empowering people with innovative mental, emotional, and physical health and well-being programs."
+  },
   "mena-ar/index": {
     "title": "SAP الشرق الأوسط وشمال أفريقيا | حلول برامج الأعمال ونظام إدارة موارد المؤسسات | SAP",
     "description": "استكشف التقنيات والبرامج الرائدة في السوق من SAP. ويمكنك أن تصبح مؤسسة ذكية ومستدامة من خلال استخدام أفضل الحلول السحابية وحلول النظام الأساسي والاستدامة – بغض النظر عن مجال عملك أو حجمه."
   },
+  "mena-ar/industries": {
+    "title": "برامج الصناعة وحلول industry cloud | SAP",
+    "description": "مع أكثر من 40 عامًا من الخبرة في 25 قطاعًا في الصناعة، تقدم SAP حلولاً جديرة بالثقة لجميع احتياجاتك وأهدافك الخاصة بالصناعة – حتى تتمكن شركتك من إدارة أعمالها بشكل أفضل وأسرع وأكثر ربحية الآن وفي المستقبل."
+  },
+  "mena-ar/industries/aerospace-defense": {
+    "title": "برامج الطيران والدفاع | SAP",
+    "description": "استكشف حلول تصنيع الطيران التي تدير المشاريع الهندسية المعقدة عبر دورة حياة المنتج الكاملة باستخدام برنامج ERP الشامل."
+  },
+  "mena-ar/industries/agribusiness": {
+    "title": "برامج صناعة الأعمال الزراعية | SAP",
+    "description": "قم بتبسيط العمليات وإدارة المخزون والعمالة والتحكم في التكاليف لتلبية متطلبات إدارة الأعمال الزراعية."
+  },
+  "mena-ar/industries/automotive": {
+    "title": "برامج صناعة السيارات | SAP",
+    "description": "يمكنك استكشاف برامج صناعة السيارات من SAP التي تدعم عمليات تكنولوجيا المعلومات في مجال صناعة السيارات للشركات المصنعة بالإضافة إلى أنها تسهل تقديم خدمات تنقل جديدة للعملاء."
+  },
+  "mena-ar/industries/autonomous-adaptive-production": {
+    "title": "الإنتاج التكيفي الذاتي | SAP",
+    "description": "يمكنك تحسين عمليات التصميم حسب الطلب من خلال أتمتة التكوين والتسعير والتخطيط لتقليل الأخطاء والتكاليف والمهل."
+  },
+  "mena-ar/industries/autonomous-asset-management": {
+    "title": "إدارة الأصول الذاتية | SAP",
+    "description": "عزز وقت تشغيل الإنتاج وهوامش الربح باستخدام وكلاء الذكاء الاصطناعي الذين ينسقون الأصول والصيانة وسلاسل التوريد."
+  },
+  "mena-ar/industries/autonomous-commodity-management": {
+    "title": "الإدارة الذاتية للسلع | SAP",
+    "description": "قم بأتمتة تداول السلع باستخدام الذكاء الاصطناعي المتوافق مع الخدمات اللوجستية والتسويات المالية لتقليل المخاطر وتحسين الكفاءة."
+  },
+  "mena-ar/industries/autonomous-project-delivery": {
+    "title": "تسليم المشروع بشكل مستقل | SAP",
+    "description": "ارفع مستوى تسليم المشروع باستخدام الذكاء الاصطناعي لزيادة الهوامش وتحسين الموارد وتحسين رضا العملاء عبر دورة حياة المشروع."
+  },
+  "mena-ar/industries/autonomous-regulated-manufacturing": {
+    "title": "التصنيع المنظم ذاتيًا | SAP",
+    "description": "قم بأتمتة التصنيع المنظم مع التخطيط الموحد والجودة لتحسين الإنتاج واكتشاف الحالات الشاذة وضمان الامتثال."
+  },
+  "mena-ar/industries/autonomous-revenue-growth-management": {
+    "title": "إدارة نمو الإيرادات الذاتية | SAP",
+    "description": "تعرف على إدارة نمو الإيرادات الذاتية بما في ذلك التحديات الأساسية التي تواجهها الصناعات والفوائد التي تحركها حلول SAP."
+  },
+  "mena-ar/industries/autonomous-unified-commerce": {
+    "title": "تجارة موحدة ذاتية | SAP",
+    "description": "يمكنك توفير تجارب عملاء تفاعلية من خلال توحيد القنوات ومواءمة الطلب والعرض والاستيفاء من خلال التنسيق المدعوم بالذكاء الاصطناعي."
+  },
+  "mena-ar/industries/chemicals": {
+    "title": "Chemical Industry Software | SAP",
+    "description": "Chemicals software from SAP fuels innovation and helps increase supply chain agility to drive more profitable growth."
+  },
+  "mena-ar/industries/construction-real-estate": {
+    "title": "برامج صناعة البناء والعقارات | SAP",
+    "description": "يساعد برنامج إدارة مشاريع البناء من SAP الشركات على التخطيط والعمل بشكل أكثر فعالية عبر صناعات البناء والعقارات."
+  },
+  "mena-ar/industries/consumer-products": {
+    "title": "برامج صناعة المنتجات الاستهلاكية | SAP",
+    "description": "تعرَّف على كيفية استخدام شركات المنتجات الاستهلاكية لشركة SAP لتصبح مؤسسات ذكية ومرنة وتحفز التجارب المخصصة والنمو المستدام على نطاق واسع."
+  },
+  "mena-ar/industries/defense-security": {
+    "title": "حلول الدفاع والأمن | SAP",
+    "description": "تعرف على كيفية دمج استراتيجيات الأمن الدفاعي مع SAP Business AI والابتكار لتعزيز القدرة التنافسية لمؤسستك وإدارة المخاطر على مستوى العالم."
+  },
+  "mena-ar/industries/education-research": {
+    "title": "برامج التعليم وبرامج البحث | SAP",
+    "description": "اكتشف كيف تساعد البرامج من SAP مؤسسات التعليم والبحث على تبسيط العمليات والحصول على رؤى أعمق من البيانات وتحسين خدمات الطلاب."
+  },
+  "mena-ar/industries/financial-services": {
+    "title": "الخدمات المالية | صناعة SAP",
+    "description": "أطلق العنان لقوة برنامج الخدمات المالية من SAP المصمم لتلبية الاحتياجات المعقدة للخدمات المصرفية السحابية والتأمين وعمليات الاستثمار."
+  },
+  "mena-ar/industries/government": {
+    "title": "برامج الحكومة | SAP",
+    "description": "اكتشف كيف تساعد البرامج المقدمة من SAP الحكومة على تقديم خدمات أفضل وتحسين إدارة البرامج وتحسين تجربة الموظفين."
+  },
+  "mena-ar/industries/healthcare": {
+    "title": "برامج صناعة الرعاية الصحية | SAP",
+    "description": "اكتشف كيف يربط SAP Autonomous Enterprise Suite العمليات السريرية والمالية وسلسلة التوريد والقوى العاملة لتحسين نتائج المرضى ودفع أداء الرعاية الصحية."
+  },
+  "mena-ar/industries/high-tech": {
+    "title": "برامج صناعة التكنولوجيا العالية | SAP",
+    "description": "تساعد حلول الصناعة عالية التقنية من SAP شركات الإلكترونيات والبرامج والأجهزة وتصنيع المعدات الأصلية وأشباه الموصلات على الابتكار والتكيف مع السوق المتغيرة."
+  },
+  "mena-ar/industries/industrial-manufacturing": {
+    "title": "برامج التصنيع الصناعي | SAP",
+    "description": "استكشف حلول التصنيع الصناعي الاستراتيجية التي تعمل على تحسين العمليات وزيادة الكفاءة باستخدام برنامج ERP المبتكر."
+  },
+  "mena-ar/industries/life-sciences": {
+    "title": "برامج وحلول علوم الحياة | SAP",
+    "description": "اكتشف حلولًا لبرامج علوم الحياة التي تعزز نتائج المرضى وتبسط سلاسل التوريد وتدفع الذكاء الاصطناعي والتحول الرقمي."
+  },
+  "mena-ar/industries/media-sports-entertainment": {
+    "title": "حلول الوسائط والرياضة والترفيه | SAP",
+    "description": "استكشف برنامج SAP المدعوم بالذكاء الاصطناعي للوسائط والترفيه والرياضة لتحسين التكاليف وزيادة قيمة الأصول وتخصيص تفاعلات العملاء."
+  },
+  "mena-ar/industries/mill-products": {
+    "title": "برامج صناعة منتجات المطاحن | SAP",
+    "description": "اكتشف برامج منتجات المطاحن من SAP لمواد البناء والكابلات والأسلاك والمعادن والورق والتغليف وصناعات النسيج."
+  },
+  "mena-ar/industries/mining": {
+    "title": "برامج صناعة التعدين | SAP",
+    "description": "قم بتحويل عملياتك باستخدام برنامج SAP لصناعة التعدين المحسّن بالذكاء الاصطناعي لدفع الكفاءة والاستدامة والنمو للمؤسسات."
+  },
+  "mena-ar/industries/oil-gas-energy": {
+    "title": "برامج النفط والغاز وبرامج الطاقة | SAP",
+    "description": "استكشف برامج قطاع النفط والغاز التي تعمل على دفع عجلة التحول الرقمي والتميز التشغيلي من خلال SAP Business AI وإستراتيجيات الاستدامة."
+  },
+  "mena-ar/industries/professional-services": {
+    "title": "برنامج التشغيل الآلي للخدمات الاحترافية | SAP",
+    "description": "اكتشف كيف تعمل برامج التشغيل الآلي للخدمات الاحترافية من SAP على دفع التحول الرقمي والتميز التشغيلي عبر الشركات."
+  },
+  "mena-ar/industries/retail": {
+    "title": "برامج صناعة البيع بالتجزئة | SAP",
+    "description": "يمكنك تحسين أعمالك باستخدام برامج قطاع البيع بالتجزئة المدعومة بالذكاء الاصطناعي مع الشبكة السحابية للبيع بالتجزئة واستخدام الذكاء الاصطناعي في قطاع البيع بالتجزئة من أجل تعزيز الكفاءة للعملاء. "
+  },
+  "mena-ar/industries/telecommunications": {
+    "title": "برامج صناعة الاتصالات | SAP",
+    "description": "اكتشف كيف تعمل برامج SAP للاتصالات على تحسين العمليات وتسريع الابتكار - من الشبكات المتصلة إلى الذكاء المدعوم بالذكاء الاصطناعي."
+  },
+  "mena-ar/industries/travel-transportation": {
+    "title": "برامج صناعة السفر والنقل | SAP",
+    "description": "يمكنك تحويل عمليات نقل الركاب والبضائع عبر شركات الطيران والسكك الحديدية والنقل العام والنقل بالشاحنات والخدمات اللوجستية باستخدام حلول متكاملة مدعومة بالذكاء الاصطناعي من SAP. "
+  },
+  "mena-ar/industries/utilities": {
+    "title": "برامج المرافق | SAP",
+    "description": "اكتشف كيف تعمل برامج المرافق على تمكين المؤسسات الكبيرة من تحسين كفاءة الحوسبة مع التوافق مع أهداف الذكاء الاصطناعي للأعمال والاستدامة."
+  },
+  "mena-ar/industries/wholesale-distribution": {
+    "title": "Wholesale Distribution Industry Software | SAP",
+    "description": "Wholesale distribution software and technologies from SAP can help with inventory management, logistics, CRM, and financial management. "
+  },
+  "mena-ar/partners": {
+    "title": "شركاء SAP",
+    "description": "تعرف على شركاء SAP وابحث عن شريك للعمل معه أو الانضمام إلى النظام البيئي للشركاء لدينا أو الوصول إلى الأدوات والموارد للشركاء الحاليين."
+  },
+  "mena-ar/partners/find": {
+    "title": "Find SAP Partners",
+    "description": "Discover how to find SAP partners that can identify, build, implement, support, and run the SAP solutions that best fit your requirements."
+  },
+  "mena-ar/partners/find-partner-solutions": {
+    "title": "Find Partner Solutions | SAP Store",
+    "description": "Discover, try, and buy solutions from SAP partners. Browse a wide variety of partner applications, services, and more to find the right solution for your business."
+  },
+  "mena-ar/partners/login": {
+    "title": "SAP Partner Portal | Login",
+    "description": "Explore and log into resources for existing partners, including SAP Partner Portal, SAP for Me, and SAP Learning Rooms available through SAP PartnerEdge."
+  },
+  "mena-ar/partners/partner-awards": {
+    "title": "SAP Partner Awards",
+    "description": "Our annual SAP Partner Award program (formerly SAP Pinnacle Award program) highlights top-performing partners who have excelled in helping customers become best-run businesses."
+  },
+  "mena-ar/partners/partner-program": {
+    "title": "SAP Partner Program | Become an SAP Partner",
+    "description": "Learn how to become an SAP partner and find out about the resources and tools that we provide to help you win more customers and grow revenue."
+  },
+  "mena-ar/partners/succeed-on-sap-store-guide": {
+    "title": "How to Succeed on the SAP Store | A Partner Guide",
+    "description": "Learn how to list, market, and sell your enterprise solutions on the SAP Store. Reach customers in 200+ countries and accelerate your revenue growth."
+  },
+  "mena-ar/products": {
+    "title": "SAP: منتجات من البرامج للشركات الأفضل إدارة",
+    "description": "استكشف حلولنا الشاملة لجميع عمليات الأعمال في جميع المجالات للعثور على الحلول التي تحتاجها لإدارة أعمالك بشكل أفضل وأسرع وأبسط على مستوى المؤسسة."
+  },
+  "mena-ar/products/a-z": {
+    "title": "قائمة منتجات تطبيقات وبرامج وأنظمة SAP الأساسية بالترتيب الأبجدي",
+    "description": "تم تصميم منتجاتنا المبتكرة لتلبية جميع احتياجات شركتك الأساسية – بدءًا من الحلول التحليلية حتى إدارة رأس المال البشري وصولاً إلى تخطيط موارد المؤسسة، وكل شيء بينهما – وتتطور هذه المنتجات مع زيادة احتياجات شركتك."
+  },
+  "mena-ar/products/acquired-brands": {
+    "title": "العلامات التجارية المستحوذ عليها | SAP",
+    "description": "اعرض قائمة بعمليات الاستحواذ على شركات وعلامات تجارية محددة وتعرّف على المزيد حول تطورها في SAP."
+  },
+  "mena-ar/products/ai-platform": {
+    "title": "SAP Business AI Platform | بناء الذكاء الاصطناعي المعتمد على الوكلاء وحوكمته | SAP",
+    "description": "شاهد كيف يجمع SAP Business AI Platform بين التطوير والتكامل وسياق البيانات والحوكمة لنشر وكلاء الذكاء الاصطناعي وإدارتهم وتوسيع نطاقهم على مستوى المؤسسة."
+  },
+  "mena-ar/products/artificial-intelligence": {
+    "title": "Joule Business AI Solutions | SAP",
+    "description": " مكّن أعمالك باستخدام الذكاء الاصطناعي لاكتساب نتائج حقيقية من خلال الاستخدام المسؤول للبيانات"
+  },
+  "mena-ar/products/autonomous-enterprise": {
+    "title": "Autonomous Enterprise | SAP",
+    "description": "اكتشف كيف تساعدك SAP على تحويل مؤسستك إلى Autonomous Enterprise بفضل الذكاء الاصطناعي وJoule وبيانات الأعمال المتصلة والأتمتة الذكية."
+  },
+  "mena-ar/products/business-applications": {
+    "title": "Autonomous Suite | SAP",
+    "description": "تقدم SAP Autonomous Suite تطبيقات مرنة ومعيارية من خلال التفاعل بين الإنسان والذكاء الاصطناعي والتنفيذ الذاتي."
+  },
+  "mena-ar/products/business-network": {
+    "title": "SAP Business Network | شبكات التفاعل بين الشركات وسلسلة التوريدات",
+    "description": "اكتشف كيف تقوم SAP Business Network بتوحيد كل نقطة للتواصل والتكامل عبر شبكة الشركاء التجاريين لتمكين التفاعل بين الشركات."
+  },
+  "mena-ar/products/business-suite": {
+    "title": "The Autonomous Enterprise: عمليات الأعمال القائمة أساسًا على الذكاء الاصطناعي (AI-Native) | SAP",
+    "description": "تعرَّف على كيفية استخدام Autonomous Enterprise للأنظمة المساعدة ووكلاء الذكاء الاصطناعي لأتمتة مسارات العمل وتحسين القرارات ومساعدة المؤسسات على التوسع بثقة. "
+  },
+  "mena-ar/products/business-transformation-management": {
+    "title": "برامج Business Transformation Management | SAP",
+    "description": "تساعدك محفظة SAP Business Transformation Management في رؤية بيئة تكنولوجيا المعلومات لديك، وتحسين العمليات، وتوجيه التبني عبر أنظمة SAP والأنظمة غير التابعة لـ SAP."
+  },
+  "mena-ar/products/crm": {
+    "title": "تجربة العملاء (CX) وإدارة علاقات العملاء (CRM) | SAP",
+    "description": "اكتشف كيف تساعدك أحدث حلول تجربة العملاء (CX) من SAP على تحسين أداء الأعمال من خلال حلول قابلة للتطوير وذكية ومصممة لتحقيق النمو.    "
+  },
+  "mena-ar/products/data-cloud": {
+    "title": "SAP Business Data Cloud | SAP",
+    "description": "اكتشف حل SAP Business Data Cloud، وهو حل برامج خدمية شامل يعمل على ربط جميع بياناتك الأساسية، مما يتيح توفر الرؤى القابلة للتنفيذ والذكاء الاصطناعي الموثوق به."
+  },
+  "mena-ar/products/embedded-localization": {
+    "title": "إمكانات التطويع المحلي المضمَّنة في منتجات SAP",
+    "description": "تقدم SAP حلولاً متوافقة ومتكاملة مع عمليات الأعمال في 130 دولة وبعدد 800 إصدار محلي. استخدم الخريطة التفاعلية للعثور على حلول المنتجات المتوفرة وإطلاق العنان لإمكاناتك حول العالم."
+  },
+  "mena-ar/products/erp": {
+    "title": "تخطيط موارد المؤسسة | SAP",
+    "description": "مرن ومبتكر يعزز عمليات الأعمال لمواجهة تحديات بيئة الأعمال الصعبة  ERPحل ، SAP S/4HANA Cloud اكتشف"
+  },
+  "mena-ar/products/financial-management": {
+    "title": "نظام تخطيط موارد المنشأة لإدارة الأعمال | SAP",
+    "description": "اكتشف نظام تخطيط موارد المنشأة من SAP لإدارة الأعمال باعتبارها الجوهر الأساسي لأعمالك لإنتاج نماذج أعمال جديدة ، وتحسين رأس المال العامل وتعزيز الكفاءة."
+  },
+  "mena-ar/products/hcm": {
+    "title": "برنامج SAP Human Capital Management (HCM) | الموارد البشرية السحابية | SAP SuccessFactors",
+    "description": "يمكنك تحويل إدارة رأس المال البشري (HCM) باستخدام حلول SAP SuccessFactors. ويوفر برنامج الموارد البشرية السحابي لدينا تجارب تساعد الموظفين على تحقيق أهدافهم—وأهدافك."
+  },
+  "mena-ar/products/product-review": {
+    "title": "Write a Product Review for SAP Solutions",
+    "description": "SAP has partnered with TrustRadius to capture our customers’ voices. Your opinion matters - write a product review of SAP solutions."
+  },
+  "mena-ar/products/scm": {
+    "title": "حلول برامج إدارة سلسلة التوريدات (SCM) | SAP",
+    "description": "تنسيق عمليات التخطيط، والإنتاج، والخدمات اللوجستية، والتصنيع، وإدارة الأصول الشاملة والمرنة باستخدام برامج سلسلة التوريدات المدعومة بالذكاء الاصطناعي من SAP. "
+  },
+  "mena-ar/products/security-and-sovereignty": {
+    "title": "الحلول السيادية | SAP",
+    "description": "استكشف حلول SAP السيادية المصممة لمساعدة المؤسسات على تعزيز سيادة البيانات والسيادة التشغيلية والسيادة التقنية، مع تلبية المتطلبات التنظيمية."
+  },
+  "mena-ar/products/service-management": {
+    "title": "برامج إدارة الخدمات المقدمة من SAP",
+    "description": "يمكنك تعزيز الولاء وتنمية الإيرادات والهامش والحد من التأثير البيئي من خلال تحويل الخدمات إلى جزء ضروري وحيوي من أعمالك مع SAP."
+  },
+  "mena-ar/products/solution-extensions": {
+    "title": "ملحقات حلول SAP",
+    "description": "تلبية احتياجات الأعمال والصناعات باستخدام SAP Solution Extensions"
+  },
+  "mena-ar/products/spend-management": {
+    "title": "حلول برامج إدارة النفقات | SAP",
+    "description": "اكتشف كيف تمكّنك برامج إدارة النفقات المدعومة بالذكاء الاصطناعي من SAP من تنفيذ عمليات الإنفاق وإدارتها وتحسينها بكفاءة عالية وعلى نطاق واسع."
+  },
+  "mena-ar/products/sustainability": {
+    "title": "برامج الاستدامة وحلولها وخدماتها | SAP",
+    "description": "تعمل SAP على تمكين الشركات من أن تصبح أكثر استدامة من خلال توفير حلول وخدمات للاستدامة تساعدها على التغلب على تحديات الاستدامة والتعرف على الفرص الجديدة."
+  },
+  "mena-ar/products/technology-platform": {
+    "title": "منصة SAP لتكنولوجيا الأعمال | SAP",
+    "description": "يعمل SAP BTP على تمكين الفرق من خلال التطوير والأتمتة والتكامل والبيانات والتحليلات المدعومة بالذكاء الاصطناعي عبر تطبيقات SAP وخارجها."
+  },
+  "mena-ar/products/try-sap": {
+    "title": "الإصدارات التجريبية لبرامج SAP | تجربة SAP",
+    "description": " ومنصات التكنولوجيا لدينا، وجرّبها لتعزيز أداء أعمالك ERP  وإدارة البيانات و CRM  نزّل أحدث إصدارات برامج التحليلات و"
+  },
+  "mena-ar/services-support": {
+    "title": "SAP Services and Support",
+    "description": "Keep your business vision and tech strategy working as one to create the right results from the start with SAP Services and Support offerings."
+  },
+  "mena-ar/services-support/advanced-success-plan": {
+    "title": "Advanced Success Plan",
+    "description": "The SAP Advanced Success Plan helps you turn transformation strategies into action with expert guidance, AI‑driven insights, and proactive support across your journey."
+  },
+  "mena-ar/services-support/automotive-industry-consulting": {
+    "title": "Automotive Industry Consulting Services | SAP",
+    "description": "Drive more success in the automotive industry with our automotive consulting services from SAP."
+  },
+  "mena-ar/services-support/business-transformation": {
+    "title": "SAP Advisory Services",
+    "description": "Accelerate innovation and evolve faster – with digital strategy and business transformation consulting services from SAP."
+  },
+  "mena-ar/services-support/cloud-application-services": {
+    "title": "SAP Cloud Application Services | Application Management",
+    "description": "SAP Cloud Application Services offer modular service and support levels for cloud solutions as subscription. Get 24/7 expert management & intelligent automation."
+  },
+  "mena-ar/services-support/customer-specific-development-services": {
+    "title": "Customer-specific development services | SAP",
+    "description": "Drive business innovation with customer-specific development services—custom apps, AI solutions, and enterprise extensions built for your unique requirements."
+  },
+  "mena-ar/services-support/data-mgmt-landscape-transformation": {
+    "title": "Data Management and Landscape Transformation Services | DMLT",
+    "description": "Explore data migration services for SAP S/4HANA and other solutions. Simplify mergers and acquisitions, harmonize data, consolidate IT systems, and more."
+  },
+  "mena-ar/services-support/education-consulting": {
+    "title": "Software Training Services | Learning Management | SAP",
+    "description": "Leverage our software training and user adoption consulting services for all SAP solutions. Get the expert guidance you need to grow your business faster, regardless of size or industry."
+  },
+  "mena-ar/services-support/featured-solutions": {
+    "title": "Packaged services | SAP",
+    "description": "Explore packaged services delivered by SAP. Accelerate time to value and boost performance with small-scale deployment and post-go-live packaged services."
+  },
+  "mena-ar/services-support/foundational-success-plan": {
+    "title": "Foundational Success Plan",
+    "description": "The SAP Foundational Success Plan helps you get SAP cloud solutions up and running with onboarding, AI‑driven support, SAP Cloud ALM, and best practices."
+  },
+  "mena-ar/services-support/integration-solution-advisory-methodology": {
+    "title": "Integration Methodology | Services and Support",
+    "description": "Discover a new, standardized approach to integration that can help you accelerate your digital transformation and ensure a seamless customer experience."
+  },
+  "mena-ar/services-support/max-success-plan": {
+    "title": "Max Success Plan",
+    "description": "The SAP Max Success Plan delivers SAP’s most comprehensive guidance and advisory services to maximize cloud value and enable enterprise‑wide transformation."
+  },
+  "mena-ar/services-support/resources": {
+    "title": "Resource Library | SAP Services and Support",
+    "description": "Explore detailed services and consulting presentations, briefs, documentation and other resources."
+  },
+  "mena-ar/services-support/sustainability-consulting-services": {
+    "title": "Sustainability, EHS and Product Compliance Consulting Services | SAP",
+    "description": "Balance people, the planet, and profit with our CSR and sustainability consulting services for environmental health and safety (EHS) and product compliance."
+  },
+  "mena-ar/site-map": {
+    "title": "خريطة الموقع | SAP",
+    "description": "Get an overview of the SAP website. This site map lists all of the pages on the SAP website, organized by category."
+  },
+  "mena-ar/training-certification": {
+    "title": "التدريب على البرامج واعتمادها وتعلمها | SAP",
+    "description": "وفّر الإمكانات للمستخدمين والاستشاريين في SAP باستخدام مجموعة برامج الشهادات والدورات التدريبية من SAP. "
+  },
+  "mena-ar/training-certification/ariba-best-practices-center": {
+    "title": "SAP Ariba Best Practices Center",
+    "description": "Learn the SAP Best Practice approach in implementing SAP Ariba solutions for your business needs with this educational coaching service. Buy now."
+  },
+  "mena-ar/training-certification/learning-hub": {
+    "title": "SAP Learning Hub: Online Training and Certification | SAP",
+    "description": "Explore SAP Learning Hub, a subscription for premium SAP online learning, hands-on practice, expert-led sessions, and certification opportunities."
+  },
+  "mena-ar/training-certification/sap-certification": {
+    "title": "SAP Certification: Exams, Paths, and Requirements | SAP",
+    "description": "Get SAP certified with globally recognized, performance-based credentials. Explore certification paths, exam formats, and pricing for an AI-driven world."
+  },
+  "mena-ar/training-certification/user-learning-and-change-management-microapp": {
+    "title": "User learning and change management micro-app",
+    "description": "AI-assisted micro-app that analyzes SAP Signavio process models to define user learning needs and create accurate, role-based training requirements."
+  },
   "mena/about": {
     "title": "Opt for the right Software Solutions Companies | SAP",
     "description": "Find out more about enterprise software solutions from SAP. Our business technology solutions help organisations fight the damaging effects of complexity and stay ahead of the competition."
+  },
+  "mena/about/customer-stories/ai-implementations": {
+    "title": "AI implementations | SAP Customer Reviews and Testimonials",
+    "description": "Unlocking high-impact AI implementations in any enterprise"
+  },
+  "mena/about/customer-stories/mahindra-mahindra": {
+    "title": "Mahindra & Mahindra | SAP Customer Reviews and Testimonials",
+    "description": "Mahindra & Mahindra: Embedding AI in shop floor workflows to raise manufacturing productivity"
+  },
+  "mena/about/customer-stories/reinhausen": {
+    "title": "Reinhausen | SAP Customer Reviews and Testimonials",
+    "description": "Reinhausen: Accelerating trusted decisions and scaling specialist expertise with Joule Work"
+  },
+  "mena/asset/dynamic/2025/11/dac8312b-2b7f-0010-bca6-c68f7e60039b": {
+    "title": "PwC: Applying AI to transform efficiency and advising clients from a position of experience on solving real-world problems",
+    "description": "Discover how PwC is using AI to deliver first-mover advantage for itself and its clients.  With a mission to solve the world’s important problems, PwC likes to be first to take up new technology. Learn how it's using SAP’s AI to transform its own business, so it can advise clients from a position of real experience. It’s already helping them achieve radical improvements in efficiency with an AI app for simplifying VAT on international transfers."
+  },
+  "mena/events/sapnowriyadh": {
+    "title": "SAP NOW AI Tour Riyadh | SAP Events",
+    "description": ""
+  },
+  "mena/index": {
+    "title": "SAP MENA | ERP System  Business Software Solutions | SAP",
+    "description": "Read how the software & business solutions from SAP Saudi KSA can help you turn data into better decisions and find the ERP system that's right for you and your business."
+  },
+  "mena/partners/partner-awards": {
+    "title": "SAP Partner Awards",
+    "description": "Our annual SAP Partner Award program (formerly SAP Pinnacle Award program) highlights top-performing partners who have excelled in helping customers become best-run businesses."
   },
   "mena/products": {
     "title": "SAP Software for Business Growth | MENA Solutions",
@@ -2223,17 +2803,37 @@
     "title": "SAP Cloud ERP Private",
     "description": "Learn about SAP Cloud ERP Private, our cloud ERP that can be customized to meet all your business needs and hosted by SAP, a hyperscaler, or on your own data center."
   },
+  "mena/services-support/cloud-application-services": {
+    "title": "SAP Cloud Application Services | Application Management",
+    "description": "SAP Cloud Application Services offer modular service and support levels for cloud solutions as subscription. Get 24/7 expert management & intelligent automation."
+  },
+  "mena/services-support/customer-specific-development-services": {
+    "title": "Customer-specific development services | SAP",
+    "description": "Drive business innovation with customer-specific development services—custom apps, AI solutions, and enterprise extensions built for your unique requirements."
+  },
+  "mena/services-support/featured-solutions": {
+    "title": "Packaged services | SAP",
+    "description": "Explore packaged services delivered by SAP. Accelerate time to value and boost performance with small-scale deployment and post-go-live packaged services."
+  },
   "netherlands": {
     "title": "SAP software oplossingen | Bedrijfsapplicaties | SAP",
     "description": "Ontdek toonaangevende software en technologie van SAP. Word een intelligente, duurzame onderneming met de beste cloud-, platform- en duurzaamheidsoplossingen, ongeacht je branche of omvang."
   },
   "news": {
-    "title": "SAP News Center | Company and Customer Stories | Press Room",
-    "description": "Get the latest SAP news, press releases, executive insights, and product announcements."
+    "title": "Press Room - SAP MENA Press Room",
+    "description": ""
+  },
+  "news/2026/10/sap-a-leader-in-gartner-magic-quadrant-digital-commerce-platform-12th-time": {
+    "title": "SAP a Leader in Magic Quadrant for Digital Commerce Platforms | SAP News Center",
+    "description": "Discover why SAP was named a Leader in the 2026 Gartner Magic Quadrant for Digital Commerce Platforms for the 12th time."
   },
   "norway": {
     "title": "Software for forretningsløsninger | SAP",
     "description": "Utforsk markedsledende SAP-programvare og teknologi. Bli en bærekraftig bedrift med de beste løsningene innenfor skyteknologi – uansett bransje eller størrelse."
+  },
+  "partner-ecosystem": {
+    "title": "SAP Partner Portal | welcome",
+    "description": ""
   },
   "partners": {
     "title": "SAP Partners",
@@ -2247,6 +2847,10 @@
     "title": "Find Partner Solutions | SAP Store",
     "description": "Discover, try, and buy solutions from SAP partners. Browse a wide variety of partner applications, services, and more to find the right solution for your business."
   },
+  "partners/find/qualified-packaged-solutions/finder": {
+    "title": "SAP-Qualified Partner-Packaged Solution Finder | Partner",
+    "description": "Explore integrated solutions for midsize companies that leverage market-leading SAP software and innovations to deliver low-risk, predictable projects at attractive price points – for a rapid time to value."
+  },
   "partners/login": {
     "title": "SAP Partner Portal | Login",
     "description": "Explore and log into resources for existing partners, including SAP Partner Portal, SAP for Me, and SAP Learning Rooms available through SAP PartnerEdge."
@@ -2254,6 +2858,26 @@
   "partners/partner-program": {
     "title": "SAP Partner Program | Become an SAP Partner",
     "description": "Learn how to become an SAP partner and find out about the resources and tools that we provide to help you win more customers and grow revenue."
+  },
+  "partners/partner-program/build": {
+    "title": "Build and Innovate with SAP | SAP Partners",
+    "description": "Learn about the support, learning resources, and enablement tools we offer through the SAP PartnerEdge – Build track."
+  },
+  "partners/partner-program/certify-my-solution": {
+    "title": "Certification and Technical Services | SAP Partners",
+    "description": "Learn how the Partner Innovation Lifecycle Services group at SAP helps partners develop innovative solutions on SAP platforms and products to enable customer success."
+  },
+  "partners/partner-program/run": {
+    "title": "Running SAP Solutions | SAP Partners",
+    "description": "Learn the benefits of becoming a partner-managed cloud service provider."
+  },
+  "partners/partner-program/sell": {
+    "title": "Selling SAP Solutions | SAP Partners",
+    "description": "Find out about requirements and resources for becoming a Sell partner as part of the SAP PartnerEdge program."
+  },
+  "partners/partner-program/service": {
+    "title": "Servicing SAP solutions | SAP Partners",
+    "description": "Learn about the benefits of becoming an SAP PartnerEdge – Service partner to help our customers design, implement, and integrate our solutions."
   },
   "partners/succeed-on-sap-store-guide": {
     "title": "How to Succeed on the SAP Store | A Partner Guide",
@@ -2423,6 +3047,10 @@
     "title": "EU AI Cloud | SAP",
     "description": "Use AI securely and compliantly with your choice of models on European cloud infrastructure designed to support GDPR, EU AI Act, and sovereignty requirements."
   },
+  "products/artificial-intelligence/featured-solutions": {
+    "title": "SAP Business AI extensions and partner solutions | SAP",
+    "description": "Explore SAP and partner extensions for SAP Business AI. Enhance user experiences, increase efficiency, and drive intelligent decision-making with the help of AI."
+  },
   "products/artificial-intelligence/generative-ai": {
     "title": "Generative AI | SAP Artificial Intelligence Innovations",
     "description": "Our generative AI solutions help your business become more adaptive so you can deliver real-world results. Unlock new capabilities with our newest innovations."
@@ -2451,6 +3079,10 @@
     "title": "Build AI Agents | Joule Studio | SAP",
     "description": "Build, test, deploy, and govern AI agents with Joule Studio. Enterprise-grade agentic tooling grounded in SAP business context."
   },
+  "products/artificial-intelligence/joule-studio/pricing": {
+    "title": "Joule Studio Pricing",
+    "description": ""
+  },
   "products/artificial-intelligence/joule-studio/product-tour": {
     "title": "Joule Studio | AI Agent Builder | Product tour",
     "description": "Take a guided tour of SAP Joule Studio and see how its tools support low-code AI development and seamless integration in business workflows."
@@ -2470,6 +3102,22 @@
   "products/artificial-intelligence/knowledge-graph": {
     "title": "SAP Knowledge Graph | AI with Business Context",
     "description": "See how SAP Knowledge Graph enables Joule and AI agents to provide insights and business recommendations based on your customer database."
+  },
+  "products/artificial-intelligence/partners": {
+    "title": "SAP Business AI | Partners",
+    "description": "Discover SAP AI partners and technologies that expand your AI capabilities with specialized expertise, services, and co-innovation programs."
+  },
+  "products/artificial-intelligence/partners/aisera-inc-aisera-ai-customer-service": {
+    "title": "Aisera, Inc. | Aisera AI Customer Service",
+    "description": "Increase customer satisfaction and save support costs by integrating a chatbot and an action bot to offer unmatched natural language conversations and automated issue resolutions."
+  },
+  "products/artificial-intelligence/partners/prof-valmed-validated-medical-prof-valmed-for-sap": {
+    "title": "Prof. Valmed - Validated Medical | Prof. Valmed for SAP",
+    "description": "CE-certified AI clinical decision support solution that integrates with SAP Integration Suite, providing evidence-based recommendations, transparent medical sources, and faster access to clinical insights for clinicians."
+  },
+  "products/artificial-intelligence/partners/si6-associates-private-limited-education-platform-for-enterprises": {
+    "title": "Si6 Associates Private Limited | Education Platform for Enterprises",
+    "description": "Education industry vertical specific solution, available on subscription basis along with SAP S/4HANA Cloud public and private edition, deployed on SAP Business Technology Platform or on Microsoft Azure"
   },
   "products/artificial-intelligence/pricing": {
     "title": "Software Packages and Pricing | SAP Business AI",
@@ -2494,6 +3142,10 @@
   "products/artificial-intelligence/translation-hub": {
     "title": "SAP Translation Hub",
     "description": "Enable multilingual communication at scale with SAP Translation Hub’s AI-powered content reuse and localization features including AI-driven machine translation."
+  },
+  "products/artificial-intelligence/trials-and-tours": {
+    "title": "AI Software Demos and Trials | SAP",
+    "description": ""
   },
   "products/artificial-intelligence/use-cases": {
     "title": "Joule Assistants | SAP Artificial Intelligence",
@@ -2527,6 +3179,10 @@
     "title": "Autonomous Suite | SAP",
     "description": "SAP Autonomous Suite delivers resilient, modular applications with autonomous execution and human–AI collaboration."
   },
+  "products/business-applications/pricing": {
+    "title": "Packages and pricing",
+    "description": ""
+  },
   "products/business-network": {
     "title": "SAP Business Network | Supply Chain and B2B Collaboration Networks",
     "description": "Find out how SAP Business Network unifies every point of interaction and integration across your trading partner network to enable B2B collaboration."
@@ -2539,6 +3195,10 @@
     "title": "SAP Business Network Asset Collaboration | Asset Management",
     "description": "Drive resiliency and transparency through collaborative asset definition and maintenance with SAP Business Network Asset Collaboration."
   },
+  "products/business-network/asset-collaboration/product-tour": {
+    "title": "SAP Business Network Asset Collaboration | Product tour",
+    "description": "Explore the product features available in SAP Business Network Asset Collaboration that enable you to drive resiliency and transparency through collaborative asset definition and maintenance."
+  },
   "products/business-network/commerce-automation": {
     "title": "SAP Business Network Commerce Automation | SAP",
     "description": "Achieve improved supplier collaboration across procurement and invoicing processes with the SAP Business Network Commerce Automation solution."
@@ -2546,6 +3206,10 @@
   "products/business-network/commerce-automation/features": {
     "title": "SAP Business Network Commerce Automation | Features",
     "description": "Explore SAP Business Network Commerce Automation features that help improve efficiency and compliance through collaboration with your suppliers. "
+  },
+  "products/business-network/commerce-automation/product-tour": {
+    "title": "SAP Business Network Commerce Automation | Product Tour",
+    "description": "Take a tour of network-based commerce automation from SAP. See how you can extend procurement processes securely for more efficient supplier collaboration.  "
   },
   "products/business-network/customer-stories": {
     "title": "SAP Business Network | Customer Stories",
@@ -2567,6 +3231,10 @@
     "title": "SAP Business Network Global Track and Trace | Shipment Tracking",
     "description": "Learn how SAP Business Network Global Track and Trace enhances supply and delivery assurance with real-time tracking to reduce disruption."
   },
+  "products/business-network/industries": {
+    "title": "SAP Business Network | Industries",
+    "description": "Discover how SAP Business Network helps companies create resilient, transparent, and sustainable supply chains to support the unique needs of your industry."
+  },
   "products/business-network/innovations": {
     "title": "SAP Business Network | Innovations",
     "description": "Catch up on the latest innovations in SAP Business Network and review our upcoming plans to help drive your success."
@@ -2575,13 +3243,25 @@
     "title": "SAP Business Network Material Traceability Software",
     "description": "Create a chain of trust across your supply ecosystem with the SAP Business Network Material Traceability solution."
   },
+  "products/business-network/partners": {
+    "title": "SAP Business Network | Partners",
+    "description": "SAP Business Network has forged partnerships with many top consultancies, technology innovators, and regional partners to advise, deploy, and innovate."
+  },
   "products/business-network/planning-collaboration": {
     "title": "SAP Business Network Planning Collaboration | Planning Collaboration",
     "description": "Learn how you can help assure supply by aligning with trading partners on supply and demand planning with SAP Business Network Planning Collaboration."
   },
+  "products/business-network/planning-collaboration/product-tour": {
+    "title": "SAP Business Network Planning Collaboration | Product Tour",
+    "description": "Take the SAP planning collaboration product tour to learn how you can help ensure supply by aligning with trading partners on supply and demand planning."
+  },
   "products/business-network/procurement": {
     "title": "SAP Business Network for Procurement | SAP",
     "description": "Use SAP Business Network capabilities for procurement and finance to make processes efficient, transparent, and compliant through digital supplier collaboration.\n"
+  },
+  "products/business-network/resources": {
+    "title": "SAP Business Network | Knowledge Center",
+    "description": "Discover the benefits of SAP Business Network based on insights from industry analysts and technology experts."
   },
   "products/business-network/suppliers/features": {
     "title": "SAP Business Network Supplier Account | Features",
@@ -2595,6 +3275,10 @@
     "title": "SAP Business Network Promote Subscription",
     "description": "Explore a new add-on subscription for SAP Business Network with advanced tools to help you get discovered by new customers and grow your business. "
   },
+  "products/business-network/suppliers/support": {
+    "title": "SAP Business Network | Supplier Support",
+    "description": "Find the supplier information you need to get the most from your SAP Business Network account through self-service SAP Ariba solutions supplier support."
+  },
   "products/business-network/supply-chain": {
     "title": "SAP Business Network | Supply Chain",
     "description": "Extend your ERP and supply chain planning systems and processes to trading partners and improve resiliency by obtaining supplier commits and feedback."
@@ -2602,6 +3286,14 @@
   "products/business-network/supply-chain-collaboration": {
     "title": "SAP Business Network Supply Chain Collaboration | Supply Chain Collaboration",
     "description": "Discover how to connect digitally with trading partners to boost agility and growth with SAP Business Network Supply Chain Collaboration."
+  },
+  "products/business-network/supply-chain-collaboration/product-tour": {
+    "title": "SAP Business Network Supply Chain Collaboration | Product Tour",
+    "description": "Explore the product features available in SAP Business Network Supply Chain Collaboration that enable you to collaborate with your trading partners on a single networked platform."
+  },
+  "products/business-network/sustainability": {
+    "title": "SAP Business Network for Sustainable Supply Chain | SAP",
+    "description": "Learn how SAP Business Network helps companies improve collaboration with trading partners for a sustainable supply chain."
   },
   "products/business-network/sustainability-data-exchange": {
     "title": "SAP Sustainability Data Exchange | SAP",
@@ -2614,6 +3306,14 @@
   "products/business-network/sustainability-data-exchange/product-tour": {
     "title": "SAP Sustainability Data Exchange | Product Tour",
     "description": "Take a guided product tour of SAP Sustainability Data Exchange and see how it simplifies carbon footprint data sharing across your supply network. Explore now."
+  },
+  "products/business-network/technology-platform": {
+    "title": "SAP Business Network on SAP Business AI Platform",
+    "description": "See how SAP Business Network on SAP Business AI Platform enhances supplier collaboration, compliance, and innovation."
+  },
+  "products/business-network/trials": {
+    "title": "Business Network | Trials and Tours | SAP",
+    "description": "Take a tour or watch a demo to see how SAP makes it simple to boost visibility, efficiency, and compliance for a stronger, more resilient supply chain."
   },
   "products/business-network/what-is-sap-business-network": {
     "title": "What is SAP Business Network? | B2B supply chain collaboration",
@@ -2650,6 +3350,14 @@
   "products/business-transformation-management/enterprise-architecture-management": {
     "title": "Enterprise Architecture Management | SAP LeanIX",
     "description": "SAP LeanIX gives your business a common language and single source of truth to make your transformations happen better, faster and with greater impact. "
+  },
+  "products/business-transformation-management/partners/sierra-digital-inc-sierra-adapt-sap-with-walkme": {
+    "title": "Sierra Digital, Inc. | Sierra ADAPT SAP with WalkMe",
+    "description": "Enable faster SAP adoption with in-context WalkMe guidance. Support new users, streamline workflows for experienced users, and gain insights with analytics to track performance and efficiency."
+  },
+  "products/business-transformation-management/partners/tricentis-gmbh-tricentis-vera": {
+    "title": "Tricentis GmbH | Tricentis Vera",
+    "description": "Tricentis Vera™ is a Digital Validation platform for life sciences organizations to to automate computer systems validation and assurance processes in support of FDA requirements, and specifically, Title 21 Part 11 compliance."
   },
   "products/business-transformation-management/process-mining": {
     "title": "Process Mining Software | SAP Signavio",
@@ -2787,6 +3495,10 @@
     "title": "SAP Event Ticketing | Event ticketing software",
     "description": "Sell more admission tickets with SAP Event Ticketing software, our advanced cloud ticketing platform for the sports and entertainment industries."
   },
+  "products/crm/featured-solutions": {
+    "title": "AI in Customer Experience Solutions | SAP",
+    "description": ""
+  },
   "products/crm/incentive-compensation-management": {
     "title": "SAP Incentive Compensation Management",
     "description": "Streamline incentive compensation management, distribution, and approval while reducing overhead to maximize value with SAP solutions."
@@ -2831,9 +3543,45 @@
     "title": "Order management system for SMEs and enterprises | SAP",
     "description": "Discover how the SAP Order Management foundation maximizes inventory productivity and enhances customer experience."
   },
+  "products/crm/partners": {
+    "title": "SAP Customer Experience | Partners",
+    "description": "Explore how customer experience partners collaborate with software vendors to enhance technological efficiency and align CX strategies for greater impact."
+  },
+  "products/crm/partners/channelenginecom-bv-channelengine": {
+    "title": "ChannelEngine.com B.V | ChannelEngine",
+    "description": "ChannelEngine offers a Marketplace management suite for brands to manage their online presence across multiple marketplaces. The platform integrates seamlessly with SAP OMF, allowing for efficient order and inventory management."
+  },
+  "products/crm/partners/competera-uk-limited-competera-pricing-platform": {
+    "title": "Competera UK Limited | Competera Pricing Platform",
+    "description": "Solution uses master&transactional data from SAP S/4HANA & SAP Customer Activity Repository (SAP CAR), built on SAP Business Technology Platform (SAP BTP) for integration. Price recommendations are used in SAP S/4HANA (Retail Sales Price Management)."
+  },
+  "products/crm/partners/coveo-solutions-inc-coveo-ai-search-and-recommendations-for-sap-cx": {
+    "title": "Coveo Solutions Inc. | Coveo AI Search and Recommendations for SAP CX",
+    "description": "AI-powered search, recommendations & personalization"
+  },
+  "products/crm/partners/gainsight-inc-gainsight": {
+    "title": "Gainsight Inc | Gainsight",
+    "description": "Retain more customers and maximize account revenue growth. Together with SAP Sales Cloud you can build stronger, more profitable customer relationships with powerful account management tools, AI automation, connected customer journeys, and more."
+  },
+  "products/crm/partners/mention-me-limited-mention-me": {
+    "title": "Mention Me Limited | Mention Me",
+    "description": "Identify, acquire and nurture your brand fans and drive more value from your customer base with the world's first Customer Advocacy Intelligence Platform"
+  },
   "products/crm/partners/mirakl-mirakl-marketplace-management": {
     "title": "Mirakl | Mirakl Marketplace Management",
     "description": "Operate an online marketplace, build and expand online offerings through third-party partners, and ensure quality control over the marketplace."
+  },
+  "products/crm/partners/syncpilot-spsa-gmbh-syncpilot-live-contract": {
+    "title": "SYNCPILOT S.P.S.A. GmbH | SYNCPILOT LIVE CONTRACT",
+    "description": "An online-consulting platform that optimizes sales processes by digitalization"
+  },
+  "products/crm/partners/teamviewer-germany-gmbh-teamviewer-tensor-enterprise-remote-support": {
+    "title": "TeamViewer Germany GmbH | TeamViewer Tensor - Enterprise Remote Support",
+    "description": "Build intelligent service operations and empower service agents to troubleshoot and resolve issues quickly on any device"
+  },
+  "products/crm/partners/zilliant-incorporated-zilliant-price-iq": {
+    "title": "Zilliant Incorporated | Zilliant Price IQ",
+    "description": "Real-time, market-aligned price guidance that takes into account price elasticity, customer transaction history and inventory positions"
   },
   "products/crm/pos-customer-checkout": {
     "title": "SAP Customer Checkout | Point-of-Sale Software",
@@ -2923,9 +3671,17 @@
     "title": "SAP CRM and CX | Free Trials and Product Tours | SAP",
     "description": "Evaluate SAP CRM and CX products with free trials and product tours. Enhance customer relationship management and streamline business processes."
   },
+  "products/crm/variant-configuration-and-pricing": {
+    "title": "SAP Variant Configuration and Pricing",
+    "description": "Simplify product complexity with SAP Variant Configuration & Pricing—comprehensive setup guidance for flexible, scalable pricing models."
+  },
   "products/crm/walkme": {
     "title": "WalkMe Premium for SAP CX | Digital Adoption Platform",
     "description": "Deliver real business value by embedding guidance, automation, and insights into SAP CX workflows with WalkMe’s Digital Adoption Platform."
+  },
+  "products/crm/webinars": {
+    "title": "Webinars",
+    "description": ""
   },
   "products/crm/what-is-crm": {
     "title": "What Is CRM (Customer Relationship Management) | SAP",
@@ -2958,6 +3714,10 @@
   "products/data-cloud/bi-platform": {
     "title": "SAP BusinessObjects | Business Intelligence (BI) Platform & Suite",
     "description": "Easily discover and share insights on our BI platform. This scalable information architecture gives all users self-service access to business intelligence."
+  },
+  "products/data-cloud/blogs-resources": {
+    "title": "Data and Analytics Topics and Trends | SAP",
+    "description": "Browse the latest in trends, research, and advice on how your business can get the most out of its data."
   },
   "products/data-cloud/bpc": {
     "title": "SAP Business Planning and Consolidation (BPC) Software",
@@ -3087,6 +3847,14 @@
     "title": "SAP Business Data Cloud Demo Videos",
     "description": "Explore SAP Business Data Cloud demo videos and walkthroughs across data, analytics, and AI capabilities. See how the platform works in real scenarios before starting a trial."
   },
+  "products/data-cloud/events": {
+    "title": "SAP Business Data Cloud | Events",
+    "description": "Browse upcoming events and replays for SAP Business Data Cloud."
+  },
+  "products/data-cloud/featured-solutions": {
+    "title": "SAP Business Data Cloud extensions and partner solutions | SAP",
+    "description": "Explore SAP Business Data Cloud solutions, extensions, and partner apps that unify trusted business data, strengthen governance, and power analytics and AI."
+  },
   "products/data-cloud/get-started": {
     "title": "Get started with SAP Business Data Cloud | SAP",
     "description": "Get started with Business Data Cloud. Unify SAP and third-party data, activate governed data products, and power AI-driven decisions across your enterprise."
@@ -3167,6 +3935,58 @@
     "title": "Open data ecosystem",
     "description": ""
   },
+  "products/data-cloud/partners": {
+    "title": "SAP Business Data Cloud | Partners",
+    "description": "SAP partners can help you identify, build, implement, support, and run SAP Business Data Cloud to fit your business needs."
+  },
+  "products/data-cloud/partners/bi-excellence-software-gmbh-biexport-for-sap-analytics-cloud-and-disclosure-management": {
+    "title": "BI Excellence Software GmbH | biExport for SAP Analytics Cloud and disclosure management",
+    "description": "biExport creates high-class PDF, PowerPoint, Word and Excel documents from SAP Analytics Cloud. It supports online exports, scheduling and bursting. It includes capabilities for disclosure management, generating complex reports and budget books."
+  },
+  "products/data-cloud/partners/brisken-llc-market-data-hub": {
+    "title": "BRISKEN LLC | Market Data Hub",
+    "description": "Market Data Governance for Bloomberg, Refinitiv, 360T, OANDA, Central Banks, CME and other exchanges. Integration with SAP and other applications"
+  },
+  "products/data-cloud/partners/clintworld-gmbh-clintview-precision-pricing-and-usage-behavior-analysis-software": {
+    "title": "Clintworld GmbH | Clintview - Precision Pricing and Usage Behavior Analysis Software",
+    "description": "Help your telecom optimize your pricing with predictive analytics on billions of data records. Drive portfolio optimization and get actionable insights via dashboards for strategic, marketing, and customer service."
+  },
+  "products/data-cloud/partners/ey-ifb-se-packaged-solution-for-ifrs-17-reporting": {
+    "title": "EY ifb SE | Packaged Solution for IFRS 17 Reporting",
+    "description": "Complete, pre-documented and preconfigured SAP Analytics Cloud for IFRS 17 disclosure reporting"
+  },
+  "products/data-cloud/partners/fusion-consulting-digital-ag-fusion-cold-chain-management-solution-ccms": {
+    "title": "Fusion Consulting Digital AG | Fusion Cold Chain Management Solution (CCMS)",
+    "description": "Guarantees the integrity of temperature-sensitive products such as pharmaceuticals and vaccines. With time-based monitoring, analytics and intelligent alerting, CCMS manages excursions, prevents deviations, and disposition automates workflows."
+  },
+  "products/data-cloud/partners/geca-innotech-private-limited-esg-accelerator": {
+    "title": "Geca InnoTech Private Limited | ESG Accelerator",
+    "description": "Covers 100+ Ready-to-use ESG Metrics with a persona-based workflow and is easily extensible to other ESG Frameworks."
+  },
+  "products/data-cloud/partners/laidon-group-llc-simplemdg-a-master-data-governance-solution": {
+    "title": "Laidon Group, LLC | SimpleMDG - A Master Data Governance Solution",
+    "description": "Enable smarter, faster, and more sustainable SAP master data management with an AI-powered, no-code solution built on SAP BTP."
+  },
+  "products/data-cloud/partners/lg-cns-co-ltd-spacen": {
+    "title": "LG CNS Co., Ltd. | SPACE-N",
+    "description": "SPACE-N enhances equipment management by aligning operational data with asset info via map-based SAP S/4HANA integration. It identifies failure points on diagrams and integrates with monitoring systems for swift action, removing separate inspections."
+  },
+  "products/data-cloud/partners/msg-systems-ag-msg-activitybased-costing-analysis": {
+    "title": "msg systems AG | MSG Activity-Based Costing Analysis",
+    "description": "Evaluation of Activity-Based Costing Accounting Results in the Dairy Industry is a framework, which provides an overview of planned and actual costs for produces materials (such as cost objects) in an accounted plant. The solution enables you to understand and optimize the cost structure of your produced materials."
+  },
+  "products/data-cloud/partners/ndc-group-swiss-ag-ndc-product-costing": {
+    "title": "NDC Group Swiss AG | NDC Product Costing",
+    "description": "Simulate finished goods costs based on different input scenarios and see margin and EBIT impact instantly. Make data-driven decisions."
+  },
+  "products/data-cloud/partners/p36-gmbh-udi-platform": {
+    "title": "p36 GmbH | UDI Platform",
+    "description": "UDI Platform by p36 is a UDI data governance and submission solution to cover the requirements of regulatory authorities worldwide."
+  },
+  "products/data-cloud/partners/pilog-india-private-ltd-pilogs-lean-data-governance": {
+    "title": "Pilog India Private Ltd | PiLog's Lean Data Governance",
+    "description": "Unify data governance processes across all functions for all master data objects from sources such as supply chain, assets, and business partners using a multilingual data quality and governance solution that is cloud, data and AI ready."
+  },
   "products/data-cloud/pricing": {
     "title": "Pricing | SAP Business Data Cloud",
     "description": ""
@@ -3211,13 +4031,25 @@
     "title": "Relational Database Server | Sybase | SAP ASE",
     "description": "Drive faster, more reliable online transaction processing (OLTP) for less with SAP Adaptive Server Enterprise. The high-performance SQL database server uses a relational model to power transaction-based application on premise or in the cloud."
   },
+  "products/data-cloud/sybase-ase/trial": {
+    "title": "SAP Adaptive Server Enterprise Trial",
+    "description": "Get started today with a free trial of SAP Adaptive Server Enterprise for mission-critical transaction processing with a proven, secure SQL database system."
+  },
   "products/data-cloud/sybase-iq-big-data-management": {
     "title": "SAP IQ | RDBMS for Big Data Analytics | Sybase",
     "description": "Make Big Data your biggest ally with SAP IQ software, our extreme-scale relational database management system (RDBMS)."
   },
+  "products/data-cloud/sybase-iq-big-data-management/trial": {
+    "title": "SAP IQ Trial",
+    "description": "Get started today with a 30-day free trial for SAP IQ, our columnar relational database management system. "
+  },
   "products/data-cloud/trial": {
     "title": "SAP Business Data Cloud trial",
     "description": "Start your 30-day SAP Business Data Cloud trial to explore AI-powered data capabilities, build analytic models, and uncover business insights with sample data."
+  },
+  "products/data-cloud/trials-and-tours": {
+    "title": "SAP Business Data Cloud Trials and Tours",
+    "description": ""
   },
   "products/data-cloud/what-is-sap-business-data-cloud": {
     "title": "What is SAP Business Data Cloud? | SAP",
@@ -3315,6 +4147,10 @@
     "title": "SAP S/4HANA Cloud Private Edition | Product Tour",
     "description": "Discover many of the product features available in SAP S/4HANA Cloud Private Edition that enable you to run your business across all LoBs with our tailored-to-fit cloud ERP solution."
   },
+  "products/erp/cloud-erp-private/trial": {
+    "title": "SAP S/4HANA | Trial",
+    "description": "Get started with a free trial to experience SAP S/4HANA in the cloud or on premise."
+  },
   "products/erp/customers": {
     "title": "SAP Cloud ERP | Customers",
     "description": "Discover SAP customers like you who are successfully adopting cloud ERP and driving continuous innovation."
@@ -3347,6 +4183,14 @@
     "title": "Human Capital Management (HCM) | SAP GROW",
     "description": "SAP GROW for HCM is cloud HR software for midsize and growing companies. Modernize core HR, payroll, learning, and talent management processes with AI-powered solutions from SAP."
   },
+  "products/erp/grow/partners": {
+    "title": "Partners | SAP GROW",
+    "description": ""
+  },
+  "products/erp/grow/pricing": {
+    "title": "SAP GROW | Packages and Pricing",
+    "description": "Discover how to launch SAP Cloud ERP with any base or premium combination of applications—finance, supply chain, HR—and expand as your business evolves."
+  },
   "products/erp/grow/product-tour": {
     "title": "Start with AI Cloud ERP Tour | SAP GROW",
     "description": "Explore your entry point to AI with a unified cloud ERP for finance, supply chain, and HR. Move faster, reduce risk, and scale on one platform you grow into, not out of. "
@@ -3359,9 +4203,49 @@
     "title": "Scalable AI Cloud ERP Trials and Tours | SAP GROW",
     "description": "Explore robust SAP Cloud ERP features and embedded AI capabilities included in the SAP GROW trials and tours for finance, supply chain, and HR."
   },
+  "products/erp/grow/webinars": {
+    "title": "SAP GROW webinars | SAP",
+    "description": "Learn how SAP Cloud ERP brings innovation ready for the future. Join our webinar series to start your AI-enabled cloud ERP journey."
+  },
+  "products/erp/partners/accely-consulting-india-pvt-ltd-raapyd-real-estate-customer-portal": {
+    "title": "Accely Consulting India Pvt Ltd | Raapyd Real Estate Customer Portal",
+    "description": "Effortlessly manage contracts, invoices, and payments on Flexible Real Estate Management (RE-FX) portal. Simplify ticket submissions and engage with tenants."
+  },
+  "products/erp/partners/carbon-minds-gmbh-carbon-footprint-data-for-chemicals-and-plastics": {
+    "title": "Carbon Minds GmbH | Carbon Footprint Data for Chemicals and Plastics",
+    "description": "For your sustainability assessment and emission reduction, get environmental impact data for 1000+ chemicals and plastics."
+  },
+  "products/erp/partners/cbs-corporate-business-solutions-cbs-consignment-stock-app-for-sap-solutions": {
+    "title": "cbs Corporate Business Solutions | cbs Consignment Stock App for SAP Solutions",
+    "description": "Enables simple and easy handling of customer or vendor consignment stock from anywhere and any device."
+  },
+  "products/erp/partners/coac-gmbh-saifty-cloud": {
+    "title": "coac GmbH | SAIFTY Cloud",
+    "description": "Turn your regulatory data into digital assets by easily creating safety data sheets and digital- and material passports."
+  },
+  "products/erp/partners/common-management-solutions-sl-ech-electronic-patient-record": {
+    "title": "Common Management Solutions, S.L. | ECH - ELECTRONIC PATIENT RECORD",
+    "description": "ECH is a complete healthcare solution, which being SAP OEM HANA ENTERPRISE, allows us to use the SAP HANA database."
+  },
+  "products/erp/partners/flexso-nv-research-budget-management": {
+    "title": "Flexso NV | Research budget management",
+    "description": "The RBM app allows for easy budget entry/calculation for research projects"
+  },
+  "products/erp/partners/flexso-nv-research-funding-model-management": {
+    "title": "Flexso NV | Research Funding Model Management",
+    "description": "With Funding Model Management, you can track your external budget at any time and report smoothly according to the funder’s format"
+  },
   "products/erp/partners/icertis-inc-icertis-contract-intelligence-ici-for-sap-s4hana-buy-side": {
     "title": "Icertis Inc. | Icertis Contract Intelligence (ICI) for SAP S/4HANA (Buy Side)",
     "description": "Enhance user experience, personalization, collaboration and efficiencies in source to contract processes with seamless integration with SAP S/4HANA, across linked sourcing projects, supplier quotations, legal transactions and contracts."
+  },
+  "products/erp/partners/ntt-data-business-solutions-bv-sis-simplified": {
+    "title": "NTT DATA Business Solutions B.V. | SIS Simplified",
+    "description": "Provides a wide range of extra features and functions to complete SAP Student Lifecycle Management. This includes extra Fiori apps, overview pages, document templates, reports, data migration tools, etc."
+  },
+  "products/erp/partners/pangaea-solutions-inc-digital-thread-for-life-sciences": {
+    "title": "Pangaea Solutions Inc. | Digital Thread for Life Sciences",
+    "description": "DTLS is a PLM framework for Life Sciences in SAP that digitalizes and “threads” together data, processes and systems."
   },
   "products/erp/partners/planon-shared-services-bv-planon-real-estate-management-for-sap-s4hana": {
     "title": "Planon Shared Services BV | Planon Real Estate Management for SAP S/4HANA",
@@ -3370,6 +4254,42 @@
   "products/erp/partners/price-fx-inc-optimized-dynamic-pricing-by-pricefx": {
     "title": "Price Fx Inc | Optimized Dynamic Pricing by Pricefx",
     "description": "The most flexible AI powered pricing platform to drive rapid margin growth"
+  },
+  "products/erp/partners/proaxia-automotive-solutions-ag-vehicle-sales-and-service-vss": {
+    "title": "Proaxia Automotive Solutions AG | Vehicle Sales and Service (VSS)",
+    "description": "Fully integrated DMS solution for Vehicle Sales & Service. Intuitive and workflow driven for daily business. BI and reporting for business planning."
+  },
+  "products/erp/partners/si6-associates-private-limited-student-admission-portal-curriculum-catalogue": {
+    "title": "Si6 Associates Private Limited | Student Admission Portal & Curriculum Catalogue",
+    "description": "Configurable Admission Portal with the landing pages, create instant application forms & validations, admission calendar, online fee payment gateways."
+  },
+  "products/erp/partners/simplista-canada-inc-simplista-item-setup-change-and-data-quality-platform": {
+    "title": "Simplista Canada Inc. | Simplista Item Setup & Change and Data Quality Platform",
+    "description": "Real-time automated item setup and item data change to list products in hours, sell more and increase margins. Automatically correct and complete item records, to ensure accurate information feeds into every retail application, including SAP S/4HANA"
+  },
+  "products/erp/partners/smartappcom-inc-smartapp-one": {
+    "title": "Smartapp.com, Inc. | Smartapp ONE™",
+    "description": "Built for EC&O, Utilities and Transportation to bridge the gap between FINANCE to FIELD; and seamlessly connect your SAP S4/HANA to your jobsite."
+  },
+  "products/erp/partners/soley-gmbh-soley-product-mining-platform": {
+    "title": "Soley GmbH | Soley Product Mining Platform",
+    "description": "Make smarter, data-driven decisions to optimize your product portfolio. Cut costs, boost synergies and make your business more resilient."
+  },
+  "products/erp/partners/sothis-enterprise-resource-sothisconcrete": {
+    "title": "SOTHIS ENTERPRISE RESOURCE | SothisConcrete",
+    "description": "Achieve real time information from construction on-site activities"
+  },
+  "products/erp/partners/tenthpin-management-consultants-ag-tenthpin-quality-management-evolved-tqme": {
+    "title": "Tenthpin Management Consultants AG | Tenthpin Quality Management Evolved (T/QME)",
+    "description": "As pre-validated and configurable add-on the solution extends the SAP S/4HANA capabilities. It runs on SAP S/4HANA on-premise as well as on SAP S/4HANA Cloud Private Edition and utilizes the power of SAP BTP with dedicated SAP Fiori apps."
+  },
+  "products/erp/partners/tsc-the-solution-company-llc-spend-and-audit-risk-management": {
+    "title": "TSC - The Solution Company LLC | Spend and Audit Risk Management",
+    "description": "Achieve Operational Efficiency within your Controller Office by using Spend and Audit Management enabled by machine learning and predictive tools."
+  },
+  "products/erp/partners/vrtcl-consulting-sa-de-cv-vrtcl-medical-suite": {
+    "title": "VRTCL Consulting SA de CV | VRTCL Medical Suite",
+    "description": "Provides a modular Hospital Information System (HIS) with electronic medical records that has SAP ERP Digital Core integrated in real time, providing complete, auditable, effective and efficient control of the revenue cycle"
   },
   "products/erp/rise": {
     "title": "RISE with SAP | SAP",
@@ -3382,6 +4302,10 @@
   "products/erp/rise/methodology/clean-core": {
     "title": "RISE with SAP | ERP Clean Core Strategy",
     "description": "Discover how to protect your ERP investment and adopt an ERP clean core strategy across your entire cloud ERP transformation."
+  },
+  "products/erp/rise/webinars": {
+    "title": "RISE with SAP webinars | SAP",
+    "description": "Advance your transformation with RISE with SAP through webinars, customer stories, and practical demos."
   },
   "products/erp/s4hana": {
     "title": "SAP S/4HANA ERP cloud software for fast-growth companies | SAP Cloud ERP",
@@ -3415,25 +4339,49 @@
     "title": "SAP Cloud ERP | Finance",
     "description": "Modernize financial management processes – from accounts payable and receivable to expense and tax compliance – with SAP Cloud ERP for finance."
   },
+  "products/erp/s4hana/features/finance/product-tour": {
+    "title": "SAP Cloud ERP | Finance Product Tour",
+    "description": "Explore how your finance team can accomplish more strategic outcomes faster through our SAP Cloud ERP product tour for finance."
+  },
   "products/erp/s4hana/features/manufacturing": {
     "title": "SAP Cloud ERP | Manufacturing",
     "description": "Transform your manufacturing operations with the latest SAP Cloud ERP capabilities for manufacturing."
+  },
+  "products/erp/s4hana/features/manufacturing/product-tour": {
+    "title": "SAP Cloud ERP | Manufacturing Product Tour",
+    "description": "Explore how manufacturing teams drive efficiency with SAP Cloud ERP in this product tour."
   },
   "products/erp/s4hana/features/procurement": {
     "title": "SAP Cloud ERP | Procurement",
     "description": "Modernize your procurement operations business-wide to enhance purchasing power and drive sustainable savings with SAP Cloud ERP."
   },
+  "products/erp/s4hana/features/procurement/product-tour": {
+    "title": "SAP Cloud ERP | Procurement Product Tour",
+    "description": "Enhance your purchasing power and drive sustainable savings. Explore the procurement features of SAP Cloud ERP."
+  },
   "products/erp/s4hana/features/sales": {
     "title": "SAP Cloud ERP | Sales",
     "description": "Learn how to focus on the most valuable sales opportunities at the right time with clean, complete customer data. Explore SAP Cloud ERP."
+  },
+  "products/erp/s4hana/features/sales/product-tour": {
+    "title": "SAP Cloud ERP | Sales Product Tour",
+    "description": "See how SAP Cloud ERP supports sales teams with advanced billing and revenue management capabilities with embedded AI capabilities."
   },
   "products/erp/s4hana/features/services": {
     "title": "SAP Cloud ERP | Services",
     "description": "Learn how to retain customers for life by providing a seamless, personalized after-sales experience that anticipates and meets needs on any channel with SAP Cloud ERP."
   },
+  "products/erp/s4hana/features/services/product-tour": {
+    "title": "SAP Cloud ERP | Professional and Managed Services Product Tour",
+    "description": "Take a tour to explore how SAP Cloud ERP with embedded AI supports professional services, media agencies, research organizations, and more.  "
+  },
   "products/erp/s4hana/features/supply-chain": {
     "title": "SAP Cloud ERP | Supply Chain",
     "description": "Build a resilient digital supply chain with the power of cloud ERP. Learn how to drive agility and resilience with SAP Cloud ERP."
+  },
+  "products/erp/s4hana/features/supply-chain/product-tour": {
+    "title": "SAP Cloud ERP | Supply Chain Product Tour",
+    "description": "See how supply chains drive operational efficiency with SAP Cloud ERP."
   },
   "products/erp/s4hana/innovations": {
     "title": "SAP Cloud ERP | Innovations",
@@ -3442,6 +4390,10 @@
   "products/erp/s4hana/product-tour": {
     "title": "SAP Cloud ERP | Product Tour",
     "description": "Explore the product features available in SAP Cloud ERP that enable you to run your business across all LoBs with one single cloud ERP solution."
+  },
+  "products/erp/s4hana/trial": {
+    "title": "SAP S/4HANA Cloud Public Edition | Trial",
+    "description": "Start a free trial of SAP S/4HANA Cloud ERP. Explore real business processes with guided tours, sample data, and instant access—no setup required."
   },
   "products/erp/student-lifecycle-management-for-sap-s4hana-cloud-private-edition": {
     "title": "SAP Student Lifecycle Management for SAP S/4HANA Cloud Private Edition",
@@ -3651,6 +4603,10 @@
     "title": "SAP Extended Price Management by Vistex I Pricing strategy",
     "description": "Define and execute pricing strategies, including list, discount, and promotional pricing, with the SAP Extended Price Management solution by Vistex."
   },
+  "products/financial-management/featured-solutions": {
+    "title": "Financial management extensions and partner solutions | SAP",
+    "description": "Explore SAP and partner extensions for financial management. Automate accounting, simplify reporting, and improve cash visibility with integrated solutions."
+  },
   "products/financial-management/financial-compliance-management": {
     "title": "SAP Risk and Assurance Management | Internal Controls",
     "description": "Automate internal controls over financial reporting containing content from SAP S/4HANA with the SAP Risk and Assurance Management application."
@@ -3723,9 +4679,77 @@
     "title": "SAP Multi-Bank Connectivity | Financial Services Network",
     "description": "Simplify and speed interaction between corporations and financial institutions with our cloud-based financial services network solution. "
   },
+  "products/financial-management/partners": {
+    "title": "Financial Management Software | Partners",
+    "description": ""
+  },
   "products/financial-management/partners/avalara-inc-avalara-avatax-for-sap-s4hana-cloud-public-edition-us": {
     "title": "Avalara, Inc. | Avalara AvaTax for SAP S/4HANA Cloud, Public Edition (US)",
     "description": "Automates compliance at key stages in the process by determining your tax obligations and calculating sales tax while assessing use tax all within your SAP S/HANA Cloud via our SAP Endorsed App integration."
+  },
+  "products/financial-management/partners/avelios-medical-gmbh-avelios-hospital-information-system": {
+    "title": "Avelios Medical GmbH | Avelios Hospital Information System",
+    "description": "Avelios offers a state-of-the-art HIS of the future: Treatment process-oriented digitization, a modular microservices platform & fully structured data. We integrate seamlessly with the SAP ERP system."
+  },
+  "products/financial-management/partners/cognitus-consulting-llc-cognitus-government-contracting-compliance-solution-cisgovcon": {
+    "title": "Cognitus Consulting LLC | Cognitus Government Contracting Compliance Solution (CIS-GovCon)",
+    "description": "This SAP-certified industry solution simplifies complex regulatory compliance by leveraging the power of SAP S/4HANA and ensures end-to-end compliance for project-based government contracting requirements."
+  },
+  "products/financial-management/partners/cognizant-technology-solutions-us-finance4u-regulatory-accounting-and-reporting": {
+    "title": "Cognizant Technology Solutions U.S. | Finance4U Regulatory Accounting and Reporting",
+    "description": "The solution simplifies complex processes, so companies can be more than ready for the increased scrutiny.  Provides real-time information to ensure regulatory metrics are met and that authorized rates of return are achieved."
+  },
+  "products/financial-management/partners/deltek-inc-replicon-time-tracking-for-service-organizations": {
+    "title": "Deltek, Inc. | Replicon Time Tracking for Service Organizations",
+    "description": "Enables organizations to capture, validate, and transform project time data in a modern user experience across desktop and mobile. Integrates with SAP S/4HANA and SAP SuccessFactors seamlessly to ensure global governance and reduce revenue leakage."
+  },
+  "products/financial-management/partners/evolution-energie-flexinergy": {
+    "title": "Evolution Energie | Flexinergy",
+    "description": "Front to back energy solution for utilities, trading floors, energy intensive firms and smart grids ; covering portfolio, assets, risks and operations"
+  },
+  "products/financial-management/partners/exnaton-ag-energycommunity-by-exnaton-bpc": {
+    "title": "Exnaton AG | EnergyCommunity by Exnaton & bpc",
+    "description": "EnergyCommunity facilitates local communities and marketplaces for renewables."
+  },
+  "products/financial-management/partners/ey-ifb-se-packaged-solution-for-ifrs-17-accounting": {
+    "title": "EY ifb SE | Packaged Solution for IFRS 17 Accounting",
+    "description": "Complete, pre-documented and pre-configured  SAP S/4HANA for FPSL system for IFRS17"
+  },
+  "products/financial-management/partners/gravity-it-pty-ltd-property-tax-rates-and-billing": {
+    "title": "Gravity IT Pty Ltd | Property Tax, Rates, and Billing",
+    "description": "Local governments face complex tax, compliance, and revenue challenges. Our SAP BTP powered solution integrates with SAP S/4HANA Cloud enabling efficiency, accuracy, and scalability."
+  },
+  "products/financial-management/partners/icertis-inc-icertis-contract-intelligence-ici-for-sap-cpq-with-sap-s4hana-sell-side": {
+    "title": "Icertis Inc. | Icertis Contract Intelligence (ICI) for SAP CPQ with SAP S/4HANA (Sell Side)",
+    "description": "The solution offers end to end business process orchestration to connect sales and contracting processes to drive faster sales cycle times."
+  },
+  "products/financial-management/partners/legstate-limited-smartdoc": {
+    "title": "LegState Limited | smartDOC",
+    "description": "Simplified Direct Operating Cost Management by LegState"
+  },
+  "products/financial-management/partners/sap-fioneer-gmbh-cloud-for-banking-c4b": {
+    "title": "SAP Fioneer GmbH | Cloud for Banking (C4B)",
+    "description": "Open and secure stored value solution for sustainable transaction management. Next generation wallet type solution to manage all types of currencies."
+  },
+  "products/financial-management/partners/sap-fioneer-gmbh-financial-products-subledger-for-sap-s4hana-cloud": {
+    "title": "SAP Fioneer GmbH | Financial products subledger for SAP S/4HANA Cloud",
+    "description": "Simplify accounting for financial products and reduce complexity"
+  },
+  "products/financial-management/partners/sap-fioneer-solutions-gmbh-omnichannel-banking-cloud": {
+    "title": "SAP Fioneer Solutions GmbH | Omnichannel Banking Cloud",
+    "description": "Offer a better customer experience with integrated self-service banking, sales, and real-time marketing on a fully-responsive, open banking platform."
+  },
+  "products/financial-management/partners/sierra-digital-inc-enerbridge-payout-management": {
+    "title": "Sierra Digital, Inc. | EnerBridge Payout Management",
+    "description": "Extends, enhances, and simplifies user experiences linked to SAP Production Revenue and Joint Venture Accounting."
+  },
+  "products/financial-management/partners/sierra-digital-inc-ohzone-smart-budgeting-forecasting": {
+    "title": "Sierra Digital, Inc. | OhZone Smart Budgeting & Forecasting",
+    "description": "Maximize your business investments with Generative AI and integration to SAP Analytics Cloud. The solution empowers users to create, forecast, and recommend optimized budgets and financial plans."
+  },
+  "products/financial-management/partners/sovos-compliance-llc-global-tax-determination-for-sap-erp": {
+    "title": "Sovos Compliance, LLC | Global Tax Determination for SAP ERP",
+    "description": "Real-time calculation engine"
   },
   "products/financial-management/paybacks-chargebacks": {
     "title": "SAP Paybacks and Chargebacks by Vistex | SAP Financial Management",
@@ -3935,9 +4959,17 @@
     "title": "Benefits Management Software | HR Solutions | SAP",
     "description": "Streamline benefits enrollment, employee communication, and administration for U.S.-based employees with SAP U.S. Benefits Administration by Benefitfocus."
   },
+  "products/hcm/blogs-resources": {
+    "title": "Human Capital Management | HCM Solutions Topics & Trends | SAP",
+    "description": "Explore the latest HR trends, insights, and best practices—and their impact on workforce management, talent strategy, and the future of work."
+  },
   "products/hcm/career-talent-development": {
     "title": "SAP SuccessFactors Solutions | Career and Talent Development",
     "description": "Guide employees through personalized career growth with AI-driven tools. SAP SuccessFactors puts skills at the center of talent. Explore now.\n"
+  },
+  "products/hcm/career-talent-development/pricing": {
+    "title": "SAP SuccessFactors Solutions | Career & Talent Development Pricing",
+    "description": "Learn more about the cost and features of SAP SuccessFactors Career and Talent Development"
   },
   "products/hcm/community-customer-stories": {
     "title": "Human Capital Management HR Customer Stories | SAP",
@@ -4035,6 +5067,10 @@
     "title": "SAP SuccessFactors Enterprise Service Management | HR Service Delivery",
     "description": "Take a guided product tour of SAP SuccessFactors Enterprise Service Management and see how it streamlines HR service delivery end to end. Explore now.\n"
   },
+  "products/hcm/featured-solutions": {
+    "title": "Human capital management extensions and partner solutions | SAP",
+    "description": "Explore SAP and partner extensions for human capital management. Use AI to automate HR processes ranging from recruitment and hiring to learning and performance."
+  },
   "products/hcm/hr-analytics-and-workforce-planning": {
     "title": "HR Analytics and Planning | Human Capital Management | SAP",
     "description": "Unify HR analytics and workforce planning with SAP. People analytics, skills insights, and agentic AI align your total workforce with business goals. "
@@ -4059,6 +5095,10 @@
     "title": "Employee Leave and Absence Management Software | SAP",
     "description": "Stay compliant with 400+ U.S. and Canadian leave regulations. Automate eligibility, manage cases, and protect your organization from fines and litigation."
   },
+  "products/hcm/login": {
+    "title": "SAP SuccessFactors & Fieldglass Login | HCM Software",
+    "description": "Log in to SAP SuccessFactors or SAP Fieldglass. Find answers to common login questions - forgot password, Company ID, locked accounts, and more."
+  },
   "products/hcm/move-to-the-cloud": {
     "title": "Migrate from SAP ERP HCM to SAP SuccessFactors HCM",
     "description": "SAP helps you migrate from SAP ERP HCM to SAP SuccessFactors HCM with proven tools and expert services."
@@ -4067,17 +5107,57 @@
     "title": "SAP SuccessFactors HCM | ROI Calculator",
     "description": "Calculate your potential ROI of moving from SAP ERP HCM to SAP SuccessFactors HCM."
   },
+  "products/hcm/partners": {
+    "title": "HCM Software Partner Program | SAP SuccessFactors",
+    "description": ""
+  },
+  "products/hcm/partners/appcolony-inc-makeshift-people-first-scheduling": {
+    "title": "AppColony Inc. | MakeShift People First Scheduling",
+    "description": "Teams of any size can build staff schedules in minutes, track time, reduce labor costs, and better communicate with employees"
+  },
   "products/hcm/partners/atoss-software-se-atoss-staff-efficiency-suite": {
     "title": "ATOSS Software SE | ATOSS Staff Efficiency Suite",
     "description": "A cloud-based solution for digital workforce forecasting and scheduling as well as for compliant time & attendance management."
+  },
+  "products/hcm/partners/biznetio-whoz-global-workforce-optimization-platform": {
+    "title": "BIZNET.IO | Whoz Global Workforce Optimization Platform",
+    "description": "Whoz is an AI-powered workforce optimization cloud platform that streamlines end-to-end project staffing for professional services organizations, IT and R&D departments, on a global scale."
+  },
+  "products/hcm/partners/dxc-technology-services-llc-workforce-suite-for-healthcare": {
+    "title": "DXC Technology Services LLC | Workforce Suite for Healthcare",
+    "description": "Manage, support & care for healthcare workers using industry-specific solutions"
   },
   "products/hcm/partners/eightfold-ai-inc-eightfold-talent-intelligence-platform": {
     "title": "Eightfold AI Inc | Eightfold Talent Intelligence Platform",
     "description": "Radically increase effectiveness of talent operations with AI, to reach your goals for recruitment, retention, diversity, and staff development. From enterprises to the public sector, Eightfold has solutions to serve your industry."
   },
+  "products/hcm/partners/mercer-us-llc-mercer-skills-library": {
+    "title": "Mercer (us) LLC | Mercer Skills Library",
+    "description": "Mercer Skills Edge solution is an integrated service offering comprising consulting, technology, and data. The solution gives you the information and insight you need to advance skills-based talent and pay practices across your company."
+  },
+  "products/hcm/partners/msg-global-solutions-ag-sales-performance-management-for-payments": {
+    "title": "msg global solutions AG | Sales Performance Management for Payments",
+    "description": "Integration of your commission payments for participants, positions, insurance object and business partner between your systems."
+  },
+  "products/hcm/partners/og-intcom-solucoes-em-ti-sa-blueopex": {
+    "title": "OG Intcom solucoes em TI SA | BlueOpex",
+    "description": "Provides features for HR departments to control the workforce productivity through a timeline based activity planner and guarantee risk free projects"
+  },
+  "products/hcm/partners/profinda-limited-enterprise-workforce-optimization-platform": {
+    "title": "ProFinda Limited | Enterprise Workforce Optimization Platform",
+    "description": "ProFinda manages the end to end resource deployment lifecycle in services firms"
+  },
+  "products/hcm/partners/shyftplan-gmbh-shyftplan": {
+    "title": "shyftplan GmbH | shyftplan",
+    "description": "shyftplan optimizes workforce management with AI-supported shift scheduling"
+  },
   "products/hcm/partners/sodales-solutions-inc-sodales-for-enterprise-health-safety-and-employee-relations": {
     "title": "Sodales Solutions Inc | Sodales for Enterprise Health, Safety and Employee Relations",
     "description": "Manage people, processes, and policies from a single integrated platform, promoting people sustainability across every corner of your business."
+  },
+  "products/hcm/partners/success-solutions-sro-shift-planning-planning-of-shifts-directly-in-sap-successfactors": {
+    "title": "Success Solutions s.r.o. | Shift Planning – Planning of Shifts Directly in SAP SuccessFactors",
+    "description": "Shift Planning helps managers schedule individuals, groups and teams using employee and time data from SAP SuccessFactors Employee Central. It supports bulk editing, absences, working-time checks, notifications and Time Sheet synchronisation."
   },
   "products/hcm/performance-goals": {
     "title": "SAP SuccessFactors Performance & Goals | Performance Management System",
@@ -4086,6 +5166,10 @@
   "products/hcm/performance-goals/what-is-a-performance-management-system": {
     "title": "What is a Performance Management System? | SAP",
     "description": "Learn about performance management systems, which help organizations track and improve employee performance, and how they can boost employee engagement and productivity."
+  },
+  "products/hcm/pricing": {
+    "title": "Packages and Pricing",
+    "description": "Discover SAP HCM pricing for enterprise HR and human capital management, supporting global payroll, talent, and workforce management."
   },
   "products/hcm/recruiting-software": {
     "title": "AI Recruiting Software & ATS │ SmartRecruiters for SAP SuccessFactors",
@@ -4231,6 +5315,10 @@
     "title": "SAP Asset Performance Management | Predictive Maintenance",
     "description": "Keep your business running smoothly by staying on top of asset health with predictive maintenance enabled by SAP Asset Performance Management."
   },
+  "products/scm/apm/features": {
+    "title": "SAP Asset Performance Management | Features",
+    "description": "Explore SAP Asset Performance Management features and its latest release highlights."
+  },
   "products/scm/apm/product-tour": {
     "title": "SAP Asset Performance Management | Product Tour",
     "description": "To run a sustainable, risk-resilient supply chain, you need to balance asset performance, risks, and costs."
@@ -4266,6 +5354,10 @@
   "products/scm/batch-release-hub": {
     "title": "SAP Batch Release Hub for Life Sciences | Product Information",
     "description": "Make data-based batch release decisions with lean, efficient, and streamlined processes, leading to reduced effort and risk in complying with life sciences regulations."
+  },
+  "products/scm/blogs-resources": {
+    "title": "Supply Chain | SCM Topics & Trends | SAP",
+    "description": "Browse SAP supply chain management blogs, research, and trend reports to stay current on SCM innovation and best practices. Explore now."
   },
   "products/scm/cloud-for-energy": {
     "title": "SAP Cloud for Energy",
@@ -4359,6 +5451,10 @@
     "title": "SAP Farm Management by Vistex",
     "description": "Plan farm operations and harvest crops with precise insight, decision support, and measurement with the SAP Farm Management application by Vistex."
   },
+  "products/scm/featured-solutions": {
+    "title": "Supply chain management extensions and partner solutions | SAP",
+    "description": "Explore SAP and partner extensions for supply chain management. Navigate uncertainties with an adaptable, sustainable supply chain that runs smarter with embedded AI."
+  },
   "products/scm/field-service-and-asset-management": {
     "title": "SAP Field Service and Asset Management | Field Service Management Software",
     "description": "Explore SAP Field Service and Asset Management to unify scheduling, dispatch, mobile execution, and AI-driven automation across asset operations and service."
@@ -4375,6 +5471,10 @@
     "title": "SAP Business Network Freight Collaboration | Logistics Collaboration",
     "description": "Learn how SAP Business Network Freight Collaboration streamlines logistics and warehouse operations to enable efficiency and resilience."
   },
+  "products/scm/freight-collaboration/product-tour": {
+    "title": "SAP Business Network Freight Collaboration | Product Tour",
+    "description": "Take the SAP Business Network Freight Collaboration Product Tour to learn how our platform improves freight tracking, visibility, and supply chain collaboration."
+  },
   "products/scm/global-batch-traceability": {
     "title": "SAP Global Batch Traceability | Batch Traceability",
     "description": "Get instant insight into your corporate batch genealogies and their distribution by unifying them with the SAP Global Batch Traceability application."
@@ -4382,6 +5482,10 @@
   "products/scm/global-track-and-trace": {
     "title": "SAP Business Network Global Track and Trace | Shipment Tracking",
     "description": "Learn how SAP Business Network Global Track and Trace enhances supply and delivery assurance with real-time tracking to reduce disruption."
+  },
+  "products/scm/global-track-and-trace/product-tour": {
+    "title": "SAP Business Network Global Track and Trace | Product Tour",
+    "description": "Take a tour of SAP Business Network Global Track and Trace to see how real-time visibility into goods in transit can help keep your order fulfillment on track. "
   },
   "products/scm/green-token": {
     "title": "SAP Green Token | Supply Chain Compliance Software",
@@ -4531,17 +5635,145 @@
     "title": "SAP S/4HANA Manufacturing for planning and scheduling | Production planning software",
     "description": "Extend the SAP S/4HANA digital core with production planning and scheduling software to optimize supply chain operations and drive efficiency."
   },
+  "products/scm/partners": {
+    "title": "Supply Chain Management (SCM) Partners | SAP",
+    "description": ""
+  },
+  "products/scm/partners/agilita-ag-agil-shippingintegration-for-sap-s4hana": {
+    "title": "AGILITA AG | AGIL ShippingIntegration for SAP S/4HANA",
+    "description": "Seamlessly integrate your shipping service provider into your process"
+  },
+  "products/scm/partners/apsolut-gmbh-apsolut-advanced-production-quality-planning-production-part-approval-process": {
+    "title": "apsolut GmbH | apsolut Advanced Production Quality Planning & Production Part Approval Process",
+    "description": "Quality assurance processes are very laborious and usually tie up a great deal of human resources. The apsolut APQP/PPAP will facilitate your quality assurance. It supports standards like AS13100, IATF 16949, AS9145​"
+  },
+  "products/scm/partners/bearingpoint-business-services-bv-etmnext": {
+    "title": "BearingPoint Business Services B.V. | ETM.next",
+    "description": "State-of-the-art solution for rental & lifecycle management of equipment, tools, and any resources. Fully integrated into your SAP S/4HANA (On-Premise, Private or Public Cloud editions) or SAP ECC landscape"
+  },
+  "products/scm/partners/camelot-itlab-gmbh-camelot-campaign-planner-designer": {
+    "title": "Camelot ITLab GmbH | Camelot Campaign Planner & Designer",
+    "description": "Easy & fast campaign in production planning to increase Supply Chain Efficiency"
+  },
+  "products/scm/partners/cideon-software-services-gmbh-cokg-cideon-cloud-cad-integration": {
+    "title": "CIDEON Software & Services GmbH & Co.KG | Cideon Cloud CAD Integration",
+    "description": "Connects mechanical engineering data and structures (assemblies, parts) of modern Cloud CAD systems with SAP ERP or SAP S/4HANA solutions."
+  },
+  "products/scm/partners/cideon-software-services-gmbh-cokg-cideon-solidworks-pdm-professional-integration": {
+    "title": "CIDEON Software & Services GmbH & Co.KG | Cideon SOLIDWORKS PDM Professional Integration",
+    "description": "Connects mechanical engineering data and structures (assemblies, parts) of PDM with SAP ERP or SAP S/4HANA solutions."
+  },
+  "products/scm/partners/cogniac-corporation-cogniac-visual-operations-intelligence": {
+    "title": "Cogniac Corporation | Cogniac Visual Operations Intelligence",
+    "description": "Cogniac’s visual process optimization helps realize unparalleled process performance improvements across your organization."
+  },
+  "products/scm/partners/crave-infotech-ccalibration-equipment-calibration": {
+    "title": "Crave InfoTech | cCalibration - Equipment Calibration",
+    "description": "Integration with SAP PM and SAP QM module removes data entry pain\nDefect creation and managing replacement of instrument in case of calibration failure"
+  },
+  "products/scm/partners/delaware-consulting-cv-dm4mill": {
+    "title": "Delaware Consulting CV | DM4Mill",
+    "description": "DM4Mill extends the capabilities of SAP Digital Manufacturing with specialized features tailored for the Mill Products Industry. it enables seamless integration with SAP S/4HANA and SAP Digital Manufacturing."
+  },
+  "products/scm/partners/hcl-america-solutions-inc-hcl-imro4": {
+    "title": "HCL America Solutions Inc. | HCL iMRO/4",
+    "description": "HCL iMRO/4 is a group of products that provide a comprehensive set of advanced and tightly-integrated MRO capabilities, built on S/4HANA EAM solutions"
+  },
+  "products/scm/partners/hcl-america-solutions-inc-hcltech-imro-digital-core": {
+    "title": "HCL America Solutions Inc. | HCLTech iMRO Digital Core",
+    "description": "The HCL iMRO Digital Core extends SAP S/4HANA for asset-intensive industries"
+  },
+  "products/scm/partners/hcl-america-solutions-inc-hcltech-isam-maintenance-operations-planning": {
+    "title": "HCL America Solutions Inc. | HCLTech iSAM Maintenance Operations Planning",
+    "description": "Intelligent planning for complex maintenance events in SAP S/4HANA"
+  },
+  "products/scm/partners/incture-technologies-private-limited-cherrywork-advanced-plant-maintenance": {
+    "title": "Incture Technologies Private Limited | Cherrywork Advanced Plant Maintenance",
+    "description": "Uses AI, IoT, and digital twins for real-time monitoring and predictive maintenance. Optimizes schedules, reduces downtime, and improves asset performance while integrating with SAP systems."
+  },
+  "products/scm/partners/ingenx-technology-pvt-ltd-nautical": {
+    "title": "Ingenx Technology Pvt. Ltd. | Nautical",
+    "description": "Nautical is a maritime freight management solution for freight buyers for shipping. Manage vessel chartering, bunker optimization, port coordination, and accurate cargo landed cost calculations—integrated directly with SAP S/4HANA."
+  },
+  "products/scm/partners/kinexon-industries-gmbh-kinexon-os": {
+    "title": "KINEXON Industries GmbH | KINEXON OS",
+    "description": "Connect and automate your operations in manufacturing and logistics with real-time location services and AMR/AGV fleet management."
+  },
+  "products/scm/partners/loftware-inc-loftware-cloud": {
+    "title": "Loftware, Inc. | Loftware Cloud",
+    "description": "Design and print labels directly from SAP with a certified labeling solution and manage peripherals and devices"
+  },
+  "products/scm/partners/maintainx-inc-maintainx-maintenance-and-asset-management": {
+    "title": "MaintainX, Inc. | MaintainX: Maintenance and Asset Management",
+    "description": "A modern CMMS and EAM with an integration to SAP S/4HANA. Empower maintenance, safety and operations teams, and enrich your records with reliable maintenance, machine health, and inventory data."
+  },
+  "products/scm/partners/pdf-solutions-inc-exensio-manufacturing-analytics": {
+    "title": "Pdf Solutions, Inc. | Exensio Manufacturing Analytics",
+    "description": "Enables IDMs, foundries, and fabless semiconductor companies to achieve fast product yield ramp and reach volume production as quickly as possible."
+  },
+  "products/scm/partners/pelico-sas-pelico-collaboration-for-supply-chain-operations": {
+    "title": "Pelico SAS | Pelico, collaboration for supply chain operations.",
+    "description": "Pelico’s supply chain operations management platform empowers teams from the shop floor to the top floor to take coordinated decision impacting positively the bottom line."
+  },
   "products/scm/partners/pilog-india-private-ltd-pilog-data-quality-and-governance-suite-for-supply-chain-and-asset-lifecycle-management": {
     "title": "Pilog India Private Ltd | PiLog Data Quality and Governance Suite for Supply Chain and Asset Lifecycle Management",
     "description": "PiLog’s data quality and governance suite is built on lean management principles and best industry practices, ISO standards, and AI-driven content. Its suite provides features, processes, and methodologies for effective data lifecycle management."
+  },
+  "products/scm/partners/resilience360-inc-dba-everstream-supply-chain-risk-management": {
+    "title": "Resilience360 Inc. dba Everstream | Supply Chain Risk Management",
+    "description": "Predictive risk insights to build lasting supply chain resiliency and agility"
+  },
+  "products/scm/partners/rizing-llc-omnispatial": {
+    "title": "Rizing LLC | OmniSpatial",
+    "description": "Spatial data maintenance and aggregation tool with Esri integration. Online and offline field and office data collection. LiDAR and videolog data support."
+  },
+  "products/scm/partners/sbp-consulting-inc-variant-configuration-planner-vc-planner": {
+    "title": "SBP Consulting Inc. | Variant Configuration Planner (VC Planner)",
+    "description": "Complements SAP IBP and SAP S/4HANA to enable a complete S&OP for configurable products based on CBP."
+  },
+  "products/scm/partners/scantrust-sa-unique-qr-codes-for-farmtoconsumer-traceability": {
+    "title": "Scantrust SA | Unique QR Codes for Farm-to-Consumer Traceability",
+    "description": "Create a trusted connection to consumers by telling the story about your product's provenance via unique QR codes."
+  },
+  "products/scm/partners/syntax-systems-usa-lp-visual-inspection-for-manufacturing": {
+    "title": "Syntax Systems USA LP | Visual Inspection for Manufacturing",
+    "description": "Ensuring quality and precision is crucial for manufacturers, yet balancing these with the speed and efficiency modern business demands is challenging. Our AI solution streamlines quality assurance, maintaining standards without losing productivity"
   },
   "products/scm/partners/teamviewer-germany-gmbh-teamviewer-frontline-augmented-reality": {
     "title": "TeamViewer Germany GmbH | TeamViewer Frontline - Augmented Reality",
     "description": "Extend SAP Service and Asset Manager or SAP Field Service Management with AR."
   },
+  "products/scm/partners/the-descartes-systems-group-inc-descartes-ebookings-for-ocean-shipment-management": {
+    "title": "The Descartes Systems Group Inc. | Descartes eBookings for Ocean Shipment Management",
+    "description": "Streamline your ocean booking operations with carriers, shipping agents & NVOCCs"
+  },
+  "products/scm/partners/the-descartes-systems-group-inc-descartes-macropoint": {
+    "title": "The Descartes Systems Group Inc. | Descartes MacroPoint",
+    "description": "A multimodal supply chain visibility platform used to view, analyze, predict and communicate in-transit shipment data in real-time"
+  },
+  "products/scm/partners/twenty5-llc-intelligent-project-pricing-estimating-ipe": {
+    "title": "Twenty5 LLC | Intelligent Project Pricing & Estimating (iPE)",
+    "description": "Submit project-based bids & proposals faster and with more confidence"
+  },
+  "products/scm/partners/wipro-limited-wipro-fleet-performance-monitor": {
+    "title": "Wipro Limited | Wipro Fleet Performance Monitor",
+    "description": "Maximizing fleet productivity & making timely production decisions is critical for mining operations. Open cast or underground mining projects deploy high-value machines for excavation and transportation operations. Wipro’s fleet monitoring solution is a real-time fleet monitoring solution designed for open cast mining."
+  },
+  "products/scm/partners/wipro-limited-wipro-sto360": {
+    "title": "Wipro Limited | Wipro sto360",
+    "description": "Shutdown Turnaround Outage application helps organizations meet their Shutdown-Turnaround-Outage objectives, manage and control scope and meet budget and schedule constraints."
+  },
   "products/scm/partners/wood-group-uk-limited-asset-lifecycle-management-suite-for-sap-asset-performance-management": {
     "title": "WOOD GROUP UK LIMITED | Asset Lifecycle Management Suite for SAP Asset Performance Management",
     "description": "Extend SAP Asset Performance Management with API 580/581-compliant integrity management, RBI, IOW monitoring, and digital inspections, helping reduce risk, optimize interventions, and enhance performance."
+  },
+  "products/scm/partners/yash-technologies-incorporated-aiml-powered-budget-forecast-accelerator": {
+    "title": "YASH Technologies Incorporated | AI/ML Powered Budget Forecast Accelerator",
+    "description": "YASH Accelerator, an AI/ML tool, enhances SAP IBP forecasting. It uses advanced algorithms like PROPHET and external factors for precise predictions. Customers can easily train the model and fine-tune external factors, ensuring optimal results."
+  },
+  "products/scm/partners/ydistri-se-ydistri": {
+    "title": "YDISTRI, SE | YDISTRI",
+    "description": "YDISTRI identifies and relocates low-velocity products to thriving locations, achieving quicker full-price sales. 90% of moved products sold without discounts and faster, 50% less unsellable inventory."
   },
   "products/scm/plm-integration": {
     "title": "SAP Supply Chain Management | PLM System Integration",
@@ -4562,6 +5794,10 @@
   "products/scm/predictive-replenishment": {
     "title": "SAP Predictive Replenishment",
     "description": "SAP Predictive Replenishment automates retail planning with advanced forecasting, ensuring optimal stock levels and reducing shortages and overstock"
+  },
+  "products/scm/pricing": {
+    "title": "Packages and Pricing",
+    "description": "Discover SAP Supply Chain Management packages and pricing to get started with planning, product lifecycle, manufacturing, logistics, and asset management."
   },
   "products/scm/product-and-process-governance": {
     "title": "SAP Product and Process Governance by BDF | Process Governance",
@@ -4631,6 +5867,10 @@
     "title": "SAP Returnable Packaging Management",
     "description": "Eco-friendly packaging made simple: reduce costs, track returnable packaging in real time, and cut waste to build a sustainable, closed-loop supply chain"
   },
+  "products/scm/returnable-packaging-management-trial": {
+    "title": "SAP Returnable Packaging Management | Trial",
+    "description": "Start a free SAP Returnable Packaging Management trial to track returnable assets, improve packaging visibility, reduce losses, and streamline logistics. "
+  },
   "products/scm/s4hana-manufacturing-solutions": {
     "title": "Production Scheduling Software | SAP S/4HANA for Manufacturing",
     "description": "Optimize manufacturing planning and scheduling with SAP S/4HANA Production Planning Software. Boost enterprise-wide manufacturing collaboration and efficiency."
@@ -4695,6 +5935,10 @@
     "title": "Transportation Management and Logistics System | TMS | SAP",
     "description": "Consolidate orders and maximize the return on your transportation spend with our transportation management system for freight, shipping, and logistics."
   },
+  "products/scm/transportation-logistics/product-tour": {
+    "title": "SAP Transportation Management | Product Tour",
+    "description": "Explore the product features available in SAP Transportation Management that enable you to create a digital twin of your transportation operations."
+  },
   "products/scm/transportation-logistics/what-is-a-tms": {
     "title": "What is a transportation management system (TMS)? | SAP",
     "description": "A transportation management system (TMS) is software that helps companies manage logistics of moving physical goods – by land, air, or sea."
@@ -4723,6 +5967,10 @@
     "title": "SAP Yard Logistics | Supply Chain Management",
     "description": "Run more efficient truck, container, and rail yard operations with SAP Yard Logistics, our yard management system."
   },
+  "products/scm/yard-logistics/trial": {
+    "title": "SAP Yard Logistics Free Trial",
+    "description": "The preconfigured SAP Yard Logistics helps run more efficient and profitable logistics, maximizes the visibility into and increases the efficiency of all yard processes."
+  },
   "products/security-and-sovereignty": {
     "title": "Sovereign solutions | SAP",
     "description": "Explore SAP sovereign solutions designed to help organizations strengthen data, operational, and technology sovereignty while meeting regulatory requirements."
@@ -4730,6 +5978,10 @@
   "products/security-and-sovereignty/sovereign-ai": {
     "title": "Sovereign AI | SAP",
     "description": "SAP Sovereign AI helps organizations maintain control of AI, data, and workloads while meeting security and sovereignty requirements."
+  },
+  "products/security-and-sovereignty/sovereign-capabilities": {
+    "title": "Sovereign Capabilities | SAP",
+    "description": "Explore SAP sovereign capabilities for data sovereignty, security, compliance, and control across cloud environments to meet local regulatory requirements."
   },
   "products/security-and-sovereignty/sovereign-cloud": {
     "title": "Sovereign Cloud | SAP",
@@ -4815,6 +6067,10 @@
     "title": "SAP Ariba Category Management Software | Features",
     "description": "Explore how the features of SAP Ariba Category Management software digitalize and streamline category strategies for more efficient category management."
   },
+  "products/spend-management/category-management-software/product-tour": {
+    "title": "SAP Ariba Category Management Software | Product Tour",
+    "description": "Take a product tour to see how SAP Ariba Category Management software can help you achieve your strategic procurement goals."
+  },
   "products/spend-management/category-management-software/what-is-category-management": {
     "title": "What Is Category Management? | A Comprehensive Guide | SAP",
     "description": "Category management is an approach to procurement where similar products and services are grouped into categories – to consolidate spend and maximize savings."
@@ -4855,6 +6111,10 @@
     "title": "External Workforce Efficiency with Mobile Apps | SAP Fieldglass Solutions",
     "description": "Optimize external workforce efficiency quickly by engaging, managing, and improving external talent anyplace, anytime with SAP Fieldglass mobile apps."
   },
+  "products/spend-management/featured-solutions": {
+    "title": "Spend management extensions and partner solutions | SAP",
+    "description": "Explore SAP and partner extensions for spend management. Optimize procurement, streamline external workforce management, and integrate sourcing and supplier management."
+  },
   "products/spend-management/innovations": {
     "title": "Spend Management | SAP Product Innovations",
     "description": "Learn how ongoing innovations in travel and expense management from SAP can help automate and simplify your AP processes and travel expensing."
@@ -4862,6 +6122,14 @@
   "products/spend-management/intake-management-software": {
     "title": "Intake Management Software | SAP Ariba",
     "description": "Simplify procurement intake with SAP Ariba Intake Management, using AI to boost productivity, elevate user experience, and foster compliant spend."
+  },
+  "products/spend-management/partners/capgemini-service-sas-capgemini-supplier-integration-for-automotive": {
+    "title": "CAPGEMINI SERVICE SAS | Capgemini Supplier Integration for Automotive",
+    "description": "This SaaS solution which allows your suppliers to self-service their users"
+  },
+  "products/spend-management/partners/docusign-inc-docusign-clmclm": {
+    "title": "Docusign Inc | Docusign CLM/CLM+",
+    "description": "Accelerate time to value and eliminate friction in source-to-pay processes"
   },
   "products/spend-management/partners/ecovadis-ecovadis-business-sustainability-assessments-esg-ratings-and-carbon-scorecards": {
     "title": "ECOVADIS | EcoVadis Business Sustainability Assessments, ESG Ratings and Carbon Scorecards",
@@ -4871,6 +6139,10 @@
     "title": "ECOVADIS | EcoVadis Business Sustainability Ratings for SAP Ariba",
     "description": "ESG & sustainability are essential factors for today's businesses. Rate your company and your trading partners with EcoVadis Sustainability Ratings"
   },
+  "products/spend-management/partners/eved-llc-eved": {
+    "title": "Eved LLC | Eved",
+    "description": "Onboard, validate, and pay suppliers for production and non-production segments of business, from your largest suppliers to your smallest."
+  },
   "products/spend-management/partners/icertis-inc-icertis-contract-intelligence-for-sap-fieldglass": {
     "title": "Icertis Inc. | Icertis Contract Intelligence for SAP Fieldglass",
     "description": "Manage SOWs across type, complexity (multi-bid, service order), and stages (creation, revision, renewal, termination)."
@@ -4878,6 +6150,18 @@
   "products/spend-management/partners/icertis-inc-icertis-contract-intelligence-ici-for-sap-ariba": {
     "title": "Icertis Inc. | Icertis Contract Intelligence (ICI) for SAP Ariba",
     "description": "Streamline contract management with automated processes and advanced analytics, and realize the intent of every contract"
+  },
+  "products/spend-management/partners/nitor-partners-llc-bidpublic-transparency-portal": {
+    "title": "Nitor Partners, LLC | BidPublic Transparency Portal",
+    "description": "Comprehensive transparency portal for bid distribution, vendor engagement, and award processes, seamlessly integrated with SAP Ariba Sourcing, enhancing visibility and streamlining procurement workflows."
+  },
+  "products/spend-management/partners/operayo-gmbh-price-conditioner": {
+    "title": "operayo GmbH | price conditioner",
+    "description": "Manage pricing agreements by structuring contract data, defining price terms, automating changes via approval workflows, enabling bulk updates using an update wizard and analyzing pricing trends — fully integrated with SAP S/4HANA and SAP ERP."
+  },
+  "products/spend-management/partners/project44-llc-project44-realtime-multimodal-visibility-data": {
+    "title": "Project44, LLC. | project44 Real-time Multi-modal Visibility Data",
+    "description": "Movement by project44™ is the market leading supply chain visibility platform that people need to make supply chains work."
   },
   "products/spend-management/procure-to-pay": {
     "title": "SAP Ariba Buying and Invoicing | Procure-to-Pay Applications",
@@ -4894,6 +6178,10 @@
   "products/spend-management/procure-to-pay/features/spot-buy": {
     "title": "Spot Buy Capability | Tail Spend Management",
     "description": "See how the Spot Buy capability enables effective tail spend management by providing a simple and controlled way to buy from suppliers."
+  },
+  "products/spend-management/procure-to-pay/product-tour": {
+    "title": "SAP Ariba Buying and Invoicing | Procure to Pay Product Tour",
+    "description": "Explore how SAP Ariba Buying and Invoicing drives user adoption, compliance, and efficiency in business buying. across channels and spend categories."
   },
   "products/spend-management/procurement-expansion-package": {
     "title": "Procurement expansion package for SAP Cloud ERP | SAP Ariba",
@@ -4914,6 +6202,10 @@
   "products/spend-management/services-procurement": {
     "title": "SAP Fieldglass Services Procurement | Services Procurement Software",
     "description": "Use one holistic services procurement solution to track the who, what, where, when, why, and how of each project to meet demand and support project success."
+  },
+  "products/spend-management/services-procurement/product-tour": {
+    "title": "SAP Fieldglass Services Procurement | Product Tour",
+    "description": "Take a product tour of SAP Fieldglass Services Procurement for an in-depth understanding of the procurement software."
   },
   "products/spend-management/services-procurement/what-is-services-procurement": {
     "title": "What Is Services Procurement? Benefits and Strategies | SAP",
@@ -5006,6 +6298,10 @@
   "products/sustainability/esg-reporting": {
     "title": "Sustainable Finance | Sustainability | SAP",
     "description": "Explore sustainable finance solutions from SAP to connect ESG and financial data, streamline reporting, manage carbon, and drive sustainable growth."
+  },
+  "products/sustainability/featured-solutions": {
+    "title": "Sustainability management extensions and partner solutions | SAP",
+    "description": "Explore SAP and partner extensions for sustainability management. Monitor sustainability performance, implement circular packaging, and manage your carbon footprint."
   },
   "products/sustainability/innovations": {
     "title": "Sustainability Software Innovations | SAP",
@@ -5136,8 +6432,8 @@
     "description": "Manage unstructured content with SAP Content Management Core by OpenText. Enhance compliance, collaboration, and productivity while streamlining workflows and ensuring secure, scalable content management."
   },
   "products/technology-platform/core-platform-capabilities": {
-    "title": "SAP BTP Core Platform Capabilities and Services | SAP",
-    "description": "Explore SAP BTP core platform capabilities for ALM, security, interoperability, and operations to standardize, secure, and scale SAP environments."
+    "title": "Core Platform Capabilities and Services | SAP",
+    "description": "Explore SAP Business AI Platform core platform capabilities for ALM, security, interoperability, and operations to standardize, secure, and scale SAP environments."
   },
   "products/technology-platform/customer-conversation-series": {
     "title": "SAP Business AI Platform Customer Conversations Series",
@@ -5146,6 +6442,10 @@
   "products/technology-platform/customer-identity": {
     "title": "SAP Customer Identity and Access Management | SAP CIAM",
     "description": "SAP Customer Identity and Access Management helps protect customer identities and manage consent, delivering secure, scalable, and seamless digital experiences."
+  },
+  "products/technology-platform/customer-identity/product-tour": {
+    "title": "Product Tour | SAP Customer Identity and Access Management",
+    "description": "SAP CIAM helps protect customer identities and manage consent, delivering secure, scalable, and seamless digital experiences while meeting global privacy regulations. "
   },
   "products/technology-platform/data-management": {
     "title": "Data Management | SAP Business Technology Platform",
@@ -5199,6 +6499,10 @@
     "title": "SAP Enterprise Performance Testing by Tricentis | Performance Testing",
     "description": "The SAP Enterprise Performance Testing by Tricentis gives you real-time visibility into enterprise application performance."
   },
+  "products/technology-platform/featured-solutions": {
+    "title": "SAP Business Technology Platform extensions and partner solutions | SAP",
+    "description": "Explore SAP BTP bestsellers and learn how to extend SAP BTP with certified partner solutions, fixed cost and fixed scope services, and PAYG services."
+  },
   "products/technology-platform/fiori": {
     "title": "SAP Fiori | User Experience and Apps",
     "description": "Personalize and simplify the user experience (UX) for your SAP applications – on any device – with SAP Fiori."
@@ -5210,6 +6514,14 @@
   "products/technology-platform/hana/what-is-sap-hana": {
     "title": "What is SAP HANA?",
     "description": "SAP HANA is a column-oriented in-memory database that runs advanced analytics alongside high-speed transactions in a single system."
+  },
+  "products/technology-platform/health-data-services-for-fhir": {
+    "title": "SAP Health Data Services for FHIR",
+    "description": "Store, process, and exchange health data leveraging the HL7 FHIR standard"
+  },
+  "products/technology-platform/information-lifecycle-management": {
+    "title": "SAP Information Lifecycle Management | Data Archiving and Retention",
+    "description": "Improve system performance by archiving data to low-cost storage according to data retention rules – with SAP Information Lifecycle Management."
   },
   "products/technology-platform/integration-suite": {
     "title": "SAP Integration Suite | Integration Platform as a Service",
@@ -5255,6 +6567,10 @@
     "title": "SAP Integration Suite | Event-Driven Architecture",
     "description": "Explore event-driven architecture features of SAP integration Suite."
   },
+  "products/technology-platform/integration-suite/pricing": {
+    "title": "SAP Integration Suite Pricing",
+    "description": "Learn more about SAP Integration Suite pricing, featuring basic and standard editions priced per tenant per year. Address various integration scenarios with prebuilt packs and comprehensive features for business and government applications."
+  },
   "products/technology-platform/integration-suite/product-tour": {
     "title": "Product Tour | SAP Integration Suite",
     "description": "Explore the key capabilities of SAP Integration Suite with an interactive product tour."
@@ -5283,9 +6599,41 @@
     "title": "SAP Micro-App Hub",
     "description": "Benefit from a large variety of industry-specific and best-of-breed extensions"
   },
+  "products/technology-platform/microapp-hub-user-learning-and-change-management": {
+    "title": "SAP Micro-App Hub, user learning and change management",
+    "description": "Accelerate adoption and reduce costs with AI for the user learning lifecycle in SAP Micro-App Hub."
+  },
   "products/technology-platform/mobile-services": {
     "title": "SAP Mobile Services",
     "description": "Develop, update, and secure app types with SAP Mobile Services. Utilize offline capabilities, push notifications, and robust SDKs for enterprise app development."
+  },
+  "products/technology-platform/partners/csi-it-llc-renewable-fuel-management-and-compliance-accelerator-for-sap-s4hana": {
+    "title": "CSI IT, LLC | Renewable Fuel Management and Compliance Accelerator for SAP S/4HANA",
+    "description": "Accelerate renewable fuels compliance with the clean core Accelerator, built on SAP S/4HANA and SAP Business Technology Platform. This solution streamlines renewal fuel transaction processing and reporting, meeting federal and state regulations."
+  },
+  "products/technology-platform/partners/enterra-solutions-llc-enterra-revenue-growth-intelligence-system": {
+    "title": "Enterra Solutions, LLC | Enterra Revenue Growth Intelligence System™",
+    "description": "Enterra boosts revenue growth with autonomous optimization and decision-making"
+  },
+  "products/technology-platform/partners/msg-global-solutions-ag-sustainable-agribusiness-by-msg-global-msgsa": {
+    "title": "msg global solutions AG | Sustainable Agribusiness by msg global (msg.SA)",
+    "description": "The Sustainable Agribusiness (msg.SA) was created to be used as an optional tool on the SAP Sustainability Control Tower (SAP SCT) platform.  It allows the client to have a simple, fast, and effective way to report on the GRI indicators."
+  },
+  "products/technology-platform/partners/open-text-corporation-opentext-information-archive": {
+    "title": "Open Text Corporation | OpenText™ Information Archive",
+    "description": "Decommission costly legacy applications while retaining business structured data and unstructured content for compliance & retention purposes."
+  },
+  "products/technology-platform/partners/si6-associates-private-limited-student-acquisition-module": {
+    "title": "Si6 Associates Private Limited | Student Acquisition Module",
+    "description": "Simplified managing institution leads, run campaigns, centralized ticket management solution with integrated application forms and admission process."
+  },
+  "products/technology-platform/partners/sierra-digital-inc-enerbridge-business-partner-portal": {
+    "title": "Sierra Digital, Inc. | EnerBridge Business Partner Portal",
+    "description": "Solution is an Owner Relations Management solution that provides Royalty Owners with self-service access to their data while delivering cost and time savings to Owner Relations Management teams."
+  },
+  "products/technology-platform/partners/sierra-digital-inc-sierra-autonomous-integration-operation": {
+    "title": "Sierra Digital, Inc. | Sierra - Autonomous Integration Operation",
+    "description": "Six AI agents monitor SAP BTP iFlows, perform root cause analysis, and execute fixes autonomously, rotating certificates, patching mappings, and retrying messages. It includes human-in-loop governance and compliance support for HIPAA, SOX, and DSCSA."
   },
   "products/technology-platform/postgresql-on-sap-btp-hyperscaler-option": {
     "title": "PostgreSQL on SAP BTP - hyperscaler option",
@@ -5334,6 +6682,10 @@
   "products/technology-platform/test-automation": {
     "title": "SAP Test Automation by Tricentis | Test automation",
     "description": "Expert test automation that streamlines release cycles, minimizes risks, and enhances quality. Leverage AI for smarter software testing and quality assurance, realizing significant operational benefits."
+  },
+  "products/technology-platform/trial": {
+    "title": "SAP Business Technology Platform | Free Trial",
+    "description": "Get started with a 90-day free trial to experience SAP Business Technology Platform. "
   },
   "products/technology-platform/use-cases": {
     "title": "SAP Business Technology Platform | Use Cases",
@@ -5447,9 +6799,21 @@
     "title": "SAP Build Work Zone | Digital Workplace Experience",
     "description": "Improve productivity company-wide by providing a personalized, integrated digital experience across multiple touch points with SAP Work Zone."
   },
+  "products/technology-platform/workzone/product-tour": {
+    "title": "SAP Build Work Zone | Product Tour",
+    "description": "Take the product tour to see how easy it is to create a business workspace for your organization."
+  },
   "products/try-sap": {
     "title": "SAP Software Trials | Try SAP",
     "description": "Download and try out the latest versions of our analytics, CRM, data management, and ERP products, as well as our technology platforms."
+  },
+  "products/try-sap/s4hana-public-sector-trial": {
+    "title": "SAP S/4HANA Cloud Public Edition | Public Sector Trial",
+    "description": "Discover the capabilities of SAP S/4HANA Cloud Public Edition for the public sector with a free, 14-day trial."
+  },
+  "products/try-sap/trials-downloads": {
+    "title": "Developer Trials and Downloads | SAP Developer",
+    "description": "Get your hands on our free trials and downloads and start building something great. Explore our most popular trials and downloads, or search for a specific version or bundle below. "
   },
   "registration/contact": {
     "title": "Connect with SAP",
@@ -5610,6 +6974,10 @@
   "resources/cloud-erp-deployment-options": {
     "title": "Planning your ERP deployment | SAP",
     "description": "When considering a new ERP system, you must also consider how it will be deployed. Explore the different ERP deployment options: on-premise, cloud ERP, hybrid ERP, and two-tier ERP."
+  },
+  "resources/crm-technology-trends": {
+    "title": "CRM Technology Trends | SAP",
+    "description": "Explore CRM technology trends—including AI, IoT, and virtual reality—that help companies elevate customer experiences and drive long-term business value."
   },
   "resources/csrd-guide": {
     "title": "What is CSRD (Corporate Sustainability Reporting Directive)? | SAP",
@@ -6255,6 +7623,10 @@
     "title": "What is Vendor Managed Inventory (VMI)? | SAP",
     "description": "Vendor managed inventory (VMI) simplifies stock management by letting suppliers oversee inventory levels. Learn how VMI can boost efficiency for your business."
   },
+  "resources/what-is-vibe-coding": {
+    "title": "What Is Vibe Coding | SAP",
+    "description": "Learn what vibe coding is, how AI-assisted development works, why teams use it, and the benefits and risks for modern software teams."
+  },
   "resources/what-is-workforce-management": {
     "title": "What is Workforce Management? | SAP",
     "description": "Discover workforce management (WFM) software solutions for scheduling, time tracking, compliance, and analytics. Learn key benefits, features, and how to choose the right WFM system."
@@ -6483,9 +7855,21 @@
     "title": "Automotive Industry Consulting Services | SAP",
     "description": "Drive more success in the automotive industry with our automotive consulting services from SAP."
   },
+  "services-support/cloud-application-services": {
+    "title": "SAP Cloud Application Services | Application Management",
+    "description": "SAP Cloud Application Services offer modular service and support levels for cloud solutions as subscription. Get 24/7 expert management & intelligent automation."
+  },
+  "services-support/customer-specific-development-services": {
+    "title": "Customer-specific development services | SAP",
+    "description": "Drive business innovation with customer-specific development services—custom apps, AI solutions, and enterprise extensions built for your unique requirements."
+  },
   "services-support/education-consulting": {
     "title": "Software Training Services | Learning Management | SAP",
     "description": "Leverage our software training and user adoption consulting services for all SAP solutions. Get the expert guidance you need to grow your business faster, regardless of size or industry."
+  },
+  "services-support/featured-solutions": {
+    "title": "Packaged services | SAP",
+    "description": "Explore packaged services delivered by SAP. Accelerate time to value and boost performance with small-scale deployment and post-go-live packaged services."
   },
   "services-support/foundational-success-plan": {
     "title": "Foundational Success Plan",
@@ -6514,6 +7898,14 @@
   "store": {
     "title": "SAP Store",
     "description": "Explore SAP Store, the digital SAP marketplace where you can discover, try, and buy applications and services online from SAP and its trusted partners."
+  },
+  "store/faq": {
+    "title": "Frequently Asked Questions | SAP Store",
+    "description": "Find answers to frequently asked questions about SAP Store and how to purchase solutions from SAP and its partners."
+  },
+  "store/how-to-buy": {
+    "title": "How to Buy SAP Software and Partner Solutions Online | SAP Store",
+    "description": "Learn how to buy online from SAP and its trusted partners. Use this guide to help you find the right solution and learn about flexible purchasing options.   "
   },
   "suisse": {
     "title": "SAP Suisse | Logiciels innovants de gestion d’entreprise",
@@ -7510,6 +8902,30 @@
   "use-cases/simplify-catalog-searches-and-purchasing": {
     "title": "Simplify catalog searches and purchasing",
     "description": "Surface relevant products instantly with AI-supported catalog recommendations. Help users act fast, reduce browsing, and improve procurement outcomes."
+  },
+  "videos/agropur-drives-dairy-operations-with-sap-services-and-support-1289101": {
+    "title": "Agropur Drives Dairy Operations with SAP Services and Support",
+    "description": "In this video you'll see how Agropur, Canada’s largest dairy co-operative, leverages SAP to standardize processes, improve end-to-end visibility, and support a nonstop manufacturing operation. With SAP Services and Support, Agropur accelerates business adoption, reduces disruption, and improves operational efficiency across its North American footprint."
+  },
+  "videos/how-ericsson-preserves-business-context-1322718": {
+    "title": "How Ericsson preserves business context with SAP Business Data Cloud",
+    "description": "Are your AI agents making decisions you can trust? As agentic AI becomes mission-critical, organizations face a gap: data strategies built for dashboards weren't designed for autonomous AI. See how Ericsson ensures business context travels with data as AI scales."
+  },
+  "videos/how-google-bridges-the-gap-between-1322719": {
+    "title": "How Google bridges the gap between business and IT with SAP Business Data Cloud",
+    "description": "Are your AI agents making decisions you can trust? As agentic AI becomes mission-critical, organizations face a gap: data strategies built for dashboards weren't designed for autonomous AI. See how Google ensures business context travels with data as AI scales."
+  },
+  "videos/how-team-liquid-uses-sap-business-1319426": {
+    "title": "How Team Liquid Uses SAP Business Data Cloud to Turn Data into a Competitive Edge",
+    "description": "Discover how Team Liquid uses SAP Business Data Cloud to connect half a trillion data points with context across gameplay, performance, and strategy—while applying AI to speed preparation, reduce manual work, power smarter draft planning, and make technical questions easier to answer with Joule Agents."
+  },
+  "videos/how-vodafone-establishes-effective-data-governance-1322714": {
+    "title": "How Vodafone establishes effective data governance with SAP Business Data Cloud",
+    "description": "Are your AI agents making decisions you can trust? As agentic AI becomes mission-critical, organizations face a gap: data strategies built for dashboards weren't designed for autonomous AI. See how Vodafone ensures business context travels with data as AI scales."
+  },
+  "videos/vinci-energies-powers-global-growth-with-sap-services-and-support-1289071": {
+    "title": "VINCI Energies Powers Global Growth with SAP Services and Support",
+    "description": "Hear firsthand how VINCI Energies supports rapid global growth and complex acquisitions with a unified SAP Services and Support strategy. By leveraging SAP Services and Support across multiple lines of business, the company ensures consistent security, performance, and innovation across more than 2,200 decentralized business units worldwide."
   },
   "westbalkans": {
     "title": "SAP Program | Poslovni programi i software | SAP",

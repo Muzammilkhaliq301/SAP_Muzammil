@@ -655,10 +655,23 @@ export function ShoppingCart() {
 
   return (
     <>
+      {!rows.length && (
+        <section className="store-empty-cart" aria-live="polite">
+          <svg viewBox="0 0 120 110" width="120" height="110" aria-hidden="true">
+            <path d="M4 4h12l16 72h66" fill="none" stroke="#1d2d3e" strokeWidth="2.2" />
+            <path d="M24 24h92l-8 40H33z" fill="#fff" stroke="#1d2d3e" strokeWidth="2.2" />
+            <path d="M26.5 36h86.5l-2.2 11H29z" fill="#0070f2" />
+            <path d="M29.5 50h80.8l-1.6 8H31.3z" fill="#7cc5ff" />
+            <path d="M31.5 60h76.6l-.8 4H32.5z" fill="#1d2d3e" />
+            <circle cx="44" cy="96" r="8" fill="#fff" stroke="#1d2d3e" strokeWidth="2.2" />
+            <circle cx="92" cy="96" r="8" fill="#fff" stroke="#1d2d3e" strokeWidth="2.2" />
+          </svg>
+          <h1>{cart.loading ? "Loading…" : "Your cart is empty"}</h1>
+        </section>
+      )}
+      {!!rows.length && (
       <Section title="Your items" description={`${rows.length} ${rows.length === 1 ? "item" : "items"}`}>
-        {!rows.length ? (
-          <Empty>{cart.loading ? "Loading…" : "Your shopping cart is empty."}</Empty>
-        ) : (
+        {(
           <div className="account-table-wrap">
             <table className="account-table live-cart">
               <thead>
@@ -730,8 +743,9 @@ export function ShoppingCart() {
             <span className="live-note">Demo checkout: no payment is taken.</span>
           </div>
         )}
-        <Toast message={msg.message} error={msg.error} />
       </Section>
+      )}
+      <Toast message={msg.message} error={msg.error} />
 
       <Section title="SAP Store" description="Add products to your cart.">
         <div className="account-grid">

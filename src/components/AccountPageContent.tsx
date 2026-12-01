@@ -41,7 +41,7 @@ function fill(template: string, account: SapAccount) {
     .replaceAll("{phone}", account.phone || "--");
 }
 
-function AccountGate({ path }: { path: string }) {
+export function AccountGate({ path }: { path: string }) {
   return (
     <section className="account-gate">
       <div className="account-gate-card">
@@ -201,8 +201,12 @@ export default function AccountPageContent({ pageKey }: { pageKey: AccountPageKe
   const plan = livePlan(pageKey, page, () => summary.reload());
   const sections = page.sections.filter(plan.keep);
 
+  // The SAP Store cart has no dashboard breadcrumb or hero.
+  const bare = pageKey === "shopping-cart";
+
   return (
-    <div className="account-shell">
+    <div className={bare ? "account-shell store-shell" : "account-shell"}>
+      {!bare && (<>
       <nav className="account-breadcrumb" aria-label="Breadcrumb">
         <Link href="/dashboard">My SAP</Link>
         <span aria-hidden="true">/</span>
@@ -214,6 +218,7 @@ export default function AccountPageContent({ pageKey }: { pageKey: AccountPageKe
         <h1>{fill(page.title, account)}</h1>
         <p>{page.subtitle}</p>
       </header>
+      </>)}
 
       {plan.before}
 

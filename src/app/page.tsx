@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AnimatedHome from "@/components/AnimatedHome";
 import PageContent from "@/components/PageContent";
-import { getPage } from "@/data/pages";
+import { getBestPage } from "@/data/pages";
 
 export const metadata: Metadata = {
   title: "SAP MENA | ERP System Business Software Solutions | SAP",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const page = await getPage("index");
+  const page = await getBestPage("index");
   if (!page) throw new Error("Home page content is missing from content/manifest.json");
   return (
     <AnimatedHome>
