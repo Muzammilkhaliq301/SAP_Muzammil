@@ -1111,6 +1111,10 @@
     "title": "Hitachi High-Tech: Mastering side-by-side development techniques to innovate in a more agile and future-ready way",
     "description": "Find out how Hitachi High-Tech replaced its highly customized multinational business landscape with a move to the cloud, investing in SAP S/4HANA Cloud in a two-tier public and private cloud model. Explore how it develops only essential customizations using a side-by-side approach on SAP Business Technology Platform."
   },
+  "asset/dynamic/2023/11/54995c87-9b7e-0010-bca6-c68f7e60039b": {
+    "title": "SMART Railway: Keeping business operations on the right track with real-time insights and modern cloud apps",
+    "description": "Read how SMART Railway runs its new, leaner operations on SAP S/4HANA Cloud, public edition."
+  },
   "asset/dynamic/2023/12/f0f30bc4-9f7e-0010-bca6-c68f7e60039b": {
     "title": "BT Group: Connecting with colleagues through a digital experience",
     "description": "Explore how BT Group created a unified self-service platform enabling a digital colleague experience across HR activities using SAP SuccessFactors Human Experience Management Suite."
@@ -1423,6 +1427,10 @@
     "title": "Facchini: Paving the way for AI-assisted reporting with a ‘sustainability memory’",
     "description": "Read how Facchini S.A. intensified its use of robotics, automation, and process digitalization to bring sustainability data into the core of its business. See how it used the SAP Sustainability Control Tower solution to embed ecosocial indicators directly into ERP systems, generating real-time reports to support its predictive and strategic vision."
   },
+  "asset/dynamic/2026/03/8e758c42-447f-0010-bca6-c68f7e60039b": {
+    "title": "Edgewell Personal Care: Building a foundation of joy and agility with a data-driven HR strategy",
+    "description": "Discover how Edgewell Personal Care is transforming HR to support 7,000 global teammates and “win the shelf” in a competitive market. It transitioned from on-premises legacy systems to an integrated SAP cloud landscape and established a rigorous data steward program. It now has 96% accurate data—a strong foundation for a future driven by predictive insights and AI."
+  },
   "asset/dynamic/2026/04/5cf902c3-4b7f-0010-bca6-c68f7e60039b": {
     "title": "ArcelorMittal: Forging toward global packaging compliance with clarity and confidence",
     "description": "Learn how steel manufacturer ArcelorMittal is mitigating risk around packaging-reporting regulations by digitalizing the accurate calculation of packaging fees and taxes across global markets with SAP Responsible Design and Production."
@@ -1718,6 +1726,170 @@
   "assetdetail/2024/11/72832a89-e17e-0010-bca6-c68f7e60039b": {
     "title": "KWS SAAT: Seed the Future with RISE with SAP!",
     "description": "Learn how KWS SAAT is driving transformation with SAP S/4HANA Cloud Private Edition for process optimization and harmonization. A clean core strategy with SAP BTP and industry solutions such as SAP Intelligent Agriculture and AI capabilities help them to further digitize their business processes and implement sustainable agriculture practices."
+  },
+  "assetdetail/2024/11/a0f41632-e47e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Business AI for Chemicals",
+    "description": "Hear how Chemical companies can leverage SAP Business AI to help predict market demand, plant equipment failures, deviations in quality, and unforeseen safety hazards.   Enabling uninterrupted production and resilient logistics while reducing emissions and waste.  Optimize materials and energy consumption, ensuring product quality while reducing both costs and environmental impact.   Decrease reliance on fossil fuels through product and process innovations."
+  },
+  "assetdetail/2024/11/ae339c94-e17e-0010-bca6-c68f7e60039b": {
+    "title": "Zespri: Business Transformation from Orchard to Plate with RISE with SAP",
+    "description": "Learn how New Zealand-based Zespri, the largest marketer of kiwi fruit and a 20+ year customer of SAP is using SAP S/4HANA Cloud Private Edition, SAP Integrated Business Planning,  SAP Commerce Cloud, and more to transform their business processes."
+  },
+  "assetdetail/2024/11/ae749c94-e17e-0010-bca6-c68f7e60039b": {
+    "title": "RISE with SAP sweetens U.S. Sugar's move to the cloud",
+    "description": "Learn how RISE with SAP is helping U. S. Sugar through their technology transformation. U. S. Sugar decided for SAP S/4HANA Cloud Private Edition and embedded AI capabilities to become more efficient and sustainable."
+  },
+  "assetdetail/2024/11/ae8f945b-e47e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Industry Overview for Chemicals",
+    "description": "See how SAP is applying decades of experience in the chemical industry to bring significant outcomes to life through an integrated, digital platform with embedded AI, making your company more agile, flexible, and efficient."
+  },
+  "assetdetail/2024/11/d66896ec-e17e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Industry Overview for Aerospace and Defense",
+    "description": "See how SAP is applying decades of experience in the Aerospace and Defense industry to help companies thrive today and prepare for a carbon neutral future. Learn how an integrated, digital suite with embedded AI, can help you bring new aircraft and products to market faster, improve manufacturing effectiveness, and improve environmental impact and margins."
+  },
+  "assetdetail/2024/11/f8f97d8f-e57e-0010-bca6-c68f7e60039b": {
+    "title": "Better Business Operations with SAP Business AI",
+    "description": "Learn how NTT DATA Business Solutions uses SAP Business AI with Joule as a copilot, helping them to create code, maximizing their productivity."
+  },
+  "assetdetail/2024/12/2221f893-e87e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Industry Overview for Construction",
+    "description": "See how SAP is applying decades of experience in the construction industry to bring significant outcomes to life through an integrated, digital platform with embedded AI, that greatly increases visibility into every detail of every construction project."
+  },
+  "assetdetail/2024/12/2ce78ece-e77e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Industry Overview for Automotive",
+    "description": "See how SAP is applying decades of experience in the automotive industry to bring significant outcomes to life through an integrated, digital platform with embedded AI, making your company more agile, flexible, and diverse."
+  },
+  "assetdetail/2024/12/32779c93-e87e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Industry Overview for High Tech",
+    "description": "See how SAP is applying decades of experience in the high tech industry to bring significant outcomes to life through an integrated, digital platform with embedded AI, making your company more innovative, flexible, and adaptable."
+  },
+  "assetdetail/2024/12/3e3e7ccd-e77e-0010-bca6-c68f7e60039b": {
+    "title": "Oxy's Journey to RISE with SAP",
+    "description": "Hear how energy leader Oxy implemented SAP S/4HANA Cloud as part of RISE with SAP to support their \"cloud first\" strategy, allowing resources to focus on high value-added activities instead of supporting SAP systems."
+  },
+  "assetdetail/2024/12/3eaedf20-e97e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Industry Overview for Industrial Manufacturing",
+    "description": "See how SAP is applying decades of experience in the Industrial Manufacturing industry to help companies create the sustainable, intelligent products that customers want. Learn how an integrated, digital suite with embedded AI, can help you respond faster to disruptions and improve collaboration. So you can deliver customer value, and reduce waste."
+  },
+  "assetdetail/2024/12/66ee46d2-ef7e-0010-bca6-c68f7e60039b": {
+    "title": "Gold Coast Summit - NTT Holding",
+    "description": "In this video interview, discover how NTT, the fourth-largest telecommunications company in the world,  used SAP LeanIX and SAP Signavio solutions to achieve full technology and process visibility, including implementing dynamic change management and cross-team communication for large-scale digital transformation."
+  },
+  "assetdetail/2024/12/6a96ddb8-e97e-0010-bca6-c68f7e60039b": {
+    "title": "Phoenix Global: Driving Efficiency and Innovation in the Steel Industry",
+    "description": "Discover how Phoenix Global, a leader in the metals and mining services industry, transformed its operations through a groundbreaking digital journey. Faced with fragmented systems and inefficiencies, Phoenix Global embraced SAP Public Cloud and innovative AI technologies to streamline processes, integrate data, and optimize fleet management. With real-time insights and best practices, they’ve revolutionized the steel service industry, setting new standards for safety, efficiency, and cost-effectiveness. Learn about their inspiring path from transformation to leadership in their sector."
+  },
+  "assetdetail/2024/12/78e31c33-e97e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Ariba, The Power of Procurement",
+    "description": "SAP Ariba fuels the power of procurement across every purchase, every process, and from one end of your supply chain to the other—so you can meet any challenge or goal with control, clarity, and confidence."
+  },
+  "assetdetail/2024/12/986ab6c8-e57e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Business AI for Mining",
+    "description": "Hear how Mining companies can leverage SAP Business AI to help with many aspects of your business.  It can transform your mining asset data into a powerful tool, delivering crystal-clear insights on equipment performance and predicting failures with pinpoint precision. It can automatically extract context-specific data from business documents like sales orders or invoices, streamlining operations, saving hours, and significantly reducing errors."
+  },
+  "assetdetail/2024/12/98c79f94-e77e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Business AI for Agribusiness",
+    "description": "See how Agribusiness, Business AI powered forecasts and quality control will transform the grower experience. Data-driven decisions will provide personalized farming advice and revolutionize sustainable farming practices for growers of all sizes. From selection of the most suitable crop varieties and cultivation techniques to maximizing yield and crop quality, farmers will make intelligent data-driven decisions for long-term success.  With SAP Business AI feeding on your data, it’ll be like having an Agribusiness AI workforce innovating and reinventing your business."
+  },
+  "assetdetail/2024/12/a4fc6059-e97e-0010-bca6-c68f7e60039b": {
+    "title": "Resonac: Driving generational transformation with SAP SuccessFactors",
+    "description": "See how SAP SuccessFactors has become the backbone of Resonac's global HR transformation."
+  },
+  "assetdetail/2024/12/ac3d06bc-e87e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Industry Overview for Banking",
+    "description": "See how SAP is applying decades of experience in the banking industry to deliver transformative results through an integrated, digital platform embedded with AI, enhancing your bank’s agility, adaptability, and diversity and empowering you to navigate the ever-evolving financial landscape."
+  },
+  "assetdetail/2024/12/c80c8420-e97e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Retail: Leading the way in innovation and customer centricity",
+    "description": "See how SAP’s decades of experience in retail solutions allows us to deliver transformative results through a combination of cutting-edge technologies, artificial intelligence, and your company’s unique data."
+  },
+  "assetdetail/2024/12/d268465f-e67e-0010-bca6-c68f7e60039b": {
+    "title": "MHP: end-to-end processes optimization along the entire value added chain with SAP Meat and Fish Management by msg",
+    "description": "Listen how Perutnina Ptuj, as part of the MHP group, was able to realize a 15% improvement in operational efficiency with RISE with SAP and the industry specific solution “SAP Meat and Fish Management by msg”. This Solution Extension offers end-to-end traceability and integrated quality controls across the food supply chain. MHP is a Ukrainian food and agritech company headquartered in Kyiv, exporting its products to more than 70 countries worldwide. Perutnina Ptuj is the largest producer of poultry meat products in Southeast Europe."
+  },
+  "assetdetail/2024/12/e6450e9f-e87e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Business AI for Wholesale Distribution",
+    "description": "Hear how, in the wholesale distribution industry, Business AI can help personalize the B2B customer experience, help you make better pricing and sales decisions, and run your operations more efficiently."
+  },
+  "assetdetail/2024/12/fe148ac8-e87e-0010-bca6-c68f7e60039b": {
+    "title": "Agropur decided for RISE with SAP and SAP Dairy Management by msg",
+    "description": "Agropur decided for RISE with SAP and the industry specific solution SAP Dairy Management by msg to have a single source of truth and to be able to track the subcomponents fat and protein throughout the complete value chain. The company now benefits from lower complexity, better decision making, and is able to provide first-class quality to their customers."
+  },
+  "assetdetail/2025/01/1a22e7c3-ee7e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Business AI for Defense and Security",
+    "description": "Hear how, in the defense and security industry, Business AI can help generate reliable budget forecasts, while also translating adversary doctrine and improving resource allocation, to achieve the best possible mission outcome."
+  },
+  "assetdetail/2025/01/40a7a39d-ee7e-0010-bca6-c68f7e60039b": {
+    "title": "How SAP helps Professional Services companies",
+    "description": "Discover how SAP solutions help Professional Services companies innovate, create new revenue streams, accelerate their business with Business AI and efficiently manage talent."
+  },
+  "assetdetail/2025/01/4e322f9d-f27e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Rights and Royalty Management solution by Vistex",
+    "description": "Discover how SAP Rights and Royalty Management solution by Vistex can help you get rights and royalties right. By standardizing rights in, and centralizing inventory management, it helps licensors accelerate rights monetization. And by recording usage of content correctly, and integrating with finance systems, it helps licensors make accurate and timely royalty payments."
+  },
+  "assetdetail/2025/01/80e05812-f17e-0010-bca6-c68f7e60039b": {
+    "title": "Muller Automotive enhances global growth and operational reliability with SAP Business One",
+    "description": "Find out how Muller Automotive boosted efficiency and achieved 20% annual growth with SAP Business One. This comprehensive ERP solution, enhanced by Boyum IT and ERT Intégration, streamlined their production and after-sales service, supporting global expansion."
+  },
+  "assetdetail/2025/01/929161a0-ec7e-0010-bca6-c68f7e60039b": {
+    "title": "SAP Intelligent Asset Management - Overview and Demo",
+    "description": "This video covers an overview in 9 minutes of SAP Intelligent Asset Management solutions from SAP. The video starts with an overview, and goes through an end-to-end demo process of core solutions. Discover how SAP helps organizations optimize asset performance, extend lifecycles, and reduce costs. By supporting end-to-end business processes with AI, it automates workflows and drives continuous improvement in enterprise asset managemnt programs."
+  },
+  "assetdetail/2025/01/a65ea0d2-ef7e-0010-bca6-c68f7e60039b": {
+    "title": "Embraer: Achieving maturity and efficiency by developing a technology-based, customer-centric portfolio of products and services",
+    "description": "Discover how Embraer, a leading aircraft producer and aeronautical services provider, gained control of its budget and finances using SAP Analytics Cloud for planning and the SAP Tax Declaration Framework application for Brazil."
+  },
+  "assetdetail/2025/01/aa147366-f27e-0010-bca6-c68f7e60039b": {
+    "title": "Christ Juweliere: Building a worldclass Omnichannel Experience",
+    "description": "Learn how integrating SAP solutions has helped CHRIST Juwelier to make gift-givers into self-givers with SAP Commerce Cloud and SAP Engagement Cloud."
+  },
+  "assetdetail/2025/01/b8dba82e-f27e-0010-bca6-c68f7e60039b": {
+    "title": "See How AI Agents Streamline Customer Service",
+    "description": "Watch SAP's autonomous Joule agents automate complex service tasks - from intelligent case routing to knowledge creation and answer finding - all working behind the scenes in Sales and Service Cloud."
+  },
+  "assetdetail/2025/01/be1f8cc3-ee7e-0010-bca6-c68f7e60039b": {
+    "title": "Telco Industry Overview",
+    "description": "Learn how SAP show can help transform your telecommunications company into a true technology leader."
+  },
+  "assetdetail/2025/01/be5102c7-f27e-0010-bca6-c68f7e60039b": {
+    "title": "CONA Services: Reimagining recruitment with AI and SAP SuccessFactors",
+    "description": "Learn how AI-powered recruiting with SAP SuccessFactors enabled CONA Services to slash candidate touchpoint time and minimize manual prompts."
+  },
+  "assetdetail/2025/02/024780c8-f37e-0010-bca6-c68f7e60039b": {
+    "title": "Public Sector Industry Overview",
+    "description": "See how to better serve your citizens with solutions purpose built for public sector."
+  },
+  "assetdetail/2025/02/06fe5e06-f47e-0010-bca6-c68f7e60039b": {
+    "title": "Customer Story: Bosch",
+    "description": "Explore how Bosch's ongoing AI investments with SAP are optimizing the way they work."
+  },
+  "assetdetail/2025/02/12b92326-f37e-0010-bca6-c68f7e60039b": {
+    "title": "Henkel optimizes their business data with SAP Business Data Cloud",
+    "description": "Learn how Henkel is utilizing data strategies to drive AI-powered insights and smarter decision-making."
+  },
+  "assetdetail/2025/02/147a4cab-f57e-0010-bca6-c68f7e60039b": {
+    "title": "How a “Bold, Curious” Tech Approach Led RAUMEDIC to New Success",
+    "description": "RAUMEDIC has big plans for its global network of production facilities, including a rollout of SAP Digital Manufacturing to all of its plants worldwide by 2028. “Try out new innovative software and implement them quickly,” RAUMEDIC’s Christian Vogler told SAP’s Winning Insights. “So, if they fail, they should fail fast; and if they succeed, they can benefit from them for a longer time.” For the German med-tech and pharma solutions provider, technology is a key factor in reducing daily workloads, according to Vogler. This frees time for more important tasks. Learn more: https://news.sap.com/?p=230577"
+  },
+  "assetdetail/2025/02/2019219e-f67e-0010-bca6-c68f7e60039b": {
+    "title": "Siemens Healthineers: Elevating Global Healthcare through Innovation with RISE with SAP",
+    "description": "Discover how Siemens Healthineers leverages RISE with SAP to enhance healthcare delivery worldwide through innovative and efficient technology solutions."
+  },
+  "assetdetail/2025/02/26980032-f47e-0010-bca6-c68f7e60039b": {
+    "title": "AI-enabled cloud ERP system for life sciences industry",
+    "description": "The life sciences industry is all about speed and compliance. The key to success: Transform your SAP ERP system into an AI-enabled cloud ERP with RISE with SAP. Discover more now!"
+  },
+  "assetdetail/2025/02/62d127df-f57e-0010-bca6-c68f7e60039b": {
+    "title": "Scaling Patient Access to Health Services With Cloud Tech",
+    "description": "Uniphar is a leading healthcare and pharmaceutical services company based in Ireland. Piotr Wojdowski, Chief Enterprise Architect at Uniphar Group shares how SAP cloud technology allows them to innovate, attract top talent and reduce complexity. Learn more: https://sap.to/6055tkFFN"
+  },
+  "assetdetail/2025/02/789d25e5-057f-0010-bca6-c68f7e60039b": {
+    "title": "MediaMarktSaturn: Establishing a single source of truth for enterprise architecture management",
+    "description": "Lean how MediaMarktSaturn managed to implement SAP LeanIX as one single source of truth for their application landscape, connected systems and made data visible for everyone."
+  },
+  "assetdetail/2025/02/88544aca-f37e-0010-bca6-c68f7e60039b": {
+    "title": "Automated Order-to-Cash",
+    "description": "Discover how SAP Business Suite enhances efficiency at Best Run Bikes amidst a surge in sales orders following a viral moment. With automated processes, orders from various channels are quickly extracted and created, while AI-powered recommendations fill in any missing order details. Automated billing allows invoices to be generated immediately, improving cash flow. Head of Sales utilizes sales analytics for real-time oversight and issue resolution. This streamlined approach enables the team to meet customer demands effectively and enhance overall satisfaction. Ready to elevate your operations?"
   },
   "assetdetail/2025/02/8ea527df-f57e-0010-bca6-c68f7e60039b": {
     "title": "How Tech Standards Help Drive Growth for PowerCo",
@@ -3438,6 +3610,78 @@
   "documents/2026/04/a4bab35a-4a7f-0010-bca6-c68f7e60039b": {
     "title": "Activating the Full SAP SuccessFactors HCM Suite",
     "description": "Learn why the skills-first enterprise model is critical for HR transformation and how the full SuccessFactors HCM suite helps organizations make it come to life."
+  },
+  "documents/2026/07/dab8b711-5b7f-0010-bca6-c68f7e60039b": {
+    "title": "Authentication",
+    "description": ""
+  },
+  "documents/2026/08/98080674-607f-0010-bca6-c68f7e60039b": {
+    "title": "Authentication",
+    "description": ""
+  },
+  "documents/2026/09/06c33d66-687f-0010-bca6-c68f7e60039b": {
+    "title": "A Four-Stage Framework for Controlling Enterprise AI Spend",
+    "description": "Learn why AI token costs are becoming enterprise technology's biggest blind spot and how to govern them. Explore SAP's four-stage AI Token Economics Lifecycle, a real-world case study that mitigated double-digit million risk in four months, and a practical 90-day action plan."
+  },
+  "documents/2026/09/323d4e21-6a7f-0010-bca6-c68f7e60039b": {
+    "title": "Autonomous CX: Connecting customer experience to operational reality",
+    "description": "Explore how Autonomous CX helps organizations transform operational insights into better customer outcomes while accelerating growth at scale."
+  },
+  "documents/2026/09/5cf31750-697f-0010-bca6-c68f7e60039b": {
+    "title": "Authentication",
+    "description": ""
+  },
+  "documents/2026/09/70a99f88-667f-0010-bca6-c68f7e60039b": {
+    "title": "AI Frontier Frequently Asked Questions",
+    "description": "Frontier AI refers to the most advanced artificial intelligence systems currently being rolled out and under development. These systems are at the “frontier” of what AI can do - pushing the limits of capability, scalability, and potential impact.."
+  },
+  "documents/2026/09/82005053-697f-0010-bca6-c68f7e60039b": {
+    "title": "Authentication",
+    "description": ""
+  },
+  "documents/2026/09/ca589386-6b7f-0010-bca6-c68f7e60039b": {
+    "title": "IDC MarketScape Worldwide Agentic Marketing for B2C Enterprises 2026 Vendor Assessment.pdf",
+    "description": "Launching on September 16, 2026: The IDC MarketScape: Worldwide Agentic Marketing for B2C Enterprises 2026 Vendor Assessment explores the growing impact of agentic marketing, highlighting how AI-powered interactions are reshaping customer engagement and brand loyalty. It emphasizes the value of trusted data, connected workflows, and real-time personalization in delivering seamless experiences, and provides insights into how businesses can leverage AI to drive growth, strengthen customer relationships, and improve marketing outcomes."
+  },
+  "documents/2026/09/d8663666-687f-0010-bca6-c68f7e60039b": {
+    "title": "Authentication",
+    "description": ""
+  },
+  "documents/2026/10/284e2a1a-707f-0010-bca6-c68f7e60039b": {
+    "title": "Securing AI in the Autonomous Enterprise: How SAP Protects What AI Can Do Inside Your Business Processes",
+    "description": "Learn how you can secure your AI endeavors in SAP Autonomous Suite with governance and control throughout your processes."
+  },
+  "documents/2026/10/402544f7-6b7f-0010-bca6-c68f7e60039b": {
+    "title": "Authentication",
+    "description": ""
+  },
+  "documents/2026/10/40d86d99-6f7f-0010-bca6-c68f7e60039b": {
+    "title": "The SAP Mobile at Work Guide",
+    "description": "A comprehensive how-to guide for SAP customers, prospects and partners who want to make an end-to-end mobile experience and integrated enterprise mobility work for their businesses."
+  },
+  "documents/2026/10/5cb92d7e-6e7f-0010-bca6-c68f7e60039b": {
+    "title": "Authentication",
+    "description": ""
+  },
+  "documents/2026/10/72c155e7-6e7f-0010-bca6-c68f7e60039b": {
+    "title": "The Beginning of Better Finance: SAP on Autonomous Finance",
+    "description": "Learn why finance must evolve for the AI era and how Autonomous Finance helps enable that shift by embedding AI into finance processes to support CFOs in delivering measurable business results."
+  },
+  "documents/2026/10/a01b1056-6d7f-0010-bca6-c68f7e60039b": {
+    "title": "Authentication",
+    "description": ""
+  },
+  "documents/2026/10/a68b1f13-6c7f-0010-bca6-c68f7e60039b": {
+    "title": "The future of work we should build: Predictions for how AI will change jobs, organizations, and HR",
+    "description": "Last year’s predictions were full of provocative takes. What happened, what didn’t, and what's next? This research examines how our future of work predictions are playing out, what our new research reveals about how organizations should redesign work to create value with humans and AI, and how HR must transform to lead this next era of work."
+  },
+  "documents/2026/10/fc7e83c9-6c7f-0010-bca6-c68f7e60039b": {
+    "title": "PS-SAPCOM-0008-en_us",
+    "description": "Revised October 2026 sap.com Privacy Statement in the English language for Global / United States website."
+  },
+  "documents/2026/11/d829cab9-727f-0010-bca6-c68f7e60039b": {
+    "title": "From Compliance to Competitive Advantage",
+    "description": "Webinar Recap Report for From Compliance to Competitive Advantage: Integrated Reporting, Trade Risk, and the CFO's New Mandate"
   },
   "engage/sap-sales-and-service-cloud-evolution": {
     "title": "SAP Sales and Service Cloud Evolution",
