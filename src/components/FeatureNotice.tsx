@@ -11,7 +11,7 @@ export const FEATURE_NOTICES: Record<string, FeatureNoticeContent> = {
     title: "Multi-factor authentication is managed by SAP Universal ID",
     body: "Two-factor, TOTP and web two-factor authentication are provided by SAP's identity service and are not available in this site. Your account is protected by your password and e-mail verification.",
     linkLabel: "Learn about SAP Universal ID",
-    linkUrl: "https://account.sap.com/",
+    linkUrl: "/account.sap.com",
   },
   certificates: {
     title: "Certificates aren't available here",

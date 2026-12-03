@@ -27,6 +27,6 @@ export const CONTACT_FLYOUT_CONTENT =
   `<div class="Body__root--FCOOV PhoneAfter__phoneAfterTextInContactModule--VJDiy fontLight Body__body-xs--rC7EP Body__color--Aj694"><span><p>Or see our complete list of <a href="/about/company/office-locations" target="_self">local country numbers</a></p></span></div>` +
   `</div></div><div class="Content__service--vHjEz"><div class="ServiceContainer__containerInContactModule--nH4_Y"><div class="InContactModule__container--_9jjk">` +
   item("/dam/application/imagelibrary/icons/301000/301103-da-icon.svg/301103-da-icon.svg", "Ask Joule", "Chat with AI assistant Joule to get quick answers now.", undefined, true) +
-  item("/dam/application/imagelibrary/icons/298000/298855-headset-icon-grey8.svg/298855-headset-icon-grey8.svg", "Call me now", "SAP can call you to discuss any questions you have.", "https://www.sap.com/registration/request-call.html") +
-  item("/dam/application/imagelibrary/icons/299000/299250-email-icon-grey8.svg/299250-email-icon-grey8.svg", "Contact us", "Send us your comments, questions, or feedback.", "https://www.sap.com/registration/contact.html") +
+  item("/dam/application/imagelibrary/icons/298000/298855-headset-icon-grey8.svg/298855-headset-icon-grey8.svg", "Call me now", "SAP can call you to discuss any questions you have.", "/registration/request-call") +
+  item("/dam/application/imagelibrary/icons/299000/299250-email-icon-grey8.svg/299250-email-icon-grey8.svg", "Contact us", "Send us your comments, questions, or feedback.", "/registration/contact") +
   `</div></div></div></div></div>`;

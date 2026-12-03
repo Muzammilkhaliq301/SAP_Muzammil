@@ -272,7 +272,7 @@ export default function RegistrationForm({
 
         <p className="sapreg-text sapreg-legal">
           SAP will use the data provided hereunder in accordance with the{" "}
-          <a href="https://www.sap.com/about/legal/privacy.html" target="_blank" rel="noopener noreferrer">
+          <a href="/about/legal/privacy">
             Privacy Statement
           </a>
           .
@@ -295,7 +295,7 @@ export default function RegistrationForm({
           <input type="checkbox" name="terms" />
           <span>
             I have read and understood the Terms and Conditions of{" "}
-            <a href="https://www.sap.com/about/legal/terms-of-use.html" target="_blank" rel="noopener noreferrer">
+            <a href="/about/legal/terms-of-use">
               SAP.com
             </a>{" "}
             *
@@ -323,7 +323,7 @@ export default function RegistrationForm({
           )}
         </div>
 
-        <a className="sapreg-support" href="https://www.sap.com/about/contact-us.html" target="_blank" rel="noopener noreferrer">
+        <a className="sapreg-support" href="/registration/contact">
           Get support
         </a>
         <p className="sapreg-recaptcha">

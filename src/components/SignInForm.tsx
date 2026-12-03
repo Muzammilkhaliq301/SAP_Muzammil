@@ -210,13 +210,13 @@ export default function SignInForm({
       </form>
 
       <nav className="sapid-legal" aria-label="Legal">
-        <a href="https://www.sap.com/about/legal/privacy.html" target="_blank" rel="noopener noreferrer">
+        <a href="/about/legal/privacy">
           Privacy Policy
         </a>
-        <a href="https://www.sap.com/about/legal/impressum.html" target="_blank" rel="noopener noreferrer">
+        <a href="/about/legal/impressum">
           Legal Disclosure
         </a>
-        <a href="https://www.sap.com/about/legal/cookie-statement.html" target="_blank" rel="noopener noreferrer">
+        <a href="/about/legal/cookie-statement">
           Cookie Statement
         </a>
       </nav>

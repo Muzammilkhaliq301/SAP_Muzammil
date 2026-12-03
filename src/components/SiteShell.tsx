@@ -185,10 +185,11 @@ export default function SiteShell({ children }: { children: ReactNode }) {
       );
     };
 
+    // Search stays on the local clone: open the site search over the cloned
+    // pages with the words typed into the community search box.
     const executeCommunitySearch = (input: HTMLInputElement | null) => {
-      const query = encodeURIComponent(input?.value ?? "");
-      window.location.href =
-        `https://community.sap.com/t5/forums/searchpage/tab/message?ct=all&q=${query}`;
+      setQuery(input?.value ?? "");
+      setSearchOpen(true);
     };
 
     const handleCommunityHeader = (event: MouseEvent, target: HTMLElement) => {

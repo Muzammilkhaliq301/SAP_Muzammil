@@ -822,8 +822,14 @@ export function ProductLogin({ product, fallback }: { product: string; fallback:
               setError("The login address for this product hasn't been set up yet.");
               return;
             }
+            // Everything stays on localhost: the product's real sign-in runs
+            // on SAP's own servers, which aren't part of this local copy.
+            if (isExternal(item.url)) {
+              setError("Signing in to this product isn't available in the local copy.");
+              return;
+            }
             setError("");
-            window.open(item.url.replace("{companyId}", encodeURIComponent(value.trim())), "_blank", "noopener,noreferrer");
+            window.location.assign(item.url.replace("{companyId}", encodeURIComponent(value.trim())));
           }}
         >
           <label className="account-product-label" htmlFor="product-company">

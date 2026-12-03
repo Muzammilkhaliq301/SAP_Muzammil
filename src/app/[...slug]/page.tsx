@@ -85,17 +85,9 @@ export default async function SitePageRoute({ params }: Props) {
       if (key !== region.href.slice(1)) redirect(region.href);
       notFound();
     }
-    // SAP Community pages are cloned locally; never bounce community clicks
-    // off to sap.com / community.sap.com / pages.community.sap.com. Uncloned
-    // community pages 404 here instead of redirecting away.
-    if (key === "community" || key.startsWith("community/") || key.startsWith("t5/")) {
-      notFound();
-    }
-    // Any other sap.com page that isn't part of the local clone: open the
-    // live page instead of a dead end (files like .js/.png stay 404s).
-    if (/^[\w][\w/.-]*$/.test(key) && !/\.[a-z0-9]{2,4}$/i.test(key)) {
-      redirect(`https://www.sap.com/${key}.html`);
-    }
+    // Everything stays on localhost: an SAP page that isn't part of the local
+    // clone (sap.com, community, training, news, jobs, ...) shows the local
+    // "not part of this clone" page instead of sending the visitor to SAP.
     notFound();
   }
   // Country home pages (/mena-ar, /germany, ...) share the global home's

@@ -424,19 +424,19 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
               },
               {
                 "label": "Documentation (Help Portal)",
-                "href": "https://help.sap.com/"
+                "href": "/help"
               },
               {
                 "label": "Software downloads",
-                "href": "https://support.sap.com/en/my-support/software-downloads.html"
+                "href": "/support/en/my-support/software-downloads"
               },
               {
                 "label": "Application lifecycle management",
-                "href": "https://support.sap.com/en/alm.html"
+                "href": "/support/en/alm"
               },
               {
                 "label": "Maintenance information",
-                "href": "https://support.sap.com/en/release-upgrade-maintenance/maintenance-information.html"
+                "href": "/support/en/release-upgrade-maintenance/maintenance-information"
               },
               {
                 "label": "SAP Business Network for Suppliers",
@@ -445,7 +445,7 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
             ]
           }
         ],
-        "titleHref": "https://support.sap.com/en/index.html"
+        "titleHref": "/support"
       }
     ]
   },
@@ -544,7 +544,7 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
               },
               {
                 "label": "SAP Partner Awards",
-                "href": "https://www.sap.com/mena/partners/partner-awards.html"
+                "href": "/mena/partners/partner-awards"
               }
             ]
           }
@@ -558,17 +558,17 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
             "links": [
               {
                 "label": "SAP Partner Portal",
-                "href": "https://partneredge.sap.com/en/welcome.html",
+                "href": "/partneredge.sap.com/en/welcome",
                 "external": true
               },
               {
                 "label": "SAP Store Partner Cockpit",
-                "href": "https://partnercockpit.store.sap.com",
+                "href": "/partnercockpit.store.sap.com",
                 "external": true
               },
               {
                 "label": "Solution Hub",
-                "href": "https://solutionhub.store.sap.com/solution-hub",
+                "href": "/solutionhub.store.sap.com/solution-hub",
                 "external": true
               }
             ]
@@ -591,7 +591,7 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
               },
               {
                 "label": "Careers",
-                "href": "https://jobs.sap.com/"
+                "href": "/jobs.sap.com"
               },
               {
                 "label": "Customer stories",
@@ -607,11 +607,11 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
               },
               {
                 "label": "Investor Relations",
-                "href": "https://www.sap.com/investors/en.html"
+                "href": "/investors/en"
               },
               {
                 "label": "News center",
-                "href": "https://news.sap.com/mena/"
+                "href": "/news.sap.com/mena"
               },
               {
                 "label": "SAP Trust Center",
@@ -658,7 +658,7 @@ export const EXPLORE_SAP_MENU: MastheadMenu = {
             { label: "Sustainability management", href: "/products/sustainability" },
             {
               label: "SAP Store",
-              href: "https://www.sap.com/mena/store.html",
+              href: "/mena/store",
               external: true,
             },
             {
@@ -680,11 +680,11 @@ export const EXPLORE_SAP_MENU: MastheadMenu = {
           links: [
             {
               label: "Learning and certification",
-              href: "https://learning.sap.com",
+              href: "/learning",
               external: true,
             },
-            { label: "Support", href: "https://support.sap.com", external: true },
-            { label: "Documentation", href: "https://help.sap.com", external: true },
+            { label: "Support", href: "/support", external: true },
+            { label: "Documentation", href: "/help", external: true },
             {
               label: "Community",
               href: "/community",
@@ -701,7 +701,7 @@ export const EXPLORE_SAP_MENU: MastheadMenu = {
             { label: "Company information", href: "/about/company" },
             {
               label: "Careers",
-              href: "https://jobs.sap.com/?utm_source=CareerSite&utm_campaign=CorpSite_HD",
+              href: "/jobs.sap.com",
               external: true,
             },
             { label: "Customer stories", href: "/about/customer-stories" },
@@ -709,10 +709,10 @@ export const EXPLORE_SAP_MENU: MastheadMenu = {
             { label: "Events", href: "/events" },
             {
               label: "Investor Relations",
-              href: "https://www.sap.com/investors/en.html",
+              href: "/investors/en",
               external: true,
             },
-            { label: "News center", href: "https://news.sap.com/mena/", external: true },
+            { label: "News center", href: "/news.sap.com/mena", external: true },
             { label: "SAP Trust Center", href: "/about/trust-center" },
           ],
         },
