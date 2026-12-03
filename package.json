@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@sap-theming/theming-base-content": "^11.36.5",
+    "@stripe/react-stripe-js": "^8.0.0",
+    "@stripe/stripe-js": "^10.5.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "fundamental-styles": "^0.42.0",

@@ -6,6 +6,13 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "SAPcom icons";
+  src: url("/assets/sapcom-icons.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
 :root {
   --blue: #0a6ed1;
   --blue-hover: #0854a0;
@@ -38,20 +45,20 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
-img { max-width: 100%; display: block; }
-a { color: var(--blue); text-decoration: none; }
-a:hover { color: var(--blue-hover); text-decoration: underline; }
+img:not(.careers-capture *) { max-width: 100%; display: block; }
+a:not(.careers-capture *) { color: var(--blue); text-decoration: none; }
+a:not(.careers-capture *):hover { color: var(--blue-hover); text-decoration: underline; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 2px;
 }
 .skip-link { position: fixed; left: 12px; top: -60px; z-index: 300; background: var(--blue); color: #fff; padding: 10px 16px; border-radius: var(--radius); transition: top .15s; }
 .skip-link:focus { top: 12px; color: #fff; text-decoration: none; }
-h1, h2, h3, h4, h5 { color: var(--navy); font-weight: 700; line-height: 1.18; letter-spacing: -.02em; margin: 0 0 .5em; }
-h1 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
-h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
-h3 { font-size: 1.25rem; }
-p { margin: 0 0 1rem; }
-ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
+h1:not(.careers-capture *), h2:not(.careers-capture *), h3:not(.careers-capture *), h4:not(.careers-capture *), h5:not(.careers-capture *) { color: var(--navy); font-weight: 700; line-height: 1.18; letter-spacing: -.02em; margin: 0 0 .5em; }
+h1:not(.careers-capture *) { font-size: clamp(2.1rem, 4vw, 3.5rem); }
+h2:not(.careers-capture *) { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+h3:not(.careers-capture *) { font-size: 1.25rem; }
+p:not(.careers-capture *) { margin: 0 0 1rem; }
+ul:not(.careers-capture *), ol:not(.careers-capture *) { margin: 0 0 1rem; padding-left: 1.2rem; }
 
 .container:not(.captured-page *) { width: min(1280px, calc(100% - 48px)); margin: 0 auto; }
 .container-narrow:not(.captured-page *) { width: min(880px, calc(100% - 48px)); margin: 0 auto; }
@@ -505,23 +512,23 @@ a.masthead-menu-title:hover { color: #0057d2; text-decoration: none; }
    system base (bold 56px headings with margins, 1.55 line-height, 16px
    paragraph margins, block images) must not leak in. :where() keeps these at
    element specificity, so SAP's component classes still win. */
-:where(.captured-page) {
+:where(.captured-page:not(:has(.careers-capture))) {
   color: rgb(84, 84, 84);
   font-family: "72 Brand Variable", Arial, Helvetica, sans-serif;
   font-size: 15px;
   line-height: 1.4;
 }
-:where(.captured-page) :is(h1, h2, h3, h4, h5) {
+:where(.captured-page:not(:has(.careers-capture))) :is(h1, h2, h3, h4, h5) {
   margin: 0; font-size: revert; font-weight: 400; line-height: inherit;
   color: inherit; letter-spacing: normal;
 }
-:where(.captured-page) h6 { line-height: inherit; color: inherit; }
-:where(.captured-page) :is(p, ul, ol) { margin: revert; padding: revert; }
-:where(.captured-page) a { color: rgb(0, 87, 210); text-decoration: underline; }
-:where(.captured-page) a:hover { color: rgb(0, 87, 210); }
-:where(.captured-page) img { display: inline; }
-:where(.captured-page) button { font-family: inherit; }
-:where(.captured-page) :is(input, select, textarea) { font-family: inherit; font-size: inherit; }
+:where(.captured-page:not(:has(.careers-capture))) h6 { line-height: inherit; color: inherit; }
+:where(.captured-page:not(:has(.careers-capture))) :is(p, ul, ol) { margin: revert; padding: revert; }
+:where(.captured-page:not(:has(.careers-capture))) a { color: rgb(0, 87, 210); text-decoration: underline; }
+:where(.captured-page:not(:has(.careers-capture))) a:hover { color: rgb(0, 87, 210); }
+:where(.captured-page:not(:has(.careers-capture))) img { display: inline; }
+:where(.captured-page:not(:has(.careers-capture))) button { font-family: inherit; }
+:where(.captured-page:not(:has(.careers-capture))) :is(input, select, textarea) { font-family: inherit; font-size: inherit; }
 
 /* SAP shows the country banner only on pages that include its country
    selector component (home, product and company pages; not forms). */
@@ -532,7 +539,7 @@ body:not(:has(.captured-page [data-component="BannerCountrySelector"])):has(.cap
 /* The clone's own base heading style (letter-spacing -.02em) must not leak
    into SAP markup: SAP leaves letter-spacing at normal, and the tighter
    spacing changed where captured headings wrap. */
-.captured-page :is(h1, h2, h3, h4, h5, h6),
+.captured-page:not(:has(.careers-capture)) :is(h1, h2, h3, h4, h5, h6),
 .sap-footer :is(h1, h2, h3, h4, h5, h6) { letter-spacing: normal; }
 
 /* The community page loads community.sap.com's own stylesheet. Undo the
@@ -661,6 +668,86 @@ body:not(:has(.captured-page [data-component="BannerCountrySelector"])):has(.cap
   justify-content: center; width: 100%; background-color: var(--udexColorBlue7);
 }
 .Content__service--vHjEz { color: var(--sapContent_ContrastTextColor); flex-grow: 1; width: 100%; }
+.Content__call--He4u5,
+.Content__call--He4u5 a,
+.Content__call--He4u5 h5,
+.Content__call--He4u5 p { color: #fff; }
+.Content__call--He4u5 a { text-decoration: none; }
+.Content__call--He4u5 .PhoneAfter__phoneAfterTextInContactModule--VJDiy a { text-decoration: underline; }
+.Flyout__content--opPgp button[data-contact-action] {
+  background: none; border: 0; padding: 0; color: #0070f2; cursor: pointer;
+  font: inherit; text-align: left;
+}
+.sap-joule-chat {
+  position: fixed; z-index: 1100; right: 16px; bottom: 16px; width: min(380px, calc(100vw - 24px));
+  height: min(640px, calc(100vh - 24px)); display: flex; flex-direction: column;
+  background: #fff; border-radius: 12px 12px 0 0; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  overflow: hidden; font-family: "72", "72full", Arial, sans-serif; color: #223548;
+}
+.sap-joule-chat[hidden] { display: none; }
+.sap-joule-chat.is-min { height: auto; }
+.sap-joule-chat.is-min .sap-joule-chat-body,
+.sap-joule-chat.is-min .sap-joule-composer,
+.sap-joule-chat.is-min .sap-joule-end { display: none; }
+.sap-joule-chat-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #0070f2; color: #fff; padding: 14px 16px; font-size: 20px;
+}
+.sap-joule-chat-tools { display: flex; gap: 8px; }
+.sap-joule-chat-tools button {
+  background: none; border: 0; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; width: 32px;
+}
+.sap-joule-chat-body { flex: 1; overflow: auto; padding: 16px; }
+.sap-joule-time, .sap-joule-joined {
+  text-align: center; font-size: 13px; margin: 8px auto; width: fit-content;
+  background: #e8f1fb; color: #0a6ed1; border-radius: 12px; padding: 4px 10px;
+}
+.sap-joule-row { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0; }
+.sap-joule-avatar {
+  flex: 0 0 36px; height: 36px; border-radius: 50%; background: #d6e8f8; color: #0a6ed1;
+  display: grid; place-items: center; font-size: 12px; font-weight: 700;
+}
+.sap-joule-bubble {
+  margin: 0; background: #f3f4f5; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.4;
+}
+.sap-joule-mine {
+  margin: 12px 0 12px 44px; background: #0070f2; color: #fff; border-radius: 8px; padding: 10px 12px; font-size: 14px;
+}
+.sap-joule-composer { display: flex; gap: 8px; padding: 8px 12px; border-top: 1px solid #e5e5e5; }
+.sap-joule-composer input {
+  flex: 1; border: 1px solid #d5dadd; border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 14px;
+}
+.sap-joule-composer button { background: none; border: 0; color: #0070f2; font-size: 22px; cursor: pointer; }
+.sap-joule-end {
+  align-self: flex-end; margin: 0 12px 12px; background: #fde8ea; color: #aa0808; border: 0;
+  border-radius: 16px; padding: 8px 14px; cursor: pointer; font: inherit;
+}
+.sap-call-form {
+  position: fixed; inset: 0; z-index: 1200; background: #fff; overflow: auto;
+  font-family: "72", "72full", Arial, sans-serif; color: #223548;
+}
+.sap-call-form[hidden] { display: none; }
+.sap-call-form section { max-width: 920px; margin: 0 auto; padding: 8px 24px 48px; }
+.sap-call-form header {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid #d5dadd; padding: 16px 0; margin-bottom: 24px;
+}
+.sap-call-form header h2 { margin: 0; font-size: 28px; font-weight: 700; }
+.sap-call-form header button { background: none; border: 0; font-size: 32px; line-height: 1; cursor: pointer; }
+.sap-call-form h3 { margin: 0 0 8px; font-size: 24px; }
+.sap-call-intro, .sap-call-note, .sap-call-thanks p { font-size: 16px; line-height: 1.5; }
+.sap-call-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 20px 0; }
+@media (max-width: 700px) { .sap-call-grid { grid-template-columns: 1fr; } }
+.sap-call-field { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 14px; }
+.sap-call-field input, .sap-call-field select, .sap-call-field textarea {
+  border: 0; border-bottom: 1px solid #89919a; padding: 8px 0; font: inherit; font-size: 16px; background: transparent;
+}
+.sap-call-field input:focus, .sap-call-field select:focus, .sap-call-field textarea:focus { outline: none; border-bottom-color: #0070f2; }
+.sap-call-error { color: #bb0000; }
+.sap-call-submit {
+  margin-top: 16px; background: #0070f2; color: #fff; border: 0; border-radius: 8px;
+  min-height: 40px; padding: 8px 18px; font: inherit; font-size: 16px; cursor: pointer;
+}
 
 /* "What's new" promo tiles: SAP's JS sets each tile to half width from
    980px up (inline style); the captured SSR markup only has width:100%. */
@@ -819,6 +906,13 @@ body:has(.captured-page ds-secondary-navigation) .sap-country-banner { top: 132p
   .captured-page ds-secondary-navigation .page-heading a {
     color: inherit; text-decoration: none; pointer-events: none;
   }
+}
+
+/* Try SAP saved the subnav title at 59px, so "Try SAP" and "Trials and tours"
+   wrap one word per line. Let the title size to its text. */
+.page-products-try-sap ds-secondary-navigation .page-heading {
+  width: auto !important;
+  max-width: 305px;
 }
 
 /* Below 1280px SAP stacks the banner (still overlaying the hero): the text
@@ -1276,4 +1370,103 @@ body:has(.captured-page ds-secondary-navigation) .sap-country-banner { top: 132p
    rendition), added to captured pages that were taken at desktop width. */
 @media (min-width: 1280px) {
   .captured-page .clone-below-1280 { display: none; }
+}
+
+.captured-page #sap-events-filter-empty {
+  margin: 12px 0 24px;
+  color: #223548;
+  font-size: 16px;
+}
+
+/* Groups page: the category lists that used to open from the nav. */
+.captured-page .sap-group-tabs {
+  margin: 4px 0 28px;
+}
+.captured-page .sap-group-tabs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  border-bottom: 1px solid #d5dadd;
+  margin: 0 0 20px;
+}
+.captured-page .sap-group-tabs__bar button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: #223548;
+  cursor: pointer;
+  font: 600 16px/1.2 "72 Brand Variable", "72", "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 12px 14px;
+}
+.captured-page .sap-group-tabs__bar button[aria-selected="true"] {
+  border-bottom-color: #0a6ed1;
+  color: #0a6ed1;
+}
+.captured-page .sap-group-tabs__panel {
+  display: none;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.captured-page .sap-group-tabs__panel.is-active {
+  display: grid;
+}
+.captured-page .sap-group-tabs__card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 4px rgba(34, 53, 72, 0.16);
+  color: inherit;
+  display: block;
+  min-height: 96px;
+  padding: 18px 18px 16px;
+  text-decoration: none;
+}
+.captured-page a.sap-group-tabs__card:hover strong {
+  text-decoration: underline;
+}
+.captured-page .sap-group-tabs__card strong {
+  color: #0a6ed1;
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.captured-page .sap-group-tabs__card span {
+  color: #223548;
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+/* Secondary-nav "More" chevron is captured without its shadow icon size. */
+.captured-body .dropdown-nav-tabs-btn svg,
+.captured-body .dropdown-breadcrumbs-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.captured-body .dropdown-nav-tabs-btn {
+  height: auto;
+}
+/* jobs.sap.com hero copy is captured mid-animation (opacity 0). Show the finished state. */
+.captured-body [data-gtm-page-id="4ca53f2a-268c-4c79-bf32-69902955b93e"] [style*="opacity: 0"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* The careers carousel script is not in the capture, so the three full-screen
+   slides stack. Keep the first slide. */
+.careers-capture ul.relative > li:not(:first-child):has([class*="aspect-1343"]) {
+  display: none;
+}
+
+@keyframes careers-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-100%, 0, 0); }
+}
+
+.careers-capture .animate-marquee {
+  animation: careers-marquee 45s linear infinite;
 }

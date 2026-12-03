@@ -15,6 +15,10 @@ const PAGES: Record<string, string> = {
 
 type Props = { params: Promise<{ section: string }> };
 
+// Send the finished page. A Suspense hole shows an empty screen, then the
+// SAP for Me logo, for a second or two.
+export const instant = false;
+
 export function generateStaticParams() {
   return [...Object.keys(PAGES), ...ME_DASHBOARDS.map((d) => d.slug)].map((section) => ({ section }));
 }

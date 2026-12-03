@@ -10,6 +10,7 @@ import { SITE_FOOTER_HTML } from "@/data/site-footer";
 import { localizeFooterHtml } from "@/data/site-footer-i18n";
 import CapturedMastheadMenu from "@/components/CapturedMastheadMenu";
 import CapturedRuntimeEnhancer from "@/components/CapturedRuntimeEnhancer";
+import CareersChrome from "@/components/CareersChrome";
 import LoginDialog from "@/components/LoginDialog";
 import MastheadMenuPanel from "@/components/MastheadMenuPanel";
 import { useLocale } from "@/components/LocaleProvider";
@@ -83,6 +84,11 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   const isSupportPortal =
     normalizedPath.startsWith("/support/") ||
     normalizedPath.startsWith("/help/");
+  // This Investor Relations capture includes the official IR header and footer.
+  const isInvestorCapture =
+    normalizedPath === "/investors/en/financial-documents-and-events/recent-results";
+  // jobs.sap.com careers home includes its own header, navigation, and footer.
+  const isCareersCapture = normalizedPath === "/careers";
   // Separate SAP apps with their own header (SAP ID profile, SAP for Me,
   // Notification Center): no sap.com masthead or footer.
   const isStandaloneApp =
@@ -486,11 +492,12 @@ export default function SiteShell({ children }: { children: ReactNode }) {
 
   if (isStandaloneApp) return <>{children}</>;
 
-  if (isSupportPortal) {
+  if (isSupportPortal || isInvestorCapture || isCareersCapture) {
     return (
       <>
         <ShadowRootHydrator />
         <SupportPortalFixups />
+        {isCareersCapture ? <CareersChrome /> : null}
         <RecentTracker />
         {children}
       </>
@@ -514,6 +521,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     return (
       <main id="main">
         <ShadowRootHydrator />
+        <CapturedRuntimeEnhancer />
         <CapturedMastheadMenu />
         <SecondaryNavSticky />
         <RecentTracker />

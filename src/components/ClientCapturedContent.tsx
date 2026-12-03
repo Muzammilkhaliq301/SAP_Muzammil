@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { capturedHtml } from "@/lib/captured-html";
 
-// SAP's captured pages contain declarative shadow DOM templates and custom
-// elements that the browser rewrites while parsing HTML. Rendering that markup
-// during SSR makes React hydrate a different tree than the one in the document.
-// This route inserts the capture after hydration; ShadowRootHydrator sees the
-// mutation and attaches the shadow roots.
+// The capture is in the first render so the page is not blank for a second
+// while an effect copies it in. suppressHydrationWarning covers the browser
+// expanding declarative shadow roots before React hydrates. On a client
+// navigation, innerHTML does not create those roots; fill an empty node so
+// ShadowRootHydrator can attach them.
 export default function ClientCapturedContent({
   html,
   className,
@@ -14,11 +15,20 @@ export default function ClientCapturedContent({
   html: string;
   className: string;
 }) {
+  const clean = capturedHtml(html);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (ref.current) ref.current.innerHTML = html;
-  }, [html]);
+    const node = ref.current;
+    if (node && node.childElementCount === 0) node.innerHTML = clean;
+  }, [clean]);
 
-  return <div ref={ref} className={className} />;
+  return (
+    <div
+      ref={ref}
+      className={className}
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: clean }}
+    />
+  );
 }

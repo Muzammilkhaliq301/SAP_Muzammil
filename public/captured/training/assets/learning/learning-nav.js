@@ -83,6 +83,76 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", keepLocal);
   else keepLocal();
 
+  // Captured Learning pages keep the carousel markup but not the React
+  // runtime that slides it. Move the track by one card and keep the
+  // thumbnails in step.
+  function setupCarousels() {
+    document.querySelectorAll("section").forEach(function (section) {
+      var track = section.querySelector('[class*="Carousel_content__"]');
+      if (!track || track.dataset.carouselReady) return;
+      var next = section.querySelector('button[aria-label="Next item"]');
+      var prev = section.querySelector('button[aria-label="Previous item"]');
+      if (!next || !prev) return;
+      var items = Array.prototype.filter.call(track.children, function (el) { return el.nodeType === 1; });
+      if (items.length < 2) return;
+      track.dataset.carouselReady = "1";
+      var index = 0;
+      var loop = !prev.disabled;
+      var origin = 0;
+      var matrix = getComputedStyle(track).transform;
+      var parts = matrix && matrix !== "none" ? matrix.match(/matrix\(([^)]+)\)/) : null;
+      if (parts) origin = parseFloat(parts[1].split(",")[4]) || 0;
+      var thumbs = section.querySelectorAll('button[class*="thumbnail"]');
+
+      function stride() {
+        var first = items[0].getBoundingClientRect();
+        var second = items[1].getBoundingClientRect();
+        return Math.round(second.left - first.left) || Math.round(first.width);
+      }
+      function paint() {
+        track.style.transition = "transform 450ms ease";
+        track.style.transform = "translate3d(" + (origin - index * stride()) + "px, 0, 0)";
+        thumbs.forEach(function (thumb, thumbIndex) {
+          var on = thumbIndex === index;
+          thumb.classList.toggle("HeroBannerCarousel_active__2MpWi", on);
+          if (on) thumb.setAttribute("aria-current", "step");
+          else thumb.removeAttribute("aria-current");
+        });
+        if (!loop) {
+          prev.disabled = index === 0;
+          next.disabled = index === items.length - 1;
+        }
+      }
+      function go(delta) {
+        var count = items.length;
+        var nextIndex = index + delta;
+        index = loop ? (nextIndex + count) % count : Math.max(0, Math.min(count - 1, nextIndex));
+        paint();
+      }
+      next.addEventListener("click", function (event) {
+        event.preventDefault();
+        go(1);
+      });
+      prev.addEventListener("click", function (event) {
+        event.preventDefault();
+        go(-1);
+      });
+      thumbs.forEach(function (thumb, thumbIndex) {
+        thumb.addEventListener("click", function (event) {
+          event.preventDefault();
+          index = thumbIndex;
+          paint();
+        });
+      });
+      if (section.className.indexOf("HeroBanner") !== -1) {
+        var timer = window.setInterval(function () { go(1); }, 7000);
+        section.addEventListener("mouseenter", function () { window.clearInterval(timer); });
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setupCarousels);
+  else setupCarousels();
+
   document.addEventListener("click", function (e) {
     var path = e.composedPath ? e.composedPath() : [];
     var link = null;

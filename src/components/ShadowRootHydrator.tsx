@@ -18,7 +18,7 @@ export default function ShadowRootHydrator() {
     const attach = (scope: ParentNode) => {
       scope
         .querySelectorAll<HTMLTemplateElement>(
-          "template[shadowrootmode], template[data-shadowrootmode]"
+          "template[shadowrootmode], template[data-shadowrootmode], template[data-data-shadowrootmode]"
         )
         .forEach((template) => {
           const host = template.parentElement;
@@ -26,7 +26,8 @@ export default function ShadowRootHydrator() {
           if (!host.shadowRoot) {
             const mode =
               (template.getAttribute("shadowrootmode") ??
-                template.getAttribute("data-shadowrootmode")) === "closed"
+                template.getAttribute("data-shadowrootmode") ??
+                template.getAttribute("data-data-shadowrootmode")) === "closed"
                 ? "closed"
                 : "open";
             try {

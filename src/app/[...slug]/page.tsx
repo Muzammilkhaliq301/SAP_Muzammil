@@ -24,8 +24,8 @@ function nearestLearningPage(key: string): string {
   return "/learning";
 }
 
-// Page bodies are read from disk on demand, so these routes intentionally
-// block instead of being validated as instant navigations.
+// The captured body has to be in the first HTML response. A Suspense
+// fallback leaves only the masthead logo on screen until the body streams in.
 export const instant = false;
 
 export function generateStaticParams() {
@@ -59,7 +59,7 @@ export default async function SitePageRoute({ params }: Props) {
   // Country sites share the one signed-in dashboard and account apps, as on
   // sap.com (/mena/dashboard/... opens the dashboard).
   const regionRest = regionFromPathname(`/${key}`) ? stripRegionPrefix(`/${key}`) : "";
-  if (/^\/(dashboard|profile|notifications|sap-for-me|shopping-cart)(\/|$)/.test(regionRest)) redirect(regionRest);
+  if (/^\/(dashboard|profile|notifications|sap-for-me|shopping-cart|checkout)(\/|$)/.test(regionRest)) redirect(regionRest);
   const page = await getBestPage(key);
   if (!page) {
     // A region-prefixed page without a localized capture falls back to the

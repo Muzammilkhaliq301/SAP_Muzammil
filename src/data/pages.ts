@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { cacheLife } from "next/cache";
 import manifest from "../../content/manifest.json";
@@ -15,7 +15,12 @@ export type PageMeta = {
 
 export type SitePage = PageMeta & {
   body: string;
+  // Files this large crash the server when they are copied into the React
+  // response. The browser loads them from /api/captured-body instead.
+  deferred?: boolean;
 };
+
+const DEFER_BYTES = 1_500_000;
 
 const pageManifest: Record<string, PageMeta> = manifest;
 const pagesDir = path.join(process.cwd(), "content", "pages");
@@ -39,8 +44,16 @@ export async function getPage(slug: string): Promise<SitePage | undefined> {
   const meta = getPageMeta(slug);
   if (!meta) return undefined;
 
-  const body = await readFile(path.join(pagesDir, `${slug}.html`), "utf8");
-  return { ...meta, body };
+  const file = path.join(pagesDir, `${slug}.html`);
+  try {
+    const info = await stat(file);
+    if (info.size > DEFER_BYTES) return { ...meta, body: "", deferred: true };
+    const stored = await readFile(file, "utf8");
+    const body = stored.replace("\u0000", "").replace("\uFEFF", "").replace("\u200B", "").replace("\u2060", "").replace("\u180E", "").replace("\u200C", "");
+    return { ...meta, body };
+  } catch {
+    return undefined;
+  }
 }
 
 const isLiveCapture = (page: SitePage | undefined) => !!page?.body.includes('class="captured-body');
@@ -52,7 +65,7 @@ const isLiveCapture = (page: SitePage | undefined) => !!page?.body.includes('cla
  */
 export async function getBestPage(slug: string): Promise<SitePage | undefined> {
   const page = await getPage(slug);
-  if (slug.endsWith("/index") || isLiveCapture(page)) return page;
+  if (page?.deferred || slug.endsWith("/index") || isLiveCapture(page)) return page;
   const indexPage = await getPage(`${slug}/index`);
   if (isLiveCapture(indexPage)) return indexPage;
   return page ?? indexPage;

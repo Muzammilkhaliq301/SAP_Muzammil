@@ -11770,5 +11770,53 @@
   "westbalkans/index": {
     "title": "SAP Program | Poslovni programi i software | SAP",
     "description": "Istražite vodeći softver i tehnologiju na tržištu kompanije SAP. Postanite inteligentno, održivo preduzeće s najboljim rešenjima u cloud-u, za platforme i održivost – bez obzira na vašu industrijsku granu i veličinu preduzeća."
+  },
+  "t5/abap/gh-p/abap": {
+    "title": "ABAP | SAP Community",
+    "description": "ABAP technology is the longtime foundation for SAP’s solution portfolio. This forum covers classic ABAP development and ABAP Cloud."
+  },
+  "t5/artificial-intelligence-and-machine-learning/gh-p/ai": {
+    "title": "Artificial Intelligence | SAP Community",
+    "description": "Forum for SAP artificial intelligence and machine learning topics."
+  },
+  "t5/artificial-intelligence/gh-p/ai": {
+    "title": "Artificial Intelligence | SAP Community",
+    "description": "Forum for SAP artificial intelligence and machine learning topics."
+  },
+  "t5/sap-cap/gh-p/cap": {
+    "title": "CAP | SAP Community",
+    "description": "Forum for the SAP Cloud Application Programming Model (CAP)."
+  },
+  "t5/data-and-analytics/gh-p/data-analytics": {
+    "title": "Data and Analytics | SAP Community",
+    "description": "Forum for SAP data and analytics topics."
+  },
+  "t5/devops-and-system-administration/gh-p/devops-sysadmin": {
+    "title": "DevOps and System Administration | SAP Community",
+    "description": "Forum for DevOps and SAP system administration."
+  },
+  "t5/frontend-ui5-sap-fiori/gh-p/frontend-ui5-fiori": {
+    "title": "Frontend / UI5 / Fiori | SAP Community",
+    "description": "Forum for SAPUI5, SAP Fiori, and frontend development."
+  },
+  "t5/integration/gh-p/integration": {
+    "title": "Integration | SAP Community",
+    "description": "Forum for SAP integration topics."
+  },
+  "t5/tooling-build/gh-p/tooling": {
+    "title": "Tooling (+ Build) | SAP Community",
+    "description": "Forum for developer tooling and SAP Build."
+  },
+  "t5/tooling-sap-build/gh-p/tooling": {
+    "title": "Tooling (+ Build) | SAP Community",
+    "description": "Forum for developer tooling and SAP Build."
+  },
+  "t5/developer-news/bg-p/developer-news": {
+    "title": "Developer News | SAP Community",
+    "description": "News for SAP developers."
+  },
+  "t5/developer-tutorials/ct-p/tutorials": {
+    "title": "Tutorials | SAP Community",
+    "description": "Hands-on SAP developer tutorials for SAP HANA Cloud, ABAP, CAP, SAP Business AI, and more. <a href=\"/learning\">Open SAP Learning</a>"
   }
 }

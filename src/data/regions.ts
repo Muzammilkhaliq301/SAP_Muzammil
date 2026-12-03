@@ -164,6 +164,7 @@ const APP_ROUTE_SEGMENTS = new Set([
   "register",
   "reset-password",
   "shopping-cart",
+  "checkout",
   "t5",
   "trials",
   "verify-email",

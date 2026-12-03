@@ -3,6 +3,13 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { CONTACT_FLYOUT_CONTENT } from "@/data/contact-flyout";
+import {
+  closeContactOverlays,
+  handleContactOverlayClick,
+  handleContactOverlaySubmit,
+  openCallForm,
+  openJouleChat,
+} from "@/lib/contact-overlays";
 import VIDEO_SOURCES from "@/data/video-sources.json";
 import { handleSliderClick, layoutSliders } from "@/lib/captured-slider";
 
@@ -271,6 +278,7 @@ export default function CapturedRuntimeEnhancer() {
 
     frame = window.requestAnimationFrame(() => {
       attachScrollAnimations();
+      showGroupTab(window.location.hash.replace(/^#/, ""));
       // sap.com links straight to a playing video with ?video=<asset id>.
       const queryId = new URLSearchParams(window.location.search).get("video");
       if (!queryId) return;
@@ -310,10 +318,15 @@ export default function CapturedRuntimeEnhancer() {
 
     const onClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
+      if (handleContactOverlayClick(target, event)) return;
       if (!target.closest(".captured-page")) {
         closePopovers();
+        closeEventFilterMenus();
+        closeUdexSecondaryMenus();
         return;
       }
+      if (handleUdexSecondaryNav(event)) return;
+      if (handleCommunityEventFilters(target, event)) return;
 
       // Embedded video: replace the poster with the player.
       const videoLink = target.closest<HTMLAnchorElement>("a[data-react-embedded-video]");
@@ -327,6 +340,16 @@ export default function CapturedRuntimeEnhancer() {
       // Card sliders: pagination and the phone "Filter & Sort" button.
       if (handleSliderClick(target)) {
         event.preventDefault();
+        return;
+      }
+
+      const groupTab = target.closest<HTMLButtonElement>("[data-group-tab]");
+      if (groupTab) {
+        event.preventDefault();
+        const id = groupTab.dataset.groupTab || "activity";
+        showGroupTab(id);
+        const nextHash = `#${id}`;
+        if (window.location.hash !== nextHash) history.replaceState(null, "", nextHash);
         return;
       }
 
@@ -362,6 +385,22 @@ export default function CapturedRuntimeEnhancer() {
         closePopovers();
       }
 
+      const headerJoule = target.closest<HTMLElement>("#askJouleProxy");
+      if (headerJoule) {
+        event.preventDefault();
+        openJouleChat();
+        return;
+      }
+
+      const contactAction = target.closest<HTMLElement>("[data-contact-action]");
+      if (contactAction) {
+        event.preventDefault();
+        closeFlyout();
+        if (contactAction.dataset.contactAction === "joule") openJouleChat();
+        if (contactAction.dataset.contactAction === "call") openCallForm();
+        return;
+      }
+
       // Floating "Contact us" button.
       const flyoutOpener = target.closest<HTMLElement>(".Flyout__opener--i_uwb");
       if (flyoutOpener) {
@@ -375,17 +414,344 @@ export default function CapturedRuntimeEnhancer() {
       if (event.key !== "Escape") return;
       closePopovers();
       closeFlyout();
+      closeContactOverlays();
+      closeEventFilterMenus();
+    };
+
+    const onInput = (event: Event) => {
+      const input = event.target;
+      if (input instanceof HTMLInputElement && input.closest(".custom-event-content")) {
+        filterEventMenu(input);
+      }
     };
 
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("input", onInput);
+    document.addEventListener("submit", handleContactOverlaySubmit);
     return () => {
       document.removeEventListener("click", onClick);
       document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("input", onInput);
+      document.removeEventListener("submit", handleContactOverlaySubmit);
     };
   }, []);
 
   return null;
+}
+
+const COUNTRY_ALIASES: Record<string, string[]> = {
+  "united states": ["usa", "u.s.", "u.s.a."],
+  germany: ["deutschland"],
+  mexico: ["méxico"],
+  poland: ["polska"],
+  brazil: ["brasil"],
+  japan: ["日本"],
+  spain: ["españa"],
+  netherlands: ["nederland"],
+  switzerland: ["schweiz", "suisse"],
+  austria: ["österreich"],
+};
+
+function eventControls(): HTMLElement | null {
+  return document.querySelector(".custom-events-controls-container");
+}
+
+type UdexNavEntry = {
+  title?: string;
+  path?: string;
+  items?: { title?: string; path?: string }[];
+};
+
+function closeUdexSecondaryMenus(except?: HTMLElement) {
+  document.querySelectorAll("udex-secondary-navigation-item").forEach((node) => {
+    if (!(node instanceof HTMLElement) || node === except) return;
+    node.removeAttribute("is-open");
+    node.shadowRoot?.querySelector(".udex-secondary-navigation__dropdown")?.remove();
+    node.shadowRoot?.querySelector("button")?.setAttribute("aria-expanded", "false");
+  });
+}
+
+function handleUdexSecondaryNav(event: MouseEvent): boolean {
+  const button = event.composedPath().find((node): node is HTMLButtonElement => {
+    return (
+      node instanceof HTMLButtonElement &&
+      node.classList.contains("udex-secondary-navigation__item") &&
+      node.getAttribute("aria-haspopup") === "true"
+    );
+  });
+  if (!button) {
+    const insideMenu = event.composedPath().some((node) => {
+      return node instanceof HTMLElement && node.classList.contains("udex-secondary-navigation__dropdown");
+    });
+    if (!insideMenu) closeUdexSecondaryMenus();
+    return false;
+  }
+
+  const root = button.getRootNode();
+  const host = root instanceof ShadowRoot ? root.host : null;
+  if (!(host instanceof HTMLElement) || host.hasAttribute("_is-mobile-menu-opener")) return false;
+
+  const tree = host.getRootNode();
+  const nav = tree instanceof ShadowRoot ? tree.host : host.closest("udex-secondary-navigation");
+  let entries: UdexNavEntry[] = [];
+  try {
+    entries = JSON.parse(nav?.getAttribute("nav-items") || "[]") as UdexNavEntry[];
+  } catch {
+    return false;
+  }
+  const label = (button.textContent || "").replace(/\s+/g, " ").trim();
+  const entry = entries.find((item) => item.title === label);
+  const links = entry?.items?.filter((item) => item.title && item.path) ?? [];
+  if (!links.length || !host.shadowRoot) return false;
+
+  event.preventDefault();
+  const open = host.hasAttribute("is-open");
+  closeUdexSecondaryMenus();
+  if (open) return true;
+
+  const menu = document.createElement("div");
+  menu.className = "udex-secondary-navigation__dropdown";
+  const list = document.createElement("ul");
+  list.className = "udex-secondary-navigation__dropdown-list";
+  for (const item of links) {
+    const row = document.createElement("li");
+    const link = document.createElement("a");
+    link.className = "udex-secondary-navigation__dropdown-item";
+    link.href = item.path || "#";
+    link.textContent = item.title || "";
+    link.style.cssText =
+      "display:flex;padding:12px 16px;color:#223548;font-size:14px;line-height:1.1;text-decoration:none;font-family:\"72 Brand Variable\",Arial,Helvetica,sans-serif;";
+    link.addEventListener("mouseenter", () => {
+      link.style.color = "#0057D2";
+    });
+    link.addEventListener("mouseleave", () => {
+      link.style.color = "#223548";
+    });
+    row.appendChild(link);
+    list.appendChild(row);
+  }
+  menu.appendChild(list);
+  host.shadowRoot.appendChild(menu);
+  host.setAttribute("is-open", "");
+  button.setAttribute("aria-expanded", "true");
+  return true;
+}
+
+function closeEventFilterMenus() {
+  document.querySelectorAll<HTMLElement>(".custom-event-content").forEach((panel) => {
+    panel.style.display = "none";
+  });
+  document.querySelectorAll<HTMLElement>(".event-dropdown").forEach((button) => {
+    button.setAttribute("aria-expanded", "false");
+  });
+}
+
+function filterEventMenu(input: HTMLInputElement) {
+  const panel = input.closest(".custom-event-content");
+  if (!panel) return;
+  const query = input.value.trim().toLowerCase();
+  panel.querySelectorAll<HTMLElement>("li.searchable").forEach((row) => {
+    const text = row.textContent?.toLowerCase() ?? "";
+    row.style.display = !query || text.includes(query) ? "" : "none";
+  });
+  input.parentElement?.querySelector("button")?.classList.toggle("hidden", query.length === 0);
+}
+
+function selectedFilterValues(panelId: string): string[] {
+  const panel = document.getElementById(panelId);
+  if (!panel) return [];
+  return [...panel.querySelectorAll<HTMLAnchorElement>("a.selected[data-value]")]
+    .map((anchor) => anchor.dataset.value ?? "")
+    .filter(Boolean);
+}
+
+function locationMatchesCountry(location: string, countryName: string): boolean {
+  const loc = location.toLowerCase();
+  const name = countryName.toLowerCase().trim();
+  const aliases = [name, ...(COUNTRY_ALIASES[name] ?? [])];
+  const tokens = loc.split(/[,，]/).map((part) => part.trim());
+  return aliases.some((alias) => {
+    if (alias.length <= 3) return tokens.includes(alias);
+    return tokens.some((token) => token === alias || token.endsWith(alias)) || loc.includes(alias);
+  });
+}
+
+function syncEventPills() {
+  const list = document.querySelector<HTMLElement>(".custom-pills-container");
+  if (!list) return;
+  list.querySelectorAll(".event-pill").forEach((pill) => pill.remove());
+  const clear = list.querySelector(".custom-clear-all-pill");
+  document.querySelectorAll<HTMLElement>(".custom-event-content").forEach((panel) => {
+    panel.querySelectorAll<HTMLAnchorElement>("a.selected[data-value]").forEach((anchor) => {
+      const value = anchor.dataset.value ?? "";
+      if (!value) return;
+      const label = anchor.textContent?.trim() ?? value;
+      const item = document.createElement("li");
+      item.className = "event-pill lia-search-filter-bread-crumb-item";
+      const text = document.createElement("span");
+      text.className = "lia-search-filter-bread-crumb-link";
+      text.textContent = label;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "lia-filter-delete-icon";
+      remove.dataset.element = `#${panel.id}`;
+      remove.dataset.value = value;
+      const sr = document.createElement("span");
+      sr.className = "sr-only";
+      sr.textContent = `Remove the filter: ${label}`;
+      remove.append(sr);
+      item.append(text, remove);
+      if (clear) list.insertBefore(item, clear);
+      else list.append(item);
+    });
+  });
+  if (clear instanceof HTMLElement) clear.style.display = list.querySelector(".event-pill") ? "" : "none";
+}
+
+function clearEventFilters() {
+  document.querySelectorAll<HTMLElement>(".custom-event-content").forEach((panel) => {
+    const all = panel.querySelector<HTMLAnchorElement>('a[data-value=""]');
+    panel.querySelectorAll("a[data-value]").forEach((option) => option.classList.remove("selected"));
+    if (all) all.classList.add("selected");
+  });
+  syncEventPills();
+  applyEventFilters();
+}
+
+function applyEventFilters() {
+  const controls = eventControls();
+  if (!controls) return;
+  const types = selectedFilterValues("typeContent");
+  const countries = [...(document.getElementById("countryContent")?.querySelectorAll<HTMLAnchorElement>("a.selected[data-value]") ?? [])]
+    .filter((anchor) => anchor.dataset.value)
+    .map((anchor) => anchor.textContent?.trim() ?? "");
+  const tags = [...(document.getElementById("managedTagContent")?.querySelectorAll<HTMLAnchorElement>("a.selected[data-value]") ?? [])]
+    .filter((anchor) => anchor.dataset.value)
+    .map((anchor) => (anchor.textContent?.trim() ?? "").toLowerCase());
+  const labels = [...(document.getElementById("labelContent")?.querySelectorAll<HTMLAnchorElement>("a.selected[data-value]") ?? [])]
+    .filter((anchor) => anchor.dataset.value)
+    .map((anchor) => (anchor.textContent?.trim() ?? "").toLowerCase());
+  const statuses = selectedFilterValues("statusContent");
+
+  let shown = 0;
+  document.querySelectorAll<HTMLElement>(".message-tile-event-container").forEach((tile) => {
+    const board = tile.querySelector(".custom-event-postedin a")?.getAttribute("href") ?? "";
+    const location = tile.querySelector(".custom-event-location")?.textContent ?? "";
+    const statusClass = tile.querySelector(".custom-event-status")?.className ?? "";
+    const tileLabels = [...tile.querySelectorAll<HTMLElement>("[data-value-attached]")].map((node) =>
+      (node.dataset.valueAttached ?? "").toLowerCase()
+    );
+    const text = tile.innerText.toLowerCase();
+    const typeOk = !types.length || types.some((value) => board.includes(value));
+    const countryOk = !countries.length || countries.some((name) => locationMatchesCountry(location, name));
+    const tagOk = !tags.length || tags.some((tag) => text.includes(tag));
+    const labelOk = !labels.length || labels.some((label) => tileLabels.includes(label));
+    const statusOk = !statuses.length || statuses.some((status) => statusClass.includes(status));
+    const match = typeOk && countryOk && tagOk && labelOk && statusOk;
+    tile.style.display = match ? "" : "none";
+    if (match) shown += 1;
+  });
+
+  const host = document.querySelector(".message-tile-event-container")?.parentElement;
+  let empty = document.getElementById("sap-events-filter-empty");
+  if (shown === 0 && host) {
+    if (!empty) {
+      empty = document.createElement("p");
+      empty.id = "sap-events-filter-empty";
+      empty.textContent = "No events match the selected filters.";
+      host.prepend(empty);
+    }
+    empty.hidden = false;
+  } else if (empty) {
+    empty.hidden = true;
+  }
+}
+
+function chooseEventFilter(anchor: HTMLAnchorElement) {
+  const panel = anchor.closest<HTMLElement>(".custom-event-content");
+  if (!panel) return;
+  const value = anchor.dataset.value ?? "";
+  const multi = anchor.classList.contains("square");
+  if (!value || !multi) {
+    panel.querySelectorAll("a[data-value]").forEach((option) => option.classList.remove("selected"));
+    anchor.classList.add("selected");
+  } else {
+    anchor.classList.toggle("selected");
+    const any = [...panel.querySelectorAll<HTMLAnchorElement>("a.square.selected")].some((option) => option.dataset.value);
+    const all = panel.querySelector<HTMLAnchorElement>('a[data-value=""]');
+    if (any) all?.classList.remove("selected");
+    else all?.classList.add("selected");
+  }
+  syncEventPills();
+  applyEventFilters();
+}
+
+function handleCommunityEventFilters(target: HTMLElement, event: MouseEvent): boolean {
+  if (!eventControls()) return false;
+
+  const dropdown = target.closest<HTMLButtonElement>(".event-dropdown");
+  if (dropdown) {
+    event.preventDefault();
+    const panel = document.getElementById(dropdown.dataset.attached ?? "");
+    const willOpen = !panel || panel.style.display === "none";
+    closeEventFilterMenus();
+    if (panel && willOpen) {
+      panel.style.display = "block";
+      dropdown.setAttribute("aria-expanded", "true");
+    }
+    return true;
+  }
+
+  const option = target.closest<HTMLAnchorElement>(".custom-event-content a[data-value]");
+  if (option) {
+    event.preventDefault();
+    chooseEventFilter(option);
+    return true;
+  }
+
+  const clear = target.closest<HTMLButtonElement>(".custom-search-container button");
+  if (clear) {
+    event.preventDefault();
+    const input = clear.parentElement?.querySelector<HTMLInputElement>("input");
+    if (input) {
+      input.value = "";
+      filterEventMenu(input);
+      input.focus();
+    }
+    return true;
+  }
+
+  const clearAll = target.closest<HTMLAnchorElement>(".custom-clear-all");
+  if (clearAll) {
+    event.preventDefault();
+    clearEventFilters();
+    return true;
+  }
+
+  const remove = target.closest<HTMLButtonElement>(".lia-filter-delete-icon");
+  if (remove?.dataset.value) {
+    event.preventDefault();
+    const panel = document.querySelector<HTMLElement>(remove.dataset.element ?? "");
+    const anchor = [...(panel?.querySelectorAll<HTMLAnchorElement>("a[data-value]") ?? [])].find(
+      (item) => item.dataset.value === remove.dataset.value
+    );
+    if (anchor?.classList.contains("selected")) chooseEventFilter(anchor);
+    return true;
+  }
+
+  if (!target.closest(".custom-events-controls-container")) closeEventFilterMenus();
+  return false;
+}
+
+function showGroupTab(id: string) {
+  const root = document.querySelector<HTMLElement>("[data-group-tabs]");
+  if (!root) return;
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-group-tab]")];
+  const panels = [...root.querySelectorAll<HTMLElement>("[data-group-panel]")];
+  const selected = tabs.some((tab) => tab.dataset.groupTab === id) ? id : "activity";
+  tabs.forEach((tab) => tab.setAttribute("aria-selected", String(tab.dataset.groupTab === selected)));
+  panels.forEach((panel) => panel.classList.toggle("is-active", panel.dataset.groupPanel === selected));
 }
 
 function activateTab(button: HTMLButtonElement) {

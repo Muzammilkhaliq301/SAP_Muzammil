@@ -5,6 +5,7 @@ import { LocaleProvider } from "@/components/LocaleProvider";
 import SiteShell from "@/components/SiteShell";
 // SAP loads this component CSS in a late JS chunk on the live site.
 import "../../public/captured/styles/2d8b0e7ff5c84878.css";
+import "../../public/captured/styles/live/doc-97005306.css";
 import "./globals.css";
 import "./auth.css";
 import "./account-live.css";
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }}
         />
       </head>
-      <body>
+      <body className="appear">
         <LocaleProvider>
           <AuthProvider>
             <SiteShell>{children}</SiteShell>

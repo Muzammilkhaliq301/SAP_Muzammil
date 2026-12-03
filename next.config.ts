@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Streaming metadata wraps Next.MetadataOutlet in a Suspense boundary on the
+  // client while the document HTML is the resolved outlet. That mismatch is
+  // the hydration error on captured pages such as education-consulting.
+  htmlLimitedBots: /.*/,
   // Page bodies are read from disk at runtime (src/data/pages.ts), so make
   // sure server output includes them.
   outputFileTracingIncludes: {
@@ -15,6 +19,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/contact", destination: "/registration/contact", permanent: false },
+      // sap.com/support opens the Services and Support capture.
+      { source: "/support", destination: "/services-support", permanent: false },
+      // About menu uses the jobs.sap.com and news.sap.com/mena addresses.
+      { source: "/jobs.sap.com", destination: "/careers", permanent: false },
+      { source: "/jobs.sap.com/:path*", destination: "/careers", permanent: false },
+      { source: "/news.sap.com/mena", destination: "/news", permanent: false },
+      { source: "/news.sap.com/mena/:path*", destination: "/news", permanent: false },
     ];
   },
   async rewrites() {
@@ -3716,15 +3727,17 @@ const nextConfig: NextConfig = {
         { source: "/html/:path*", destination: "https://community.sap.com/html/:path*" },
         { source: "/plugins/:path*", destination: "https://community.sap.com/plugins/:path*" },
       ],
-      afterFiles: [],
       // Media that captured pages reference by site-relative path (SAP's
       // image server and DAM) is served from sap.com, as on the live site.
-      fallback: [
+      // These stay in afterFiles so a local public file still wins, and the
+      // catch-all page does not turn a missing asset into an HTML 404.
+      afterFiles: [
         { source: "/is/image/:path*", destination: "https://www.sap.com/is/image/:path*" },
         { source: "/dam/:path*", destination: "https://www.sap.com/dam/:path*" },
         { source: "/etc.clientlibs/:path*", destination: "https://www.sap.com/etc.clientlibs/:path*" },
         { source: "/content/dam/:path*", destination: "https://www.sap.com/content/dam/:path*" },
       ],
+      fallback: [],
     };
   },
   turbopack: {

@@ -591,7 +591,7 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
               },
               {
                 "label": "Careers",
-                "href": "/jobs.sap.com"
+                "href": "/careers"
               },
               {
                 "label": "Customer stories",
@@ -611,7 +611,7 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
               },
               {
                 "label": "News center",
-                "href": "/news.sap.com/mena"
+                "href": "/news"
               },
               {
                 "label": "SAP Trust Center",
@@ -701,8 +701,7 @@ export const EXPLORE_SAP_MENU: MastheadMenu = {
             { label: "Company information", href: "/about/company" },
             {
               label: "Careers",
-              href: "/jobs.sap.com",
-              external: true,
+              href: "/careers",
             },
             { label: "Customer stories", href: "/about/customer-stories" },
             { label: "Ethics and compliance", href: "/about/ethics-and-compliance" },
@@ -712,7 +711,7 @@ export const EXPLORE_SAP_MENU: MastheadMenu = {
               href: "/investors/en",
               external: true,
             },
-            { label: "News center", href: "/news.sap.com/mena", external: true },
+            { label: "News center", href: "/news" },
             { label: "SAP Trust Center", href: "/about/trust-center" },
           ],
         },
