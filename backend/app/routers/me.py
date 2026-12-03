@@ -40,6 +40,10 @@ class SavedIn(_Model):
     url: str = Field(default="", max_length=1000)
 
 
+class LearningPatch(_Model):
+    status: Literal["active", "completed"] = "completed"
+
+
 class StateIn(_Model):
     # Merged into dashboard_state.data (newsletters, recent, marketing, readBroadcasts…)
     data: dict[str, Any]
@@ -143,17 +147,47 @@ def learnings(user: CurrentUser = Depends(get_current_user)) -> list[dict]:
     return _list("user_learnings", user.id)
 
 
+ENROLL_LIMIT = 3
+
+
+def _active_enrollments(user_id: str) -> list[dict]:
+    return [
+        row
+        for row in _list("user_learnings", user_id)
+        if row.get("status") != "completed" and row.get("kind") in ("course", "journey")
+    ]
+
+
 @router.post("/learnings")
 def enroll(payload: TitleIn, user: CurrentUser = Depends(get_current_user)) -> dict:
     ensure_profile(user)
-    return _add_unique("user_learnings", user.id, {"title": payload.title, "kind": payload.kind, "status": "active"})
+    existing = run(
+        "check user_learnings",
+        lambda c: c.table("user_learnings").select("*").eq("user_id", user.id).eq("title", payload.title).limit(1).execute(),
+    ) or []
+    if existing:
+        return existing[0]
+    if len(_active_enrollments(user.id)) >= ENROLL_LIMIT:
+        raise ServiceError(
+            "You can have 3 courses in progress. Complete or remove one before adding another.",
+            status_code=409,
+        )
+    return first(
+        run(
+            "add to user_learnings",
+            lambda c: c.table("user_learnings")
+            .insert({"user_id": user.id, "title": payload.title, "kind": payload.kind, "status": "active"})
+            .execute(),
+        )
+    )
 
 
 @router.patch("/learnings/{item_id}")
-def complete_learning(item_id: str, user: CurrentUser = Depends(get_current_user)) -> dict:
+def update_learning(item_id: str, payload: LearningPatch | None = None, user: CurrentUser = Depends(get_current_user)) -> dict:
+    status = payload.status if payload else "completed"
     return first(run(
         "update the learning",
-        lambda c: c.table("user_learnings").update({"status": "completed"}).eq("id", item_id).eq("user_id", user.id).execute(),
+        lambda c: c.table("user_learnings").update({"status": status}).eq("id", item_id).eq("user_id", user.id).execute(),
     ))
 
 

@@ -464,7 +464,7 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
               },
               {
                 "label": "SAP Learning Class",
-                "href": "https://training.sap.com/content/sap-learning-class-in-person-virtual"
+                "href": "/content/sap-learning-class-in-person-virtual"
               },
               {
                 "label": "SAP Certification",

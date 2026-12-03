@@ -1,5 +1,7 @@
+import { existsSync } from "fs";
+import path from "path";
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, redirect, RedirectType } from "next/navigation";
 import AnimatedHome from "@/components/AnimatedHome";
 import PageContent from "@/components/PageContent";
 import { getBestPage, getPageMeta, pageKeys, slugFromSegments } from "@/data/pages";
@@ -8,6 +10,19 @@ import { regionFromPathname, stripRegionPrefix } from "@/data/regions";
 type Props = {
   params: Promise<{ slug: string[] }>;
 };
+
+function nearestLearningPage(key: string): string {
+  const rest = key.slice("learning".length).replace(/^\//, "");
+  const base = path.join(process.cwd(), "public", "captured", "training", "pages", "learning");
+  const parts = rest.split("/").filter(Boolean);
+  while (parts.length) {
+    const page = path.join(base, ...parts) + ".html";
+    const index = path.join(base, ...parts, "index.html");
+    if (existsSync(page) || existsSync(index)) return "/learning/" + parts.join("/");
+    parts.pop();
+  }
+  return "/learning";
+}
 
 // Page bodies are read from disk on demand, so these routes intentionally
 // block instead of being validated as instant navigations.
@@ -34,6 +49,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SitePageRoute({ params }: Props) {
   const { slug } = await params;
   const key = slugFromSegments(slug);
+  // Captured learning pages are served by beforeFiles rewrites. A /learning
+  // path that still reaches here was not captured. Stay inside the local
+  // learning section, on the closest page that exists, and keep Back working.
+  if (key === "learning" || key.startsWith("learning/")) {
+    const next = nearestLearningPage(key);
+    if (next !== `/${key}`) redirect(next, RedirectType.push);
+  }
   // Country sites share the one signed-in dashboard and account apps, as on
   // sap.com (/mena/dashboard/... opens the dashboard).
   const regionRest = regionFromPathname(`/${key}`) ? stripRegionPrefix(`/${key}`) : "";
