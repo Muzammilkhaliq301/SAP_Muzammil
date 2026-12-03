@@ -22,7 +22,35 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Critical CSS in <head> so first paint isn't unstyled (no FOUC). */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              "html{background:#fff;color:#223548}" +
+              "body{margin:0;background:#fff;color:#223548;" +
+              'font-family:"72 Brand Variable","72",Arial,Helvetica,sans-serif}' +
+              "img{max-width:100%;height:auto}" +
+              ".captured-page{background:#fff}" +
+              ".captured-page:empty{min-height:1px}",
+          }}
+        />
+        {/* Preload the main font; @font-face uses font-display: swap. */}
+        <link
+          rel="preload"
+          href="/assets/72-Brand-Variable.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        {/* Theme before paint: set data-theme on <html> before first render. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{document.documentElement.dataset.theme='light';}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         <LocaleProvider>
           <AuthProvider>

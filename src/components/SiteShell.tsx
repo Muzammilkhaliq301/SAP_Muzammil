@@ -48,6 +48,8 @@ function Icon({ name }: { name: IconName }) {
   );
 }
 
+import SupportPortalFixups from "@/components/SupportPortalFixups";
+
 export default function SiteShell({ children }: { children: ReactNode }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [exploreOpen, setExploreOpen] = useState(false);
@@ -76,6 +78,11 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     normalizedPath === "/industries/autonomous-adaptive-production" ||
     normalizedPath === "/industries/autonomous-asset-management" ||
     normalizedPath === "/industries/autonomous-commodity-management";
+  // Full-document support portal captures (support.sap.com / help.sap.com) ship their
+  // own header, footer, CSS and fonts; the sap.com shell would duplicate them.
+  const isSupportPortal =
+    normalizedPath.startsWith("/support/") ||
+    normalizedPath.startsWith("/help/");
   // Separate SAP apps with their own header (SAP ID profile, SAP for Me,
   // Notification Center): no sap.com masthead or footer.
   const isStandaloneApp =
@@ -478,6 +485,17 @@ export default function SiteShell({ children }: { children: ReactNode }) {
 
   if (isStandaloneApp) return <>{children}</>;
 
+  if (isSupportPortal) {
+    return (
+      <>
+        <ShadowRootHydrator />
+        <SupportPortalFixups />
+        <RecentTracker />
+        {children}
+      </>
+    );
+  }
+
   if (isExactCapturedPage) {
     return (
       <>
@@ -787,3 +805,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     </>
   );
 }
+
+
+
+

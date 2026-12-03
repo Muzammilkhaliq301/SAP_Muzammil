@@ -539,11 +539,32 @@ body:not(:has(.captured-page [data-component="BannerCountrySelector"])):has(.cap
    local base rules that would otherwise leak into its captured markup. */
 .page-community :is(h1, h2, h3, h4, h5, h6) { color: inherit; }
 .page-community img { display: inline; }
+/* community.sap.com and pages.community.sap.com inherit a 16px body from their
+   own shell. Keep sap.com's 15px base from leaking into those captures. */
+.page-community { font-size: 16px; line-height: normal; }
+/* pages.community leaves the body font at the browser default, while the
+   clone's body uses 72 Brand. UDEX tables size their columns with
+   minmax(20ch, 1fr), so the wider 20ch floor changed how table cells wrapped
+   on narrow screens. Keep the table host on the font the live page inherits.
+   Scoped to pages.community pages so community.sap.com tables keep their font. */
+.page-community-resources-partners udex-table { font-family: "Times New Roman", serif; }
+
+/* On phones the community page-options menu becomes an icon-only button with
+   its dropdown absolutely positioned from a zero-width flex item. Keep that
+   dropdown inside the viewport instead of letting it push the page 71px wide. */
+@media (max-width: 639px) {
+  .captured-page .lia-component-community-widget-page-options#actionMenuDropDown .lia-menu-navigation {
+    left: auto;
+    right: 0;
+  }
+}
 
 /* Resource pages render their H1 in black on pages.community.sap.com. */
 .page-community-events-event-organizer h1,
 .page-community-help-resources h1,
-.page-community-help-legal-resources h1 { color: #000; }
+.page-community-help-legal-resources h1,
+.page-community-resources-partners h1,
+.page-community-topics h1 { color: #000; }
 
 /* pages.community.sap.com resource pages use hydrated UDEX web components.
    The captured DOM keeps their light-content, but the live stylesheet hides

@@ -394,15 +394,15 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
               },
               {
                 "label": "Implementation services",
-                "href": "https://www.sap.com/mena/services-support/featured-solutions.html"
+                "href": "/mena/services-support/featured-solutions"
               },
               {
                 "label": "Development services",
-                "href": "https://www.sap.com/mena/services-support/customer-specific-development-services.html"
+                "href": "/mena/services-support/customer-specific-development-services"
               },
               {
                 "label": "Cloud application services",
-                "href": "https://www.sap.com/mena/services-support/cloud-application-services.html"
+                "href": "/mena/services-support/cloud-application-services"
               }
             ]
           }
@@ -416,11 +416,11 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
             "links": [
               {
                 "label": "Get support (SAP for Me login)",
-                "href": "https://me.sap.com/getsupport"
+                "href": "/sap-for-me"
               },
               {
                 "label": "Knowledge base",
-                "href": "https://support.sap.com/en/my-support/knowledge-base.html"
+                "href": "/support/en/my-support/knowledge-base"
               },
               {
                 "label": "Documentation (Help Portal)",
@@ -488,36 +488,36 @@ export const MASTHEAD_MENUS: MastheadMenu[] = [
             "links": [
               {
                 "label": "Products and technology",
-                "href": "https://community.sap.com/t5/products-and-technology/ct-p/products"
+                "href": "/t5/products-and-technology/ct-p/products"
               },
               {
                 "label": "Groups",
-                "href": "https://community.sap.com/t5/groups/ct-p/groups"
+                "href": "/t5/groups/ct-p/groups"
               },
               {
                 "label": "Developers",
-                "href": "https://community.sap.com/t5/developers/ct-p/developers"
+                "href": "/t5/developers/ct-p/developers"
               },
               {
                 "label": "Partners",
-                "href": "https://pages.community.sap.com/resources/partners"
+                "href": "/community/resources/partners"
               },
               {
                 "label": "Events",
-                "href": "https://community.sap.com/t5/events/ct-p/events"
+                "href": "/t5/events/ct-p/events"
               },
               {
                 "label": "Help",
-                "href": "https://community.sap.com/t5/help/faqpage"
+                "href": "/t5/help/faqpage"
               },
               {
                 "label": "Topic pages",
-                "href": "https://pages.community.sap.com/topics"
+                "href": "/community/topics"
               }
             ]
           }
         ],
-        "titleHref": "https://community.sap.com/"
+        "titleHref": "/community"
       }
     ]
   },
@@ -687,8 +687,7 @@ export const EXPLORE_SAP_MENU: MastheadMenu = {
             { label: "Documentation", href: "https://help.sap.com", external: true },
             {
               label: "Community",
-              href: "https://community.sap.com/",
-              external: true,
+              href: "/community",
             },
           ],
         },
@@ -721,3 +720,5 @@ export const EXPLORE_SAP_MENU: MastheadMenu = {
     },
   ],
 };
+
+

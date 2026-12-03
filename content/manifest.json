@@ -2803,6 +2803,750 @@
     "title": "SAP Community Resources",
     "description": "Explore SAP Community resources, including exclusive partner groups, helpful how-to videos, rules of engagement, points of contact, privacy FAQs, and DSA."
   },
+  "community/resources/partners": {
+    "title": "Partners | SAP Community",
+    "description": "Discover the SAP Community partner area, a central entry point for SAP partners to connect, collaborate with peers and experts, and access exclusive resources and updates."
+  },
+  "community/topics": {
+    "title": "Browse Topics | SAP Community",
+    "description": "Explore our curated topic pages to find in-depth SAP product information. These pages provide an overview of the different topics and links to various other relevant sources, like learning content, release information and content from product experts."
+  },
+  "community/topics/abap": {
+    "title": "ABAP Development | SAP Community",
+    "description": "Explore, learn, and stay updated on ABAP programming and its integrated development environment. Access expert content, development tools, and a free trial."
+  },
+  "community/topics/abap-connectivity": {
+    "title": "ABAP Connectivity | SAP Community",
+    "description": "Learn and share knowledge about ABAP connectivity technologies for remote SAP and non-SAP systems that use Internet and SAP-specific protocols and data formats."
+  },
+  "community/topics/abap-extensibility": {
+    "title": "ABAP Extensibility | SAP Community",
+    "description": "Join the community to learn and share knowledge about adapting SAP software with the ABAP Enhancement Framework and extensibility capabilities in SAP S/4HANA."
+  },
+  "community/topics/abap-testing-analysis": {
+    "title": "ABAP Testing and Analysis | SAP Community",
+    "description": "The rich set of integrated ABAP testing and analysis tools ensure functional and formal correctness of ABAP code, guarantee quality and robustness, and provide support for custom code migration to SAP S/4HANA and to the cloud."
+  },
+  "community/topics/accessibility": {
+    "title": "SAP Accessibility | SAP Community",
+    "description": "Visit community to join the conversation about accessibility, user experience, and inclusive design at SAP. Share your expertise in blogs or ask questions."
+  },
+  "community/topics/activate": {
+    "title": "SAP Activate | SAP Community",
+    "description": "Visit the SAP Activate community to join the conversation and get resources for deploying, upgrading, or migrating to SAP S/4HANA or SAP S/4HANA Cloud."
+  },
+  "community/topics/adobe-forms": {
+    "title": "SAP Interactive Forms and SAP Forms Service by Adobe | SAP Community",
+    "description": "Make the most of print and interactive forms using on premise or cloud SAP solutions. Get updates and learn about strategy, key functions, and cloud options."
+  },
+  "community/topics/advanced-sql-migration": {
+    "title": "SAP Advanced SQL Migration | SAP Community",
+    "description": "Access community resources and find documentation about SAP Advanced SQL Migration, a tool developed to help migration custom applications to SAP databases."
+  },
+  "community/topics/ai-agent-hub": {
+    "title": "SAP AI Agent Hub | SAP Community",
+    "description": "SAP AI Agent Hub is your command center to discover, manage, and govern AI agents, LLMs, and MCP servers. Learn, share, and connect with peers."
+  },
+  "community/topics/aix": {
+    "title": "SAP on AIX | SAP Community",
+    "description": "Join the community to share your expertise, ask questions, stay up-to-date, and find resources for running your SAP system on the IBM operating system AIX."
+  },
+  "community/topics/analytics": {
+    "title": "SAP Analytics | SAP Community",
+    "description": "Follow and join the conversation about SAP Analytics, covering cloud, data visualization, hybrid, Intenet of Things, predictive, planning, and more."
+  },
+  "community/topics/apicomposition": {
+    "title": "API Composition | SAP Community",
+    "description": "Explore API Composition resources, insights, and discussions on building unified APIs and connecting semantically related data across the intelligent enterprise."
+  },
+  "community/topics/application-interface-framework": {
+    "title": "SAP Application Interface Framework | SAP Community",
+    "description": "Visit the community and find resources on SAP Application Interface Framework for interface implementation, business-oriented monitoring, and error handling."
+  },
+  "community/topics/application-lifecycle-management": {
+    "title": "Application Lifecycle Management | SAP Community",
+    "description": "The application lifecycle management community will connect you to processes, tools, best practices, and services to help manage SAP and non-SAP solutions."
+  },
+  "community/topics/applications-on-ase": {
+    "title": "Applications on SAP Adaptive Server Enterprise | SAP Community",
+    "description": "Find resources and share your knowledge about SAP Adaptive Server Enterprise, the relational database management system for SAP Business Suite applications."
+  },
+  "community/topics/automation-pilot": {
+    "title": "SAP Automation Pilot",
+    "description": "SAP Automation Pilot is a low-code/no-code automation tool in SAP BTP that enables (Dev)Ops teams to automate operational workflows using SAP-provided command catalogs, custom commands, and serverless executions. Now it also includes a Generative AI feature to streamline command creation, making automation modelling faster and more efficient."
+  },
+  "community/topics/bi-platform": {
+    "title": "SAP BusinessObjects Business Intelligence | SAP Community",
+    "description": "Join the community to connect with peers and SAP experts, stay up to date, and exchange information about SAP BusinessObjects Business Intelligence."
+  },
+  "community/topics/build": {
+    "title": "SAP Build | SAP Community",
+    "description": "Connect with the SAP Community to explore SAP Build: Share best practices, discover enablement resources, and learn how to build apps, automations, and AI solutions."
+  },
+  "community/topics/business-ai": {
+    "title": "SAP Business AI | SAP Community",
+    "description": "Explore SAP Business AI with embedded AI capabilities across finance, supply chain, HR, and more. Connect with experts and share insights in the community."
+  },
+  "community/topics/business-ai-platform": {
+    "title": "SAP Business Technology Platform | SAP Community",
+    "description": "Visit the community to learn from experts and share your own knowledge about SAP BTP, an integration platform as a service for intelligent technologies."
+  },
+  "community/topics/business-ai-platform-abap-environment": {
+    "title": "SAP Business Technology Platform, ABAP Environment | SAP Community",
+    "description": "Join the SAP Business Technology Platform, ABAP Environment community of developers using traditional ABAP know-how to develop and run ABAP applications in SAP Cloud Platform."
+  },
+  "community/topics/business-ai-platform-security": {
+    "title": "Security | SAP Business Technology Platform | SAP Community",
+    "description": "This is a community for learning, sharing, and getting help with the security services and features in SAP Business Technology Platform."
+  },
+  "community/topics/business-application-studio": {
+    "title": "SAP Business Application Studio | SAP Community",
+    "description": "Join the community to share and learn about SAP Business Application Studio, a new service in SAP Cloud Foundry offing a modular development environment."
+  },
+  "community/topics/business-bydesign": {
+    "title": "SAP Business ByDesign | SAP Community",
+    "description": "Engage in the SAP Business ByDesign community about best practices, business processes, and technical implementations of the SAP cloud ERP solution for mid-market businesses."
+  },
+  "community/topics/business-client": {
+    "title": "SAP Business Client | SAP Community",
+    "description": "Ask questions, get resources, and share your knowledge about SAP Business Client, the user interface that presents a single point of entry to SAP business applications."
+  },
+  "community/topics/business-data-cloud": {
+    "title": "SAP Business Data Cloud | SAP Community",
+    "description": "Dive into SAP Business Data Cloud on SAP Community. Connect with experts, uncover insights, and accelerate decision-making with data-driven discussions."
+  },
+  "community/topics/business-network": {
+    "title": "SAP Business Network | SAP Community",
+    "description": "Learn about SAP Business Network and find recent blog posts, analyst reports, solution demos, and white papers for procurement and supply chain professionals."
+  },
+  "community/topics/business-one": {
+    "title": "SAP Business One | SAP Community",
+    "description": "Join the SAP Business One community to share your expertise, ask questions, and stay up-to-date on SAP Business One, the scalable ERP solution with the power of SAP HANA."
+  },
+  "community/topics/business-one-extensibility": {
+    "title": "SAP Business One Extensibility | SAP Community",
+    "description": "Join the community to learn and get tips about SAP Business One extensibility APIs and tools. Get resources, ask experts, and contribute your own knowledge."
+  },
+  "community/topics/business-planning-consolidation-bw4-hana": {
+    "title": "SAP Business Planning and Consolidation, Version for SAP BW/4HANA | SAP Community",
+    "description": "Optimize financial planning with SAP BPC, Version for SAP BW/4HANA. Explore features and support resources for seamless implementation and utilization."
+  },
+  "community/topics/business-planning-consolidation-netweaver": {
+    "title": "SAP Business Planning and Consolidation, version for SAP NetWeaver | SAP Community",
+    "description": "This is a community for learning, sharing, getting help with SAP Business Planning and Consolidation, version for SAP NetWeaver."
+  },
+  "community/topics/business-workflow": {
+    "title": "SAP Business Workflow | SAP Community",
+    "description": "Share your knowledge and gain expertise, find support and learning resources, and join the conversation in blogs and Q&A about SAP Business Workflow."
+  },
+  "community/topics/businessobjects-analysis-ms-office": {
+    "title": "SAP Analysis for Microsoft Office | SAP Community",
+    "description": "For Excel diehards doing multi-dimensional analysis on OLAP sources and planning on SAP BW-IP and SAP BPC. Join the community to get updates and find helpful resources."
+  },
+  "community/topics/bw4-hana": {
+    "title": "SAP BW/4HANA | SAP Community",
+    "description": "Dive into the SAP BW/4HANA community for resources and knowledge sharing about the data warehouse solution optimized and tailored to SAP HANA."
+  },
+  "community/topics/chemicals": {
+    "title": "Chemicals | SAP Community",
+    "description": "Join the Chemicals community to learn about industry trends, blog about your experiences and share your expertise, and get support in Q&A."
+  },
+  "community/topics/cloud-analytics": {
+    "title": "SAP Analytics Cloud | SAP Community",
+    "description": "Find blogs, Q&A, and more resources in the SAP Analytics Cloud community! Connect business intelligence with analytics and planning to make informed decisions."
+  },
+  "community/topics/cloud-appliance-library": {
+    "title": "SAP Cloud Appliance Library | SAP Community",
+    "description": "The SAP Cloud Appliance Library community offers blogs, Q&A, and learning resources for the online repository of SAP solutions that you can instantly deploy into your own cloud accounts."
+  },
+  "community/topics/cloud-application-programming": {
+    "title": "SAP Cloud Application Programming Model | SAP Community",
+    "description": "Join the community to find resources to help you get started, ask questions, and share your experiences with SAP Cloud Application Programming Model."
+  },
+  "community/topics/cloud-applications-studio": {
+    "title": "SAP Cloud Applications Studio | SAP Community",
+    "description": "Join the SAP Cloud Application Studio community of customers and partners who adapt and enhance the capabilities of SAP cloud solutions using the PaaS-based SDK."
+  },
+  "community/topics/cloud-enterprise-contract-management-assembly": {
+    "title": "SAP S/4HANA Cloud Public Edition for Enterprise Contract Management | SAP Community",
+    "description": "Welcome to the SAP S/4HANA Cloud for Enterprise Contract Management page. Learn more about the solutions, connect with experts, and access product resources."
+  },
+  "community/topics/cloud-for-customer": {
+    "title": "SAP Cloud for Customer | SAP Community",
+    "description": "Blog about your experiences with SAP Cloud for Customer, ask questions, and hear directly from the product team. Join the conversation in the community!"
+  },
+  "community/topics/cloud-identity-services": {
+    "title": "SAP Cloud Identity Services | SAP Community",
+    "description": "Join the community and learn about SAP Cloud Identity Services that provide basic capabilities for user authentication and provisioning in the Intelligent Enterprise."
+  },
+  "community/topics/cloud-sdk": {
+    "title": "SAP Cloud SDK | SAP Community",
+    "description": "Use SAP Cloud SDK to reduce your effort when developing applications on SAP Cloud Platform and join the community to learn, share, and get help."
+  },
+  "community/topics/commerce-cloud": {
+    "title": "SAP Commerce Cloud | SAP Community",
+    "description": "Help the community help you engage your customers on any device: Share your expertise, get help, and stay up to date in your knowledge of SAP Commerce Cloud."
+  },
+  "community/topics/concur-extensibility": {
+    "title": "SAP Concur Integration and Extensibility | SAP Community",
+    "description": "Connect with experts and discover resources to help you take advantage of SAP Concur APIs, custom forms, and other integration and extensibility options."
+  },
+  "community/topics/cpq": {
+    "title": "SAP CPQ | SAP Community",
+    "description": "Discover how SAP CPQ streamlines sales processes by managing product configuration, pricing, and quotes to boost sales capacity, revenue, and profitability."
+  },
+  "community/topics/crm": {
+    "title": "SAP Customer Relationship Management (SAP CRM) | SAP Community",
+    "description": "Join the conversation about the SAP CRM solutions that integrate sales, service, and marketing through business processes and enterprise applications."
+  },
+  "community/topics/crystal-reports": {
+    "title": "SAP Crystal Solutions | SAP Community",
+    "description": "Community homepage for SAP Crystal Reports. Find the latest white papers, tutorials, free trial downloads, blogs, sample reports, and service packs."
+  },
+  "community/topics/customer-checkout": {
+    "title": "SAP Customer Checkout, cloud edition | SAP Community",
+    "description": "Join the community to find resources to help you get started with SAP Customer Checkout, cloud edition. Ask and answer questions, read blogs, and share your own experiences."
+  },
+  "community/topics/customer-data-solutions": {
+    "title": "SAP Customer Data Solutions | SAP Community",
+    "description": "Share your expertise, get help, and leverage community resources to help grow your audience and build customer relationships with SAP Customer Data solutions."
+  },
+  "community/topics/customer-experience": {
+    "title": "SAP Customer Experience | SAP Community",
+    "description": "Find information and enablement resources on SAP Customer Experience solutions. Ask questions and post community blogs. Be part of the community!"
+  },
+  "community/topics/customer-onboarding": {
+    "title": "Customer Onboarding at SAP",
+    "description": "Get started with SAP! Find Onboarding focused resources, expert advice, and events that support your smooth transition to a new SAP cloud solution. Join us to share experiences, ask questions, and jumpstart your SAP onboarding journey."
+  },
+  "community/topics/data-analytics": {
+    "title": "Data and Analytics | SAP Community",
+    "description": "Find the latest on SAP HANA and in-memory innovations, SAP Analytics Cloud, SAP HANA Cloud, SAP Datasphere, and more. Follow and join the conversation!"
+  },
+  "community/topics/data-intelligence": {
+    "title": "SAP Data Intelligence | SAP Community",
+    "description": "Join the SAP Data Intelligence community to share your expertise, ask questions, stay up-to-date, and find resources on the new AI/data science platform."
+  },
+  "community/topics/data-transition-transformation": {
+    "title": "Data Transition and Transformation | SAP Community",
+    "description": "Explore data transition and transformation with SAP Business Transformation Center. Learn processes, methodologies, and tools for seamless system transitions."
+  },
+  "community/topics/data-volume-management": {
+    "title": "Data Volume Management | SAP Community",
+    "description": "Visit SAP Community to get resources and inquire about data volume management strategies, stay up to date on developments and services, and share your thoughts."
+  },
+  "community/topics/datasphere": {
+    "title": "SAP Datasphere | SAP Community",
+    "description": "Join the community to find helpful information and learning opportunities about SAP Datasphere, connect with experts, ask questions, post blogs, and more."
+  },
+  "community/topics/db2-for-linux-unix-windows": {
+    "title": "SAP on IBM Db2 for Linux, UNIX, and Windows | SAP Community",
+    "description": "Join the community to share your expertise, ask questions, stay up-to-date, and find resources for running IBM Db2 for Linux, UNIX, and Windows in an SAP environment."
+  },
+  "community/topics/db2-for-zos": {
+    "title": "SAP on Db2 for z/OS | SAP Community",
+    "description": "Join the community to share your expertise, ask questions, stay up-to-date, and find resources for administering your Db2 for z/OS database with an SAP system."
+  },
+  "community/topics/devops": {
+    "title": "DevOps | SAP Community",
+    "description": "DevOps lets you build, extend, and manage SAP solutions using principles such as continuous delivery. Visit the community for the latest blogs, Q&A, and more resources."
+  },
+  "community/topics/digital-innovation": {
+    "title": "Digital Technology and Innovation Management | SAP Community",
+    "description": "Join the conversation and learn about emerging technologies, tech trends, business and digital innovation. Get insights from digital strategy and business innovation experts at SAP."
+  },
+  "community/topics/digital-manufacturing": {
+    "title": "SAP Digital Manufacturing | SAP Community",
+    "description": "Join the community to share your expertise, ask questions, and stay up-to-date on SAP Digital Manufacturing solutions and Industry 4.0 principles."
+  },
+  "community/topics/digital-supplier-network": {
+    "title": "SAP Business Network Commerce Automation, Foundation Option | SAP Community",
+    "description": "Explore the community to learn about SAP Business Network Commerce Automation, foundation option. Explore best practices and connect with other members."
+  },
+  "community/topics/disclosure-management": {
+    "title": "SAP Disclosure Management | SAP Community",
+    "description": "Connect with experts and fellow users to discuss and learn about SAP Disclosure Management. Find resources, share insights, and get help from others."
+  },
+  "community/topics/document-ai": {
+    "title": "SAP Document AI | SAP AI Services | SAP Community",
+    "description": "Transform your business with AI-powered document processing for smarter, automated, and more efficient processes."
+  },
+  "community/topics/document-center": {
+    "title": "SAP Document Center | SAP Community",
+    "description": "Join the community and find best practices on how to use, configure, develop extensions, or integrate SAP Document Center with your business applications."
+  },
+  "community/topics/document-reporting-compliance": {
+    "title": "SAP Document and Reporting Compliance | SAP Community",
+    "description": "Join the community to find resources about SAP Document and Reporting Compliance. Ask and answer questions, read blogs, and share your own experiences."
+  },
+  "community/topics/emotional-intelligence": {
+    "title": "Mindfulness-Based Emotional Intelligence | SAP Community",
+    "description": "Emotional intelligence and mindfulness practices rooted in contemporary neuroscience bring a human touch into digital transformation. Join the conversation in SAP Community."
+  },
+  "community/topics/enable-now": {
+    "title": "SAP Enable Now | SAP Community",
+    "description": "Learn and share your knowledge about SAP Enable Now to help you easily create, maintain, and deliver performance support, learning material, and documentation."
+  },
+  "community/topics/engagementcloud": {
+    "title": "SAP Engagement Cloud | SAP Community",
+    "description": "Join the SAP Engagement Cloud community to learn about the omnichannel marketing automation solution, part of the SAP Customer Experience portfolio."
+  },
+  "community/topics/engineering-control-center": {
+    "title": "SAP Engineering Control Center | SAP Community",
+    "description": "Connect CAD data with SAP using SAP Engineering Control Center. Explore best practices, share insights, and unify engineering with business."
+  },
+  "community/topics/enterprise-contract-management-assembly": {
+    "title": "SAP S/4HANA for Enterprise Contract Management, Private Edition | SAP Community",
+    "description": "Get started with SAP S/4HANA for Enterprise Contract Management, Private Edition. Engage with peers in the community and access resources to become an expert."
+  },
+  "community/topics/enterprise-product-development": {
+    "title": "SAP Enterprise Product Development | SAP Community",
+    "description": "Join the community to gain expertise and share knowledge about SAP Enterprise Product Development. Ask questions, post blogs, and be part of the community!"
+  },
+  "community/topics/enterprise-support": {
+    "title": "SAP Enterprise Support | SAP Community",
+    "description": "Explore SAP Enterprise Support topics, connect with peers and experts, ask questions, share insights, and access resources to maximize your SAP cloud solutions."
+  },
+  "community/topics/enterprise-threat-detection": {
+    "title": "SAP Enterprise Threat Detection | SAP Community",
+    "description": "Join the SAP Enterprise Threat Detection community to learn and share about how to prevent security breaches identify the real attacks as they occur."
+  },
+  "community/topics/environment-health-safety-management": {
+    "title": "SAP Environment, Health, and Safety Management | SAP Community",
+    "description": "Explore SAP Environment, Health, and Safety Management topics, connect with peers, share insights, ask and answer questions, and access helpful resources."
+  },
+  "community/topics/extended-warehouse-management": {
+    "title": "SAP Extended Warehouse Management | SAP Community",
+    "description": "Stay up-to-date on SAP Extended Warehouse Management product news and features, blog about your experiences, and ask questions in the community."
+  },
+  "community/topics/financial-consolidation": {
+    "title": "SAP Financial Consolidation | Community Topics",
+    "description": "SAP financial consolidation software can help you navigate multiple currencies, mergers and acquisitions, and evolving accounting standards such as IFRS and local GAAP. Join the community."
+  },
+  "community/topics/fiori": {
+    "title": "SAP Fiori | SAP Community",
+    "description": "SAP Fiori is the design system for all SAP products, applying modern concepts and design principles. Join the community to share your knowledge or get help."
+  },
+  "community/topics/fiori-elements": {
+    "title": "SAP Fiori Elements | SAP Community",
+    "description": "Join the community to ask questions, share tips, and find resources on streamlining the app building experience for developers using SAP Fiori elements."
+  },
+  "community/topics/fiori-tools": {
+    "title": "SAP Fiori Tools | SAP Community",
+    "description": "Join the community to share your knowledge or get help on SAP Fiori tools, a set of extensions for SAP Business Application Studio and Visual Studio Code."
+  },
+  "community/topics/fundamental-library": {
+    "title": "Fundamental Library | SAP Community",
+    "description": "Join SAP Community to learn and get tips about Fundamental Library. Get resources, ask experts, and contribute your own knowledge."
+  },
+  "community/topics/future-of-work": {
+    "title": "Future of Work | SAP Community",
+    "description": "Join SAP Community to share your thoughts about Future of Work topics such as workforce changes and the growing adoption of intelligent technologies."
+  },
+  "community/topics/gateway": {
+    "title": "SAP Gateway | SAP Community",
+    "description": "Join the community to learn and share knowledge about SAP Gateway, an integral part of SAP NetWeaver that lets you connect devices, environments, and platforms to SAP systems."
+  },
+  "community/topics/generative-ai-hub": {
+    "title": "SAP AI Core | SAP Community",
+    "description": "Visit the community to access documentation and learning resources, ask and answer questions, read and post blogs, and share your knowledge about Confidently deploy and manage AI models that natively integrate with SAP applications."
+  },
+  "community/topics/grc": {
+    "title": "SAP Solutions for Governance, Risk, and Compliance | SAP Community",
+    "description": "Join the community to share your expertise, ask questions, connect with peers, and stay up-to-date on SAP solutions for Governance, Risk, and Compliance."
+  },
+  "community/topics/gui": {
+    "title": "SAP GUI | SAP Community",
+    "description": "Learn and share knowledge about SAP GUI, SAP Screen Personas, and SAP Business Client. Join the community to hear product news, connect with experts, and find resources."
+  },
+  "community/topics/hana": {
+    "title": "SAP HANA On-premises and Cloud Databases | SAP Community",
+    "description": "Share insights, connect with experts via discussions and blog posts, and find the latest information and tutorials on SAP HANA on-premises and cloud databases."
+  },
+  "community/topics/ibm-i": {
+    "title": "SAP on IBM i | SAP Community",
+    "description": "Join the community to find out about installation, administration, database interface, upgrade, and support resources for running IBM Db2 for i in an SAP environment."
+  },
+  "community/topics/identity-management": {
+    "title": "SAP Identity Management | SAP Community",
+    "description": "Join the SAP Identity Management community to share your expertise, ask questions, and stay up-to-date on how to embed identity management into  business processes for tighter IT security."
+  },
+  "community/topics/industry-cloud": {
+    "title": "Industry Cloud | SAP Community",
+    "description": "Join the community to find resources to help you with industry cloud solutions from SAP and partners. Ask questions, read blogs, and share your own experiences."
+  },
+  "community/topics/integrated-business-planning": {
+    "title": "SAP Integrated Business Planning | SAP Community",
+    "description": "Join the community to share your expertise, ask questions, find resources, and stay up-to-date on SAP Integrated Business Planning in Supply Chain Management."
+  },
+  "community/topics/integrated-product-development": {
+    "title": "SAP Integrated Product Development | SAP Community",
+    "description": "Discover SAP Integrated Product Development to streamline product innovation from design to delivery. Connect with peers, gain insights, and share expertise."
+  },
+  "community/topics/integration-suite": {
+    "title": "SAP Integration Suite | SAP Community",
+    "description": "Join the SAP BTP Integration Suite community to get the latest blogs, Q&A, sample scenarios in GitHub, and learning resources for the open and modular iPaaS."
+  },
+  "community/topics/intelligent-asset-management": {
+    "title": "SAP Intelligent Asset Management | SAP Community",
+    "description": "Find expert content on SAP Intelligent Asset Management solutions, browse community blogs to discover the latest developments, ask questions and share answers."
+  },
+  "community/topics/intelligent-rpa": {
+    "title": "SAP Build | SAP Community",
+    "description": "Connect with the SAP Community to explore SAP Build: Share best practices, discover enablement resources, and learn how to build apps, automations, and AI solutions."
+  },
+  "community/topics/intelligent-scenario-lifecycle-management-s4hana": {
+    "title": "Intelligent Scenario Lifecycle Management for SAP S/4HANA | SAP Community",
+    "description": "Join the community and get to know intelligent scenario lifecycle management in SAP S/4HANA. Ask and answer questions, contribute blogs, and find resources."
+  },
+  "community/topics/intelligent-situation-handling": {
+    "title": "Intelligent Situation Handling | SAP Community",
+    "description": "Intelligent situation handling is all about sending the right information at the right time to the right person. Learn more and discuss in SAP community."
+  },
+  "community/topics/joule": {
+    "title": "Joule, the AI Copilot for SAP | SAP Community",
+    "description": "Join the conversation about Joule, SAP's AI assistant that helps streamline tasks, get insights, and generate content. Share your experience in the community!"
+  },
+  "community/topics/joule-studio": {
+    "title": "Joule Studio | SAP Community",
+    "description": "Explore Joule Studio in SAP Community - learn how to build, deploy, and manage custom AI agents, apps, and workflows for your business."
+  },
+  "community/topics/key-management-service": {
+    "title": "SAP Key Management Service | SAP Community",
+    "description": "Discover discussions, insights, and expertise on SAP Key Management Service — a centralized solution for managing encryption keys securely across SAP cloud environments. Connect with fellow SAP professionals to get answers, share knowledge, and stay updated on best practices for compliance and security."
+  },
+  "community/topics/kyma": {
+    "title": "Kyma at SAP | SAP Community",
+    "description": "Join the community to discuss Kyma open source and the SAP Cloud Platform, Kyma runtime. Find Kyma content, news, blog posts, announcements, and tutorials."
+  },
+  "community/topics/life-sciences": {
+    "title": "Life Sciences | SAP Community",
+    "description": "Join the community to get started with the life sciences industry. Find resources, ask and answer questions, read blogs, and share your experiences."
+  },
+  "community/topics/linux": {
+    "title": "SAP on Linux | SAP Community",
+    "description": "Join the community to share your expertise, ask questions, stay up-to-date, and find resources for administering your Linux operating system with an SAP system."
+  },
+  "community/topics/localization": {
+    "title": "Localization | SAP Community",
+    "description": "Looking for top-notch localization services at SAP? Look no further than our community page! Get expert insights and connect with like-minded professionals."
+  },
+  "community/topics/localization-s4hana-cloud": {
+    "title": "Localization as a Self-Service for SAP S/4HANA Cloud Public Edition | SAP Community",
+    "description": "Join the community to share knowledge and find support for localization-based extensibility options for your SAP S/4HANA Cloud implementation projects."
+  },
+  "community/topics/logistics-management": {
+    "title": "SAP Logistics Management | SAP Community",
+    "description": "Connect with SAP experts and peers to explore SAP Logistics Management insights, best practices, and innovations shaping the future of intelligent logistics."
+  },
+  "community/topics/low-code-no-code": {
+    "title": "SAP Build | SAP Community",
+    "description": "Connect with the SAP Community to explore SAP Build: Share best practices, discover enablement resources, and learn how to build apps, automations, and AI solutions."
+  },
+  "community/topics/managed-gateway-spend-network": {
+    "title": "SAP Integration Suite, managed gateway for spend management and SAP Business Network | SAP Community",
+    "description": "Link SAP Ariba, backend systems, and partners with SAP Integration Suite. Simplify processes, configure with self-service, and ensure smooth transactions."
+  },
+  "community/topics/marketing-cloud": {
+    "title": "SAP Marketing Cloud | SAP Community",
+    "description": "Join this community to find out more about SAP Marketing Cloud, connect with product experts to get your questions answered, and find helpful resources and information."
+  },
+  "community/topics/master-data-governance": {
+    "title": "SAP Master Data Governance | SAP Community",
+    "description": "Join the community to share your expertise, ask questions, and stay up-to-date on SAP Master Data Governance and master data management."
+  },
+  "community/topics/materials-management": {
+    "title": "SAP ERP Logistics Materials Management | SAP Community",
+    "description": "Ask questions to get support, share answers to gain reputation, stay up to date, and find community resources about SAP ERP Logistics Materials Management (MM)."
+  },
+  "community/topics/maxdb": {
+    "title": "SAP MaxDB | SAP Community",
+    "description": "Find the latest user blogs, questions and answers, and resources along with featured community content. Join the conversation with other SAP MaxDB users today."
+  },
+  "community/topics/microsoft-windows": {
+    "title": "SAP on Windows Server | SAP Community",
+    "description": "Join the SAP on Windows community to share knowledge, get help on SAP NetWeaver-based topics on Windows Server OS, and find information about Windows Failover Cluster."
+  },
+  "community/topics/mills-mining": {
+    "title": "Mills and Mining | SAP Community",
+    "description": "Join the Mill Products and Mining community to learn about industry trends, blog about your experiences and share your expertise, and get support in Q&A."
+  },
+  "community/topics/mobile-experience": {
+    "title": "SAP Mobile Experience | SAP Community",
+    "description": "Find the latest news and updates, connect with experts, raise questions and get them answered, and dive into more details about SAP mobile applications."
+  },
+  "community/topics/moshe": {
+    "title": "Placeholder",
+    "description": "Placeholder"
+  },
+  "community/topics/oil-gas": {
+    "title": "Oil, Gas, and Energy | SAP Community",
+    "description": "Join the SAP for Oil, Gas, and Energy community to learn about industry trends, blog about your experiences and share your expertise, and get support in Q&A."
+  },
+  "community/topics/open-source": {
+    "title": "SAP Open Source | SAP Community",
+    "description": "Join the conversation about open source with SAP. Contribute knowledge and share expertise by posting blogs, answering questions, and contributing to projects."
+  },
+  "community/topics/oracle": {
+    "title": "SAP on Oracle | SAP Community",
+    "description": "Join the community to share your expertise, ask questions, stay up-to-date, and find resources for running SAP on Oracle RDBMS."
+  },
+  "community/topics/portfolio-project-management": {
+    "title": "SAP Enterprise Portfolio and Project Management | SAP Community",
+    "description": "Join us to learn, share, and exchange knowledge about the SAP Portfolio and Product Management application, delivering end-to-end project coverage to automate planning, execution, and monitoring of projects."
+  },
+  "community/topics/process-orchestration": {
+    "title": "Process Orchestration | SAP Community",
+    "description": "The SAP Process Orchestration community is the place to find resources, ask questions, and share your experiences about Business Process Management, Business Rules Management, and Process Integration."
+  },
+  "community/topics/product-compliance-applications": {
+    "title": "SAP Product Compliance Applications | SAP Community",
+    "description": "Expert discussions on product compliance, from new innovations with SAP S/4HANA for product compliance to SAP Product Safety or SAP Product and REACH Compliance."
+  },
+  "community/topics/public-cloud-erp": {
+    "title": "SAP-managed public cloud ERP | SAP Community",
+    "description": "Explore SAP-managed public cloud ERP in SAP Community: Ask questions, share experiences, and learn from peers and experts about applications, data, and AI."
+  },
+  "community/topics/public-sector": {
+    "title": "Public Sector | SAP Community",
+    "description": "Join the Public Sector community to learn about industry trends, blog about your experiences and share your expertise, and get support in Q&A."
+  },
+  "community/topics/readiness-check": {
+    "title": "SAP Readiness Check | SAP Community",
+    "description": "Be prepared for your SAP S/4HANA upgrade with the SAP Readiness check tool. Visit the community to access documentation, ask questions, and learn from experts."
+  },
+  "community/topics/responsible-design-and-production": {
+    "title": "SAP Responsible Design and Production | SAP Community",
+    "description": "Explore SAP Responsible Design and Production for guidance on EPR obligations, plastic taxes, sustainable design, and tools to support a circular, low-waste product strategy."
+  },
+  "community/topics/retail": {
+    "title": "Retail | SAP Community",
+    "description": "Join the SAP for Retail community to learn about industry specific trends, blog about your experiences and share your expertise, and get support in Q&A."
+  },
+  "community/topics/revenue-growth-management": {
+    "title": "SAP Revenue Growth Management | SAP Community",
+    "description": "Explore SAP Revenue Growth Management topics, share insights, ask questions, and connect with peers to optimize trade promotions and ROI."
+  },
+  "community/topics/rise": {
+    "title": "RISE with SAP | SAP Community",
+    "description": "RISE with SAP has to do with transforming your business in a way that works for you. Join peers in SAP Community to engage with others going on this journey."
+  },
+  "community/topics/road-map-explorer": {
+    "title": "SAP Road Map Explorer | SAP Community",
+    "description": "Visit the community and join the discussion about the SAP product portfolio and its journey to the Intelligent Enterprise. Explore our road maps to learn more."
+  },
+  "community/topics/s4hana": {
+    "title": "SAP S/4HANA Cloud Private Edition | SAP Community",
+    "description": "Ask questions and get the lastest on SAP S/4HANA Cloud Private Edition and SAP S/4HANA on-premise, the ERP systems driving intelligent enterprise transformation."
+  },
+  "community/topics/s4hana-central-procurement": {
+    "title": "SAP Ariba Central Procurement | SAP Community",
+    "description": "Stay up-to-date on SAP Ariba Central Procurement news, blog about your experiences, ask questions, and network with SAP professionals in the community."
+  },
+  "community/topics/s4hana-cloud": {
+    "title": "SAP S/4HANA Cloud Public Edition | SAP Community",
+    "description": "Connect with SAP experts and exchange knowledge about SAP S/4HANA Cloud Public Edition. Search for answers, ask questions, and access community resources."
+  },
+  "community/topics/s4hana-cloud-abap-environment": {
+    "title": "SAP S/4HANA Cloud Public Edition, ABAP Environment | SAP Community",
+    "description": "Connect to peers and SAP experts to exchange information about SAP S/4HANA Cloud, ABAP Environment. Find answers, ask questions, access resources, and more."
+  },
+  "community/topics/s4hana-cloud-asset-management": {
+    "title": "SAP S/4HANA Cloud Public Edition Asset Management | SAP Community",
+    "description": "Visit the community to ask and answer questions about SAP S/4HANA Cloud asset management capabilities including maintenance management and asset operations."
+  },
+  "community/topics/s4hana-cloud-finance": {
+    "title": "SAP S/4HANA Cloud Public Edition Finance | SAP Community",
+    "description": "Visit the community to ask and answer questions about SAP S/4HANA Cloud finance topics including financial management, accounting, and regulatory compliance."
+  },
+  "community/topics/s4hana-cloud-human-resources": {
+    "title": "SAP S/4HANA Cloud Public Edition Human Resources | SAP Community",
+    "description": "Ask and answer questions on SAP S/4HANA Cloud human resources topics such as core HR and payroll, employee integration, and SuccessFactors Employee Central."
+  },
+  "community/topics/s4hana-cloud-localization": {
+    "title": "SAP Community Pages | Not Found",
+    "description": ""
+  },
+  "community/topics/s4hana-cloud-manufacturing": {
+    "title": "SAP S/4HANA Cloud Public Edition Manufacturing | SAP Community",
+    "description": "Share your knowledge on SAP S/4HANA Cloud manufacturing topics including production planning, quality management, discrete manufacturing, and capacity planning."
+  },
+  "community/topics/s4hana-cloud-portfolio-project-management": {
+    "title": "SAP S/4HANA Cloud Public Edition and Project Control | SAP Community",
+    "description": "Join the community to discuss SAP S/4HANA Cloud and Product Lifecycle Management. Share insights, ask questions, and collaborate on project management."
+  },
+  "community/topics/s4hana-cloud-private-edition-finance": {
+    "title": "SAP S/4HANA Cloud Private Edition, Finance",
+    "description": "Explore SAP S/4HANA Cloud, private edition for Finance. Learn how it streamlines accounting, supports subscription revenue, improves treasury, and enhances financial operations."
+  },
+  "community/topics/s4hana-cloud-professional-services": {
+    "title": "SAP S/4HANA Cloud Public Edition Professional Services | SAP Community",
+    "description": "Ask and answer questions about SAP S/4HANA Cloud professional services topics such as project management, resource management, and reporting and forecasting."
+  },
+  "community/topics/s4hana-cloud-research-development": {
+    "title": "SAP S/4HANA Cloud Public Edition Research and Development | SAP Community",
+    "description": "Discuss SAP S/4HANA Cloud Public Edition and R&D and product development topics including product engineering, product lifecycle management, classification and variant configuration."
+  },
+  "community/topics/s4hana-cloud-sales": {
+    "title": "SAP S/4HANA Cloud Public Edition Sales | SAP Community",
+    "description": "Visit the community to ask and answer questions about SAP S/4HANA Cloud sales capabilities from price and quotation management to monitoring and analytics."
+  },
+  "community/topics/s4hana-cloud-service": {
+    "title": "SAP S/4HANA Cloud Public Edition Service | SAP Community",
+    "description": "Ask and answer questions about SAP S/4HANA Cloud service capabilities such as service contract management, service order management, and APIs for service."
+  },
+  "community/topics/s4hana-cloud-sourcing-procurement": {
+    "title": "SAP S/4HANA Cloud Public Edition Sourcing and Procurement | SAP Community",
+    "description": "Ask and answer questions about SAP S/4HANA Cloud sourcing and procurement topics including operational procurement, contract management, and invoice management."
+  },
+  "community/topics/s4hana-cloud-supply-chain": {
+    "title": "SAP S/4HANA Cloud Public Edition Supply Chain | SAP Community",
+    "description": "Join the community to ask an answer questions on SAP S/4HANA Cloud Supply Chain topics including inventory, transportation, warehousing, and order promising."
+  },
+  "community/topics/s4hana-cloud-test-data-refresh": {
+    "title": "SAP S/4HANA Cloud Public Edition, Test Data Refresh | SAP Community",
+    "description": "Learn about how SAP S/4HANA Cloud, test data refresh transfers productive-like test data from the P-tenant to the test tenant of a customer system."
+  },
+  "community/topics/s4hana-group-reporting": {
+    "title": "SAP S/4HANA for group reporting | SAP Community",
+    "description": "Get resources on SAP S/4HANA for group reporting and access the community to learn from product experts and discuss related topics with peers."
+  },
+  "community/topics/s4hana-migration-cockpit": {
+    "title": "SAP S/4HANA Migration Cockpit | SAP Community",
+    "description": "Learn and share knowledge about the SAP S/4HANA migration cockpit, a capability that facilitates the transfer of data from source systems to SAP S/4HANA."
+  },
+  "community/topics/s4hana-ms-teams": {
+    "title": "SAP S/4HANA for Microsoft Teams | SAP Community",
+    "description": "Enhance decision-making with SAP S/4HANA Cloud and Microsoft Teams. Learn how AI, process automation, and collaboration can streamline business processes."
+  },
+  "community/topics/sap-for-me": {
+    "title": "SAP for Me | SAP Community",
+    "description": "Join the community and find out about SAP for Me, the central element to improve the SAP customer experience along all touchpoints with SAP."
+  },
+  "community/topics/screen-personas": {
+    "title": "SAP Screen Personas | SAP Community",
+    "description": "Join the SAP Screen Personas community to learn and share knowledge on how to simplify and adapt SAP ERP screens, whether you are running SAP S/4HANA public cloud, SAP S/4HANA private cloud, SAP S/4HANA, SAP Business Suite on HANA, or SAP ECC 6.0."
+  },
+  "community/topics/security": {
+    "title": "Security | SAP Community",
+    "description": "Join the community to learn about the portfolio of security products and services that SAP offers. Ask questions, share experiences in blogs, and find resources."
+  },
+  "community/topics/selective-data-transition-engagement": {
+    "title": "SAP S/4HANA Selective Data Transition Engagement | SAP Community",
+    "description": "Explore selective data transition to SAP S/4HANA. Learn from experts, reuse investments, and adopt innovations with flexibility and proven methods."
+  },
+  "community/topics/settlement-management": {
+    "title": "Settlement Management | SAP Community",
+    "description": "Explore SAP Settlement Management in SAP S/4HANA to manage financial settlements across industries. Find answers, share knowledge, and learn from peers."
+  },
+  "community/topics/signavio": {
+    "title": "SAP Signavio | SAP Community",
+    "description": "Find information and resources on SAP Signavio business process intelligence solutions. Ask and answer questions, post blogs, and be part of the community!"
+  },
+  "community/topics/single-sign-on": {
+    "title": "Single Sign-On for SAP GUI | SAP Community",
+    "description": "Share your expertise, ask questions, and stay up-to-date on how to provide users secure access to SAP and non-SAP applications with SAP Single Sign-On."
+  },
+  "community/topics/software-logistics": {
+    "title": "Software Logistics | SAP Community",
+    "description": "Join the Software Logistics community to become an expert or get support on all tools used to install, upgrade, and update SAP systems and how to manage changes in your system landscape."
+  },
+  "community/topics/spend-management": {
+    "title": "Intelligent Spend Management | SAP Community",
+    "description": "Join SAP Community to learn about Intelligent Spend Management solutions. Get resources, ask and answer questions, read blogs, and share your own experiences."
+  },
+  "community/topics/sports-entertainment": {
+    "title": "Sports and Entertainment | SAP Community",
+    "description": "Join the Sports and Entertainment community to learn about IS Retail industry trends, blog about your experiences and share your expertise, and get support in Q&A."
+  },
+  "community/topics/sql-server": {
+    "title": "SAP on SQL Server | SAP Community",
+    "description": "Join the community to share your expertise, ask questions, stay up-to-date, and find resources for running Microsoft SQL Server in an SAP environment."
+  },
+  "community/topics/subscription-billing": {
+    "title": "SAP Subscription Billing | SAP Community",
+    "description": "Launch customer-centric offers and manage the subscription lifecycle with SAP Subscription Billing. Join the community for insights and knowledge sharing."
+  },
+  "community/topics/successfactors": {
+    "title": "SAP SuccessFactors | SAP Community",
+    "description": "Join the community to share your expertise, ask questions, and find resources about SAP SuccessFactors HCM Suite and SAP SuccessFactors as a whole."
+  },
+  "community/topics/supplier-relationship-management": {
+    "title": "SAP Supplier Relationship Management (SAP SRM) | SAP Community",
+    "description": "Join the SAP Supplier Relationship Management community to blog about your experiences with SRM, ask questions, and engage with your peers and content experts."
+  },
+  "community/topics/supply-chain-management": {
+    "title": "SAP Digital Supply Chain Management, Edition for SAP S/4HANA | SAP Community",
+    "description": "Join the community to get started with SAP Digital Supply Chain Management, edition for SAP S/4HANA. Ask questions, read blogs, and share your own experiences."
+  },
+  "community/topics/sustainability": {
+    "title": "Sustainability | SAP Community",
+    "description": "Join SAP Community and contribute to the conversation about how SAP and its customers can partner for a more just, equitable, and sustainable world."
+  },
+  "community/topics/sustainability-footprint-management": {
+    "title": "SAP Sustainability Footprint Management | SAP Community",
+    "description": "Access guidance, best practices, and resources for accurate corporate and product carbon footprint calculations with SAP Sustainability Footprint Management."
+  },
+  "community/topics/task-center": {
+    "title": "SAP Task Center | SAP Community",
+    "description": "Get started with SAP Task Center, a service that provides insight into approval processes, tasks, and more. Ask questions, post blogs, be part of the community!"
+  },
+  "community/topics/training-certification": {
+    "title": "SAP Learning Services | SAP Community",
+    "description": "Join the community to help you achieve your SAP learning goals. Ask questions and get expert guidance on various learning options to help you close the skills gap."
+  },
+  "community/topics/transportation-management": {
+    "title": "SAP Transportation Management | SAP Community",
+    "description": "Stay up-to-date on SAP Transportation Management product news, learn about new features, ask questions, network with SAP professionals, and share your thoughts."
+  },
+  "community/topics/travel-transportation": {
+    "title": "Travel and Transportation | SAP Community",
+    "description": "Join the community to learn about Travel and Transportation industry trends, blog about your experiences and share your expertise, and get support in Q&A."
+  },
+  "community/topics/ui-data-protection": {
+    "title": "SAP UI Data Protection | SAP Community",
+    "description": "Join the community to find resources, ask questions, and share your knowledge about SAP UI data protection such as UI masking and UI logging capabilities."
+  },
+  "community/topics/ui-theme-designer": {
+    "title": "UI Theme Designer | SAP Community",
+    "description": "Ask questions, get resources, and share your knowledge about UI theme designer, the SAP browser-based tool for theming and branding key SAP user interfaces."
+  },
+  "community/topics/ui5": {
+    "title": "SAPUI5 | SAP Community",
+    "description": "Join the community and explore SAPUI5, the JavaScript framework for building cross-platform, enterprise-grade web apps with modern, responsive, and rich user interfaces."
+  },
+  "community/topics/university-alliances": {
+    "title": "SAP University Alliances | SAP Community",
+    "description": "Join the SAP University Alliances community to connect and interact with other educators, students, and young professionals and thinkers in the SAP ecosystem."
+  },
+  "community/topics/user-research": {
+    "title": "User Research | SAP Community",
+    "description": "Discover how SAP user research transforms and elevates products. Explore curated resources and engage with the community to share and learn valuable insights! "
+  },
+  "community/topics/utilities": {
+    "title": "Utilities | SAP Community",
+    "description": "Discover how SAP helps utilities manage energy transition and sustainability. Explore the community for videos, blogs, customer stories, and best practices."
+  },
+  "community/topics/virtualization": {
+    "title": "Virtualization and Cloud Infrastructure | SAP Community",
+    "description": "Join the community to find documentation, blogs, Q&A, and more resources related to operating SAP applications, operating systems, and databases in virtual, private, and public cloud environments."
+  },
+  "community/topics/web-dynpro-abap-floorplan": {
+    "title": "Web Dynpro ABAP Floorplan | SAP Community",
+    "description": "Join the community to share and learn how to develop Web applications based on Web Dynpro ABAP and use templates provided by Floorplan Manager for efficient development."
+  },
+  "community/topics/web-ide": {
+    "title": "SAP Web IDE | SAP Community",
+    "description": "Ask questions, get resources, and share your knowledge about SAP Web IDE, the web-based, extensible development environment for building SAP S/4HANA extensions and SAP Fiori apps."
+  },
+  "community/topics/workflow-management": {
+    "title": "SAP Build | SAP Community",
+    "description": "Connect with the SAP Community to explore SAP Build: Share best practices, discover enablement resources, and learn how to build apps, automations, and AI solutions."
+  },
+  "community/topics/young-thinkers": {
+    "title": "SAP Young Thinkers | SAP Community",
+    "description": "SAP Young Thinkers provides students knowledge, skills, methodology and technology to inspire a lifetime love of learning and the ability to impact the world."
+  },
   "contact": {
     "title": "Connect with SAP",
     "description": "Whether you’re considering SAP or just want more information, fill out the form and we’ll connect you with the right team."
@@ -3968,6 +4712,10 @@
     "description": "Γνωρίστε το κορυφαίο στην αγορά λογισμικό και τεχνολογία SAP. Μετασχηματιστείτε σε μία έξυπνη επιχείρηση με τις καλύτερες λύσεις cloud, πλατφόρμας και βιωσιμότητας – ανεξάρτητα από το μέγεθος της εταιρείας σας."
   },
   "help": {
+    "title": "SAP Help Portal | SAP Online Help",
+    "description": "Find SAP product documentation, Learning Journeys, and more."
+  },
+  "help/docs": {
     "title": "SAP Help Portal | SAP Online Help",
     "description": "Find SAP product documentation, Learning Journeys, and more."
   },
@@ -9947,6 +10695,22 @@
     "title": "SAP Services and Support",
     "description": "Discover success plans and services that deliver the results your business needs to be future-ready."
   },
+  "support/en/alm": {
+    "title": "Application Lifecycle Management",
+    "description": "Application Lifecycle Management"
+  },
+  "support/en/my-support/knowledge-base": {
+    "title": "Knowledge Base",
+    "description": "The SAP Support Portal page covering the SAP Support Knowledge Base Search (found in SAP for Me), My SAP Notes & KBAs, Guided Answers, Note Assistant, Important SAP Notes & KBAs and the Side-Effects of SAP Notes."
+  },
+  "support/en/my-support/software-downloads": {
+    "title": "Software Downloads",
+    "description": "The SAP Support Portal page focused on the SAP Software Download Center is the central location to download your company’s SAP software. You can download the SAP products that are associated with your S-user ID. While every visitor can browse the list of software products without any special permissions, downloading files requires the Software Download authorization; to request it, contact a user administrator in your company."
+  },
+  "support/en/release-upgrade-maintenance/maintenance-information": {
+    "title": "Maintenance Information",
+    "description": "Customer Support main page covering the overall maintenance strategy information"
+  },
   "sweden": {
     "title": "Affärssystem | SAP CRM verktyg | SAP",
     "description": "Utforska marknadsledande mjukvara och teknik från SAP. Bli ett intelligent och hållbart företag med de bästa moln-, plattforms- och hållbarhetslösningarna – oavsett bransch eller storlek."
@@ -9987,6 +10751,10 @@
     "title": "CRM and Customer Experience | SAP Community",
     "description": "Ask questions and find answers about SAP CRM and Customer Experience software in the Q&A. Share knowledge and gain insights from community members and SAP in the Blog"
   },
+  "t5/developers/ct-p/developers": {
+    "title": "Developers | SAP Community",
+    "description": ""
+  },
   "t5/devtoberfest/eb-p/devtoberfest-events": {
     "title": "Devtoberfest Events | SAP Community",
     "description": "Find out what's happening, and when, in the Devtoberfest schedule – don't miss out!"
@@ -10003,7 +10771,15 @@
     "title": "Financial Management | SAP Community",
     "description": "Ask questions and find answers about SAP Financial Management in the Q&A. Share knowledge and gain insights from community members and SAP in the Blog Posts by Members"
   },
+  "t5/groups/ct-p/groups": {
+    "title": "Groups | SAP Community",
+    "description": "Join local and global SAP Community groups to engage on focused topics, find events, explore career and learning opportunities, and chat in the Coffee Corner."
+  },
   "t5/help/faqpage": {
+    "title": "Help - SAP Community",
+    "description": "Official SAP Community. Search questions and answers, read the latest blog posts and curated content, connect with experts, and improve your SAP skills."
+  },
+  "t5/help/faqpage/title/tkb": {
     "title": "Help - SAP Community",
     "description": "Official SAP Community. Search questions and answers, read the latest blog posts and curated content, connect with experts, and improve your SAP skills."
   },
@@ -10018,6 +10794,10 @@
   "t5/product-lifecycle-management/ct-p/plm": {
     "title": "Product Lifecycle Management | SAP Community",
     "description": "Ask questions and find answers about SAP solutions for product lifecycle management in the Q&A. Share knowledge and gain insights from community members and SAP in the"
+  },
+  "t5/products-and-technology/ct-p/products": {
+    "title": "Products and Technology| SAP Community",
+    "description": ""
   },
   "t5/questions-about-sap-websites/qa-p/website-questions": {
     "title": "Questions about SAP Websites | SAP Community",

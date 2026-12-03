@@ -15,18 +15,27 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/contact", destination: "/registration/contact", permanent: false },
-      { source: "/support", destination: "/services-support", permanent: false },
     ];
   },
   async rewrites() {
     return {
-      beforeFiles: [{ source: "/products", destination: "/mena/products" }],
+      beforeFiles: [
+        { source: "/products", destination: "/mena/products" },
+        // community.sap.com's stylesheets and captures reference media by
+        // site-relative paths. Those would otherwise resolve to the clone and
+        // 404, so serve them from the live community host like the original.
+        { source: "/t5/image/:path*", destination: "https://community.sap.com/t5/image/:path*" },
+        { source: "/skins/:path*", destination: "https://community.sap.com/skins/:path*" },
+        { source: "/html/:path*", destination: "https://community.sap.com/html/:path*" },
+        { source: "/plugins/:path*", destination: "https://community.sap.com/plugins/:path*" },
+      ],
       afterFiles: [],
       // Media that captured pages reference by site-relative path (SAP's
       // image server and DAM) is served from sap.com, as on the live site.
       fallback: [
         { source: "/is/image/:path*", destination: "https://www.sap.com/is/image/:path*" },
         { source: "/dam/:path*", destination: "https://www.sap.com/dam/:path*" },
+        { source: "/etc.clientlibs/:path*", destination: "https://www.sap.com/etc.clientlibs/:path*" },
         { source: "/content/dam/:path*", destination: "https://www.sap.com/content/dam/:path*" },
       ],
     };
@@ -42,3 +51,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+

@@ -64,12 +64,69 @@ export function localizeMenaLinks(html, pageKeys) {
 // body's own depth, and </main>, </body>, </html>. Other strays are ignored
 // by the browser anyway, and implicit closes (e.g. <p> before <div>) never
 // affect <div> depth, so counting <div>s alone is safe.
-const RAW_TEXT = /<(script|style|textarea|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi;
+const RAW_TEXT = new Set(["script", "style", "textarea"]);
+const TAG = /<(\/?)([a-zA-Z][\w:-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>/g;
 const STRUCTURE_TAG = /<!--[\s\S]*?-->|<(\/?)(div|main|body|html)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
 
+// Web components serialize nested shadow trees as <template> elements inside
+// other <template> elements. A non-greedy regex would mask only up to the first
+// inner </template> and then count the real page's <div>s as if they were
+// inside a template. Walk the tags instead, skipping raw-text contents, so a
+// whole (possibly nested) template block becomes one opaque placeholder.
+function maskRawBlocks(html) {
+  const blocks = [];
+  const parts = [];
+  let last = 0;
+  let templateDepth = 0;
+  let templateStart = -1;
+  TAG.lastIndex = 0;
+  let match;
+  while ((match = TAG.exec(html))) {
+    const closing = match[1] === "/";
+    const name = match[2].toLowerCase();
+    if (templateDepth > 0) {
+      if (!closing && RAW_TEXT.has(name)) {
+        const end = findClose(html, name, TAG.lastIndex);
+        if (end > 0) TAG.lastIndex = end;
+        continue;
+      }
+      if (name !== "template") continue;
+      templateDepth += closing ? -1 : 1;
+      if (templateDepth === 0) {
+        const end = TAG.lastIndex;
+        parts.push(html.slice(last, templateStart), `\u0000${blocks.push(html.slice(templateStart, end)) - 1}\u0000`);
+        last = end;
+      }
+      continue;
+    }
+    if (closing) continue;
+    if (name === "template") {
+      templateStart = match.index;
+      templateDepth = 1;
+      continue;
+    }
+    if (RAW_TEXT.has(name)) {
+      const end = findClose(html, name, TAG.lastIndex);
+      if (end > 0) {
+        parts.push(html.slice(last, match.index), `\u0000${blocks.push(html.slice(match.index, end)) - 1}\u0000`);
+        last = end;
+        TAG.lastIndex = end;
+      }
+    }
+  }
+  parts.push(html.slice(last));
+  return { masked: parts.join(""), blocks };
+}
+
+function findClose(html, name, from) {
+  const re = new RegExp(`</${name}\\s*>`, "gi");
+  re.lastIndex = from;
+  const match = re.exec(html);
+  return match ? match.index + match[0].length : -1;
+}
+
 export function balanceTags(html) {
-  const raw = [];
-  const masked = html.replace(RAW_TEXT, (block) => `\u0000${raw.push(block) - 1}\u0000`);
+  const { masked, blocks } = maskRawBlocks(html);
   let depth = 0;
   const balanced = masked.replace(STRUCTURE_TAG, (tag, closing, rawName) => {
     if (!rawName) return tag; // comment
@@ -83,7 +140,7 @@ export function balanceTags(html) {
     depth -= 1;
     return tag;
   });
-  return (balanced + "</div>".repeat(depth)).replace(/\u0000(\d+)\u0000/g, (_, i) => raw[Number(i)]);
+  return (balanced + "</div>".repeat(depth)).replace(/\u0000(\d+)\u0000/g, (_, i) => blocks[Number(i)]);
 }
 
 // SAP renders every image as an invisible placeholder (opacity 0, height from
