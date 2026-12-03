@@ -1,0 +1,15 @@
+              <svg
+                width="15"
+                height="15"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12 14H1V2.75H7V1.75H0V15H13V8H12V14Z"
+                  fill="#085CAF"
+                />
+                <path
+                  d="M9.00002 0V1H13.2929L5.39648 8.89647L6.10355 9.60353L14 1.70709V6H15V0H9.00002Z"
+                  fill="#085CAF"
+                />
+              </svg>

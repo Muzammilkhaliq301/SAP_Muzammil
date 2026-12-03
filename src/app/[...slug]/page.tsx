@@ -1,0 +1,105 @@
+import { existsSync } from "fs";
+import path from "path";
+import type { Metadata } from "next";
+import { notFound, redirect, RedirectType } from "next/navigation";
+import AnimatedHome from "@/components/AnimatedHome";
+import PageContent from "@/components/PageContent";
+import { getBestPage, getPageMeta, pageKeys, slugFromSegments } from "@/data/pages";
+import { regionFromPathname, stripRegionPrefix } from "@/data/regions";
+
+type Props = {
+  params: Promise<{ slug: string[] }>;
+};
+
+function nearestLearningPage(key: string): string {
+  const rest = key.slice("learning".length).replace(/^\//, "");
+  const base = path.join(process.cwd(), "public", "captured", "training", "pages", "learning");
+  const parts = rest.split("/").filter(Boolean);
+  while (parts.length) {
+    const page = path.join(base, ...parts) + ".html";
+    const index = path.join(base, ...parts, "index.html");
+    if (existsSync(page) || existsSync(index)) return "/learning/" + parts.join("/");
+    parts.pop();
+  }
+  return "/learning";
+}
+
+// Page bodies are read from disk on demand, so these routes intentionally
+// block instead of being validated as instant navigations.
+export const instant = false;
+
+export function generateStaticParams() {
+  return pageKeys
+    .filter((key) => key !== "index")
+    .map((key) => ({ slug: key.split("/") }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const key = slugFromSegments(slug);
+  // Untranslated country pages show the global page (see below).
+  const meta = getPageMeta(key) ?? getPageMeta(stripRegionPrefix(`/${key}`).slice(1));
+  if (!meta) return { title: "Not found | SAP" };
+  return {
+    title: meta.title,
+    description: meta.description,
+  };
+}
+
+export default async function SitePageRoute({ params }: Props) {
+  const { slug } = await params;
+  const key = slugFromSegments(slug);
+  // Captured learning pages are served by beforeFiles rewrites. A /learning
+  // path that still reaches here was not captured. Stay inside the local
+  // learning section, on the closest page that exists, and keep Back working.
+  if (key === "learning" || key.startsWith("learning/")) {
+    const next = nearestLearningPage(key);
+    if (next !== `/${key}`) redirect(next, RedirectType.push);
+  }
+  // Country sites share the one signed-in dashboard and account apps, as on
+  // sap.com (/mena/dashboard/... opens the dashboard).
+  const regionRest = regionFromPathname(`/${key}`) ? stripRegionPrefix(`/${key}`) : "";
+  if (/^\/(dashboard|profile|notifications|sap-for-me|shopping-cart)(\/|$)/.test(regionRest)) redirect(regionRest);
+  const page = await getBestPage(key);
+  if (!page) {
+    // A region-prefixed page without a localized capture falls back to the
+    // global capture, then to that region's homepage. This keeps the current
+    // page when switching regions instead of always landing on the homepage.
+    const region = regionFromPathname(`/${key}`);
+    if (region) {
+      const rest = stripRegionPrefix(`/${key}`);
+      if (rest !== "/") {
+        // Like sap.com, a page the country site hasn't translated is shown in
+        // English, but the visitor stays on that country site (its header,
+        // footer and language for everything around the page).
+        const globalKey = rest.slice(1);
+        const globalPage = await getBestPage(globalKey);
+        if (globalPage) {
+          return (
+            <div dir="ltr" lang="en">
+              <PageContent page={globalPage} slug={globalKey} />
+            </div>
+          );
+        }
+      }
+      if (key !== region.href.slice(1)) redirect(region.href);
+      notFound();
+    }
+    // Any other sap.com page that isn't part of the local clone: open the
+    // live page instead of a dead end (files like .js/.png stay 404s).
+    if (/^[\w][\w/.-]*$/.test(key) && !/\.[a-z0-9]{2,4}$/i.test(key)) {
+      redirect(`https://www.sap.com/${key}.html`);
+    }
+    notFound();
+  }
+  // Country home pages (/mena-ar, /germany, ...) share the global home's
+  // template, so they get the same tab, video and flyout behaviour.
+  if (page.body.includes('class="captured-body is-publish-true homepage')) {
+    return (
+      <AnimatedHome>
+        <PageContent page={page} slug={key} />
+      </AnimatedHome>
+    );
+  }
+  return <PageContent page={page} slug={key} />;
+}
