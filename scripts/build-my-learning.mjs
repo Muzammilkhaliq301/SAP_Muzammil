@@ -8,6 +8,7 @@ import path from 'node:path';
 
 const PAGES_DIR = path.resolve(process.cwd(), 'public/captured/training/pages');
 const SHELL_SOURCE = path.join(PAGES_DIR, 'learning/browse.html');
+const CATALOG = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'scripts/_catalog-data.json'), 'utf8'));
 
 const shell = fs.readFileSync(SHELL_SOURCE, 'utf8');
 const mainStart = shell.indexOf('<main');
@@ -95,7 +96,20 @@ const CSS = `
 .ml-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:20px;}
 .ml-official .ml-btn{border-color:#d5dadd;color:var(--ml-text);font-weight:600;}
 .ml-official .ml-btn-primary,.ml-official .ml-btn-primary:hover{background:var(--ml-blue);border-color:var(--ml-blue);color:#fff;}
-@media(max-width:900px){.ml-cols{grid-template-columns:1fr 1fr;}.ml-sidebar{display:none;}}
+.ml-course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.ml-course-card{border:1px solid #e5e5e5;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px;background:#fff;}
+.ml-course-card h4{margin:0;font-size:15px;line-height:1.35;flex:1;}
+.ml-course-card h4 a{color:var(--ml-text);text-decoration:none;}
+.ml-course-card h4 a:hover{color:var(--ml-blue);text-decoration:underline;}
+.ml-course-card .ml-course-kind{font-size:12px;color:var(--ml-muted);text-transform:uppercase;letter-spacing:.4px;}
+.ml-course-card .ml-btn{justify-content:center;}
+.ml-course-card .ml-btn.enrolled{background:#e5f3e8;border-color:#1e7b34;color:#1e7b34;pointer-events:none;}
+.ml-search{width:100%;max-width:420px;padding:10px 14px;border:1px solid #c6c6c6;border-radius:8px;font-size:14px;margin-bottom:20px;display:block;}
+.ml-cert-card{border:1px solid #e5e5e5;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px;background:#fff;}
+.ml-cert-card h4{margin:0;font-size:15px;line-height:1.35;flex:1;}
+.ml-cert-badge{display:inline-flex;align-items:center;gap:8px;background:#fff8e6;border:1px solid #f2c94c;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;color:#7a5b00;}
+.ml-sub-active{display:inline-flex;align-items:center;gap:8px;background:#e5f3e8;border:1px solid #1e7b34;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;color:#1e7b34;}
+@media(max-width:900px){.ml-cols{grid-template-columns:1fr 1fr;}.ml-sidebar{display:none;}.ml-course-grid{grid-template-columns:1fr;}}
 </style>`;
 
 const ICONS = {
@@ -117,6 +131,7 @@ function sidebar(active) {
   const items = [
     ['index', '/learning/my-learning', 'My Learning', ICONS.home],
     ['activity', '/learning/my-learning/activity', 'Activity', ICONS.activity],
+    ['courses', '/learning/my-learning/courses', 'Course Catalog', ICONS.practice],
     ['certifications', '/learning/my-learning/certifications', 'Certifications', ICONS.cert],
     ['practice-systems', '/learning/my-learning/practice-systems', 'Practice Systems', ICONS.practice],
     ['live-sessions', '/learning/my-learning/live-sessions', 'Live Sessions', ICONS.live],
@@ -424,6 +439,9 @@ const CERTS_JS = `
 window.ML_PAGE_INIT = function () {
   var list = document.getElementById('mlCertList');
   var sub = document.getElementById('mlSubStatus');
+  var catalogEl = document.getElementById('mlCertCatalog');
+  var CERT_CATALOG = ${JSON.stringify(CATALOG.certifications)};
+  var enrollments = {};
   function subscription() {
     try { return JSON.parse(localStorage.getItem('sap-lh-subscription') || 'null'); } catch (e) { return null; }
   }
@@ -444,7 +462,14 @@ window.ML_PAGE_INIT = function () {
       '<div class="ml-modal-actions"><button class="ml-btn" type="button" id="mlPayCancel">Cancel</button><button class="ml-btn ml-btn-primary" type="button" id="mlPayStop">Pay ' + amount + '</button></div></div>';
     overlay.classList.add('open');
     document.getElementById('mlPayCancel').onclick = function () { overlay.classList.remove('open'); };
-    document.getElementById('mlPayStop').onclick = function () {};
+    document.getElementById('mlPayStop').onclick = function () {
+      var card = overlay.querySelector('input[placeholder*="••••"]');
+      if (card && card.value.replace(/\D/g, '').length < 12) { alert('Please enter a card number (any 12+ digits work in this local demo).'); return; }
+      try { localStorage.setItem('sap-lh-subscription', JSON.stringify({ plan: plan, since: new Date().toISOString() })); } catch (e) {}
+      overlay.classList.remove('open');
+      paintSub();
+      load();
+    };
   }
   function paintSub() {
     var s = subscription();
@@ -463,6 +488,12 @@ window.ML_PAGE_INIT = function () {
   async function load() {
     paintSub();
     try {
+      var learnings = await ML.call('/me/learnings');
+      enrollments = {};
+      learnings.forEach(function (it) { if (it.kind === 'journey') enrollments[it.title] = it; });
+    } catch (e) { enrollments = {}; }
+    renderCatalog();
+    try {
       var items = (await ML.call('/me/saved')).filter(function (it) { return (it.url || '').indexOf('/certifications/') >= 0; });
       if (!items.length) {
         list.innerHTML = '<li><span class="ml-empty">No certificates yet. Open a certification and subscribe to take the assessment.</span></li>';
@@ -478,17 +509,97 @@ window.ML_PAGE_INIT = function () {
       list.innerHTML = '<li><span class="ml-empty">Could not load certifications: ' + ML.esc(e.message) + '</span></li>';
     }
   }
+  function renderCatalog() {
+    if (!catalogEl) return;
+    var s = subscription();
+    if (!s) {
+      catalogEl.innerHTML = '<p class="ml-empty">A SAP Learning Hub subscription is required to enroll in certification exams and earn certificates. <button class="ml-btn ml-btn-primary" id="mlSubscribe2" type="button" style="margin-left:8px">Subscribe to get certificate</button></p>';
+      return;
+    }
+    catalogEl.innerHTML = '<div class="ml-course-grid">' + CERT_CATALOG.map(function (c) {
+      var en = enrollments[c.title];
+      var done = en && en.status === 'completed';
+      var action;
+      if (done) {
+        action = '<span class="ml-cert-badge">&#127891; Certificate earned</span>';
+      } else if (en) {
+        action = '<div class="ml-progress"><span style="width:65%"></span></div>' +
+          '<button class="ml-btn ml-btn-primary" data-cert-pass="' + en.id + '" type="button">Pass exam &amp; get certificate</button>';
+      } else {
+        action = '<button class="ml-btn ml-btn-primary" data-cert-enroll="' + ML.esc(c.title) + '" type="button">Enroll for certification</button>';
+      }
+      return '<div class="ml-cert-card"><span class="ml-course-kind">Certification</span><h4><a href="' + ML.esc(c.url) + '">' + ML.esc(c.title) + '</a></h4>' + action + '</div>';
+    }).join('') + '</div>';
+  }
   document.body.addEventListener('click', async function (e) {
-    if (e.target.id === 'mlSubscribe') { paymentPopup('SAP Learning Hub'); return; }
+    if (e.target.id === 'mlSubscribe' || e.target.id === 'mlSubscribe2') { paymentPopup('SAP Learning Hub'); return; }
     if (e.target.id === 'mlUnsub') {
       localStorage.removeItem('sap-lh-subscription');
       paintSub();
+      renderCatalog();
+      return;
+    }
+    var ce = e.target.getAttribute && e.target.getAttribute('data-cert-enroll');
+    if (ce) {
+      e.target.disabled = true;
+      try { await ML.call('/me/learnings', { method: 'POST', body: { title: ce, kind: 'journey' } }); await load(); }
+      catch (err) { alert(err.message); e.target.disabled = false; }
+      return;
+    }
+    var cp = e.target.getAttribute && e.target.getAttribute('data-cert-pass');
+    if (cp) {
+      e.target.disabled = true;
+      try { await ML.call('/me/learnings/' + cp, { method: 'PATCH' }); await load(); }
+      catch (err) { alert(err.message); e.target.disabled = false; }
       return;
     }
     var d = e.target.getAttribute && e.target.getAttribute('data-delete');
     if (!d) return;
     try { await ML.call('/me/saved/' + d, { method: 'DELETE' }); load(); } catch (err) { alert(err.message); }
   });
+  load();
+};
+</script>`;
+
+const COURSES_JS = `
+<script>
+window.ML_PAGE_INIT = function () {
+  var COURSES = ${JSON.stringify(CATALOG.courses)};
+  var grid = document.getElementById('mlCourseGrid');
+  var search = document.getElementById('mlCourseSearch');
+  var enrolled = {};
+  function render(filter) {
+    var f = (filter || '').toLowerCase();
+    var items = COURSES.filter(function (c) { return !f || c.title.toLowerCase().indexOf(f) >= 0; });
+    if (!items.length) { grid.innerHTML = '<p class="ml-empty">No courses match your search.</p>'; return; }
+    grid.innerHTML = items.map(function (c) {
+      var en = enrolled[c.title];
+      var kind = c.url.indexOf('/course/') === 0 ? 'Instructor-led' : 'Online course';
+      return '<div class="ml-course-card"><span class="ml-course-kind">' + kind + '</span>' +
+        '<h4><a href="' + ML.esc(c.url) + '">' + ML.esc(c.title) + '</a></h4>' +
+        (en
+          ? '<button class="ml-btn enrolled" type="button">&#10003; Enrolled</button>'
+          : '<button class="ml-btn ml-btn-primary" data-enroll="' + ML.esc(c.title) + '" type="button">Enroll</button>') +
+        '</div>';
+    }).join('');
+  }
+  async function load() {
+    try {
+      var items = await ML.call('/me/learnings');
+      enrolled = {};
+      items.forEach(function (it) { if (it.kind === 'course') enrolled[it.title] = it.id; });
+    } catch (e) { enrolled = {}; }
+    render(search.value);
+  }
+  grid.addEventListener('click', async function (e) {
+    var t = e.target.getAttribute && e.target.getAttribute('data-enroll');
+    if (!t) return;
+    e.target.disabled = true;
+    e.target.textContent = 'Enrolling…';
+    try { await ML.call('/me/learnings', { method: 'POST', body: { title: t, kind: 'course' } }); await load(); }
+    catch (err) { alert(err.message); e.target.disabled = false; e.target.textContent = 'Enroll'; }
+  });
+  search.addEventListener('input', function () { render(search.value); });
   load();
 };
 </script>`;
@@ -630,6 +741,20 @@ ${learnColumn(ICONS.industry, '#eef7e6', 'By industry', [
 </div>`,
   },
   {
+    file: 'learning/my-learning/courses.html',
+    title: 'Course Catalog | My Learning | SAP Learning',
+    active: 'courses',
+    js: COURSES_JS,
+    content: `${banner()}
+<div class="ml-body">
+<div class="ml-card">
+<h2>Course catalog <a class="ml-browse-all" href="/learning/courses">Browse all on SAP Learning</a></h2>
+<input class="ml-search" id="mlCourseSearch" type="search" placeholder="Search courses by title…">
+<div class="ml-course-grid" id="mlCourseGrid"><p class="ml-empty">Loading…</p></div>
+</div>
+</div>`,
+  },
+  {
     file: 'learning/my-learning/certifications.html',
     title: 'Certifications | My Learning | SAP Learning',
     active: 'certifications',
@@ -637,6 +762,10 @@ ${learnColumn(ICONS.industry, '#eef7e6', 'By industry', [
     content: `${banner()}
 <div class="ml-body">
 <div class="ml-card" id="mlSubStatus"><p class="ml-empty">Loading subscription…</p></div>
+<div class="ml-card">
+<h2>Certification catalog</h2>
+<div id="mlCertCatalog"><p class="ml-empty">Loading…</p></div>
+</div>
 <div class="ml-card">
 <h2>Your certifications <a class="ml-browse-all" href="/learning/certifications">Browse certifications</a></h2>
 <ul class="ml-list" id="mlCertList"><li><span class="ml-empty">Loading…</span></li></ul>

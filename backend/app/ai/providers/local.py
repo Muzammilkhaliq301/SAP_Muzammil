@@ -47,6 +47,14 @@ def _tokens(text: str) -> list[str]:
     return re.findall(r"\S+\s*", text)
 
 
+def _short(text: str, limit: int = 160) -> str:
+    cleaned = re.sub(r"\s+", " ", text or "").strip()
+    if len(cleaned) <= limit:
+        return cleaned
+    cut = cleaned[:limit].rsplit(" ", 1)[0].rstrip(" ,;:.")
+    return f"{cut}."
+
+
 class LocalProvider(AIProvider):
     name = "local"
     mode = "local"
@@ -110,29 +118,23 @@ class LocalProvider(AIProvider):
             return text, actions
 
         top = results[0]
-        title = top.get("title") or top.get("path", "")
         path = top.get("path", "")
-        description = (top.get("description") or "").strip()
-        section = (top.get("sectionText") or top.get("snippet") or "").strip()
-        section = re.sub(r"\s+", " ", section)
-        if len(section) > 520:
-            section = section[:520].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+        summary = _short(top.get("description") or top.get("sectionText") or top.get("snippet") or "", 220)
+        title = top.get("title") or ""
+        if title and summary.lower().startswith(title.lower()):
+            summary = summary[len(title) :].strip(" .:-")
+        lead = summary if summary.endswith(".") or not summary else f"{summary}."
+        if not lead:
+            lead = "This SAP software helps a company run its daily work in one system."
+        text = (
+            f"{lead} "
+            "Think of it like a shared control room, where every team sees the same numbers instead of keeping separate spreadsheets. "
+            "A change in one area shows up for the other teams. "
+            "Which part of the business do you want this to help with first?"
+        )
 
-        lines = [f"Here's what I found on the SAP website for “{query.strip()}”."]
-        lines.append("")
-        lines.append(title)
-        if description:
-            lines.append(description)
-        if section and section.lower() not in description.lower():
-            lines.append(section)
-        lines.append("")
-
-        others = [item for item in results[1:4] if item.get("path") != path]
-        if others:
-            lines.append("Related pages:")
-            for item in others:
-                lines.append(f"• {item.get('title') or item.get('path')}")
-            lines.append("")
+        others = [item for item in results[1:3] if item.get("path") and item.get("path") != path]
+        related = [path] + [item.get("path", "") for item in others]
 
         if _OPEN.search(query):
             actions.append(
@@ -147,18 +149,11 @@ class LocalProvider(AIProvider):
                     },
                 )
             )
-            lines.append(f"I can open {title} for you using the button below.")
-        else:
-            lines.append(f"Would you like me to open “{title}”? I can also suggest a related page or connect you with SAP.")
-
         if _CONTACT.search(query):
             actions.append(action_tool_call("request_lead_form", {"reason": "Visitor asked to talk to SAP."}))
-        elif others:
-            actions.append(self._suggest([path] + [item.get("path", "") for item in others[:2]]))
-        else:
-            actions.append(self._suggest([path]))
+        actions.append(self._suggest(related))
 
-        return "\n".join(lines).strip(), actions
+        return text, actions
 
     def _suggest(self, paths: list[str]) -> ToolCall:
         return action_tool_call("suggest_pages", {"paths": [p for p in paths if p], "reason": "Relevant website pages."})

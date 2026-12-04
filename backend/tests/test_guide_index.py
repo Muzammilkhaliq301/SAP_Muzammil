@@ -106,6 +106,50 @@ def test_section_picker_slug_fallback_when_no_anchor():
     assert res[0]["anchor"] == "why-sap-business-technology-platform"
 
 
+def test_why_need_sap_ranks_value_pages_not_incidental_need():
+    docs = [
+        _doc("support", "SAP Services and Support", body="customers need support tickets"),
+        _doc("about/what-is-sap", "What is SAP?", body="SAP software helps companies run their business"),
+        _doc("products", "SAP Products", body="portfolio of business applications"),
+        _doc("about/customer-stories", "Customer stories", body="companies use SAP to grow"),
+        _doc("asset/rio", "Rio Tinto", body="materials the world needs with SAP"),
+    ]
+    idx = GuideIndex.from_docs(docs)
+    res = idx.search("why i need sap", limit=6)
+    assert [item["path"] for item in res] == [
+        "/about/what-is-sap",
+        "/products",
+        "/about/customer-stories",
+    ]
+
+
+def test_show_me_s4hana_ranks_that_product_first():
+    docs = [
+        _doc("products/erp", "Enterprise Resource Planning", body="erp software for companies", kind="product"),
+        _doc("products/erp/s4hana", "SAP S/4HANA", body="cloud erp for fast-growth companies", kind="product"),
+        _doc(
+            "community/topics/sap-for-me",
+            "SAP for Me",
+            body="s4hana s4hana s4hana s4hana community posts",
+            kind="community",
+        ),
+    ]
+    idx = GuideIndex.from_docs(docs)
+    res = idx.search("Show me SAP S/4HANA", limit=5)
+    assert res[0]["path"] == "/products/erp/s4hana"
+
+
+def test_what_is_sap_ranks_definition_first():
+    docs = [
+        _doc("mena-ar/about/what-is-sap", "Arabic SAP", body="sap sap sap sap meaning"),
+        _doc("products/technology-platform", "Business Technology Platform", body="sap platform sap"),
+        _doc("about/what-is-sap", "What is SAP?", body="SAP is enterprise software for business"),
+    ]
+    idx = GuideIndex.from_docs(docs)
+    res = idx.search("What is SAP?", limit=5)
+    assert res[0]["path"] == "/about/what-is-sap"
+
+
 def test_empty_and_unknown_query_returns_nothing():
     idx = GuideIndex.from_docs([_doc("products/erp", "ERP", body="erp")])
     assert idx.search("", limit=5) == []

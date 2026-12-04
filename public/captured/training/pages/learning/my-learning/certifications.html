@@ -1741,6 +1741,7 @@ svg { width: 100%; height: 100%; }
 <aside class="ml-sidebar">
 <nav><a class="ml-nav-item" href="/learning/my-learning"><svg viewBox="0 0 16 16"><path d="M8 1 1 7h2v7h4v-4h2v4h4V7h2z"/></svg><span>My Learning</span></a>
 <a class="ml-nav-item" href="/learning/my-learning/activity"><svg viewBox="0 0 16 16"><path d="M2 2h12v2H2zm0 5h12v2H2zm0 5h8v2H2z"/></svg><span>Activity</span></a>
+<a class="ml-nav-item" href="/learning/my-learning/courses"><svg viewBox="0 0 16 16"><path d="M1 2h14v9H9v2h3v2H4v-2h3v-2H1zm2 2v5h10V4z"/></svg><span>Course Catalog</span></a>
 <a class="ml-nav-item active" href="/learning/my-learning/certifications"><svg viewBox="0 0 16 16"><path d="M8 1a4 4 0 0 1 2.2 7.3l1.3 5.2-3.5-2-3.5 2 1.3-5.2A4 4 0 0 1 8 1zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg><span>Certifications</span></a>
 <a class="ml-nav-item" href="/learning/my-learning/practice-systems"><svg viewBox="0 0 16 16"><path d="M1 2h14v9H9v2h3v2H4v-2h3v-2H1zm2 2v5h10V4z"/></svg><span>Practice Systems</span></a>
 <a class="ml-nav-item" href="/learning/my-learning/live-sessions"><svg viewBox="0 0 16 16"><path d="M2 3h12v8H2zm4 10h4v2H6zM4 5v4l4-2z"/></svg><span>Live Sessions</span></a>
@@ -1756,6 +1757,10 @@ svg { width: 100%; height: 100%; }
 </div>
 <div class="ml-body">
 <div class="ml-card" id="mlSubStatus"><p class="ml-empty">Loading subscription…</p></div>
+<div class="ml-card">
+<h2>Certification catalog</h2>
+<div id="mlCertCatalog"><p class="ml-empty">Loading…</p></div>
+</div>
 <div class="ml-card">
 <h2>Your certifications <a class="ml-browse-all" href="/learning/certifications">Browse certifications</a></h2>
 <ul class="ml-list" id="mlCertList"><li><span class="ml-empty">Loading…</span></li></ul>
@@ -1845,7 +1850,20 @@ svg { width: 100%; height: 100%; }
 .ml-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:20px;}
 .ml-official .ml-btn{border-color:#d5dadd;color:var(--ml-text);font-weight:600;}
 .ml-official .ml-btn-primary,.ml-official .ml-btn-primary:hover{background:var(--ml-blue);border-color:var(--ml-blue);color:#fff;}
-@media(max-width:900px){.ml-cols{grid-template-columns:1fr 1fr;}.ml-sidebar{display:none;}}
+.ml-course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.ml-course-card{border:1px solid #e5e5e5;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px;background:#fff;}
+.ml-course-card h4{margin:0;font-size:15px;line-height:1.35;flex:1;}
+.ml-course-card h4 a{color:var(--ml-text);text-decoration:none;}
+.ml-course-card h4 a:hover{color:var(--ml-blue);text-decoration:underline;}
+.ml-course-card .ml-course-kind{font-size:12px;color:var(--ml-muted);text-transform:uppercase;letter-spacing:.4px;}
+.ml-course-card .ml-btn{justify-content:center;}
+.ml-course-card .ml-btn.enrolled{background:#e5f3e8;border-color:#1e7b34;color:#1e7b34;pointer-events:none;}
+.ml-search{width:100%;max-width:420px;padding:10px 14px;border:1px solid #c6c6c6;border-radius:8px;font-size:14px;margin-bottom:20px;display:block;}
+.ml-cert-card{border:1px solid #e5e5e5;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px;background:#fff;}
+.ml-cert-card h4{margin:0;font-size:15px;line-height:1.35;flex:1;}
+.ml-cert-badge{display:inline-flex;align-items:center;gap:8px;background:#fff8e6;border:1px solid #f2c94c;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;color:#7a5b00;}
+.ml-sub-active{display:inline-flex;align-items:center;gap:8px;background:#e5f3e8;border:1px solid #1e7b34;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600;color:#1e7b34;}
+@media(max-width:900px){.ml-cols{grid-template-columns:1fr 1fr;}.ml-sidebar{display:none;}.ml-course-grid{grid-template-columns:1fr;}}
 </style>
 
 <script>
@@ -1868,7 +1886,7 @@ svg { width: 100%; height: 100%; }
     } catch (e) {}
   }
   function loginRedirect() {
-    location.href = '/login?next=' + encodeURIComponent(location.pathname);
+    /* local clone: no /login bounce on missing session */
   }
   async function refresh(s) {
     try {
@@ -1919,7 +1937,12 @@ svg { width: 100%; height: 100%; }
   window.ML = { call: call, esc: esc, readSession: readSession, loginRedirect: loginRedirect };
 
   document.addEventListener('DOMContentLoaded', async function () {
-    if (!readSession()) { showSignedOut(); return; }
+    if (!readSession()) {
+      var initPublic = window.ML_PAGE_INIT;
+      if (false && typeof initPublic === 'function') initPublic();
+      else showSignedOut();
+      return;
+    }
     try {
       var profile = await call('/profile');
       var name = profile.first_name || (profile.display_name || '').split(' ')[0] || profile.email.split('@')[0];
@@ -1935,6 +1958,9 @@ svg { width: 100%; height: 100%; }
 window.ML_PAGE_INIT = function () {
   var list = document.getElementById('mlCertList');
   var sub = document.getElementById('mlSubStatus');
+  var catalogEl = document.getElementById('mlCertCatalog');
+  var CERT_CATALOG = [{"url":"/learning/certifications/sap-certified-associate-sap-ibp-for-supply-chain","title":"SAP Certified - SAP Integrated Business Planning"},{"url":"/learning/certifications/sap-certified-specialist-sap-s-4hana-cloud-private-edition-implementation-with-sap-activate","title":"SAP Certified - Implementation Consultant - SAP S/4HANA Cloud Private Edition"},{"url":"/learning/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting","title":"SAP Certified - SAP S/4HANA Cloud Private Edition, Financial Accounting"},{"url":"/learning/certifications/sap-certified-associate-sap-s-4hana-sourcing-and-procurement","title":"SAP Certified - SAP S/4HANA Cloud Private Edition, Sourcing and Procurement"},{"url":"/learning/certifications/sap-certified-associate-extended-warehouse-management-in-sap-s-4hana","title":"SAP Certified - SAP S/4HANA Cloud Private Edition, Extended Warehouse Management"},{"url":"/learning/certifications/sap-certified-associate-implementation-consultant-sap-s-4hana-cloud-public-edition-sales-1","title":"SAP Certified - Implementation Consultant - SAP S/4HANA Cloud Public Edition, Sales"},{"url":"/learning/certifications/sap-certified-associate-implementation-consultant-sap-s-4hana-cloud-public-edition-financial-accounting-1","title":"SAP Certified - Implementation Consultant - SAP S/4HANA Cloud Public Edition, Financial Accounting"},{"url":"/learning/certifications/sap-certified-associate-reporting-modelling-and-data-acquisition-with-sap-bw-4hana","title":"SAP Certified - Data Engineer - SAP BW/4HANA"},{"url":"/learning/certifications/sap-certified-associate-sap-billing-and-revenue-innovation-mgmt-subscription-order-management","title":"SAP Certified - SAP Billing and Revenue Innovation Mgmt. - Subscription Order Management"},{"url":"/learning/certifications/sap-certified-associate-sap-fieldglass-services-procurement","title":"SAP Certified - Administrator - SAP Fieldglass Services Procurement"},{"url":"/learning/certifications/sap-certified-associate-business-user-sap-commerce-cloud","title":"SAP Certified - Business User - SAP Commerce Cloud"},{"url":"/learning/certifications/sap-certified-joule-studio-developer","title":"SAP Certified - Joule Studio Developer"},{"url":"/learning/certifications/sap-certified-associate-implementation-consultant-sap-sales-cloud-version-2","title":"SAP Certified - Implementation Consultant - SAP Sales Cloud Version 2"},{"url":"/learning/certifications/sap-certified-associate-developer-sap-customer-data-cloud","title":"SAP Certified - Implementation Consultant - SAP Customer Data Cloud"},{"url":"/learning/certifications/sap-certified-associate-implementation-consultant-sap-service-cloud-version-2","title":"SAP Certified - Implementation Consultant - SAP Service Cloud Version 2"}];
+  var enrollments = {};
   function subscription() {
     try { return JSON.parse(localStorage.getItem('sap-lh-subscription') || 'null'); } catch (e) { return null; }
   }
@@ -1955,7 +1981,14 @@ window.ML_PAGE_INIT = function () {
       '<div class="ml-modal-actions"><button class="ml-btn" type="button" id="mlPayCancel">Cancel</button><button class="ml-btn ml-btn-primary" type="button" id="mlPayStop">Pay ' + amount + '</button></div></div>';
     overlay.classList.add('open');
     document.getElementById('mlPayCancel').onclick = function () { overlay.classList.remove('open'); };
-    document.getElementById('mlPayStop').onclick = function () {};
+    document.getElementById('mlPayStop').onclick = function () {
+      var card = overlay.querySelector('input[placeholder*="••••"]');
+      if (card && card.value.replace(/D/g, '').length < 12) { alert('Please enter a card number (any 12+ digits work in this local demo).'); return; }
+      try { localStorage.setItem('sap-lh-subscription', JSON.stringify({ plan: plan, since: new Date().toISOString() })); } catch (e) {}
+      overlay.classList.remove('open');
+      paintSub();
+      load();
+    };
   }
   function paintSub() {
     var s = subscription();
@@ -1974,6 +2007,12 @@ window.ML_PAGE_INIT = function () {
   async function load() {
     paintSub();
     try {
+      var learnings = await ML.call('/me/learnings');
+      enrollments = {};
+      learnings.forEach(function (it) { if (it.kind === 'journey') enrollments[it.title] = it; });
+    } catch (e) { enrollments = {}; }
+    renderCatalog();
+    try {
       var items = (await ML.call('/me/saved')).filter(function (it) { return (it.url || '').indexOf('/certifications/') >= 0; });
       if (!items.length) {
         list.innerHTML = '<li><span class="ml-empty">No certificates yet. Open a certification and subscribe to take the assessment.</span></li>';
@@ -1989,11 +2028,48 @@ window.ML_PAGE_INIT = function () {
       list.innerHTML = '<li><span class="ml-empty">Could not load certifications: ' + ML.esc(e.message) + '</span></li>';
     }
   }
+  function renderCatalog() {
+    if (!catalogEl) return;
+    var s = subscription();
+    if (!s) {
+      catalogEl.innerHTML = '<p class="ml-empty">A SAP Learning Hub subscription is required to enroll in certification exams and earn certificates. <button class="ml-btn ml-btn-primary" id="mlSubscribe2" type="button" style="margin-left:8px">Subscribe to get certificate</button></p>';
+      return;
+    }
+    catalogEl.innerHTML = '<div class="ml-course-grid">' + CERT_CATALOG.map(function (c) {
+      var en = enrollments[c.title];
+      var done = en && en.status === 'completed';
+      var action;
+      if (done) {
+        action = '<span class="ml-cert-badge">&#127891; Certificate earned</span>';
+      } else if (en) {
+        action = '<div class="ml-progress"><span style="width:65%"></span></div>' +
+          '<button class="ml-btn ml-btn-primary" data-cert-pass="' + en.id + '" type="button">Pass exam &amp; get certificate</button>';
+      } else {
+        action = '<button class="ml-btn ml-btn-primary" data-cert-enroll="' + ML.esc(c.title) + '" type="button">Enroll for certification</button>';
+      }
+      return '<div class="ml-cert-card"><span class="ml-course-kind">Certification</span><h4><a href="' + ML.esc(c.url) + '">' + ML.esc(c.title) + '</a></h4>' + action + '</div>';
+    }).join('') + '</div>';
+  }
   document.body.addEventListener('click', async function (e) {
-    if (e.target.id === 'mlSubscribe') { paymentPopup('SAP Learning Hub'); return; }
+    if (e.target.id === 'mlSubscribe' || e.target.id === 'mlSubscribe2') { paymentPopup('SAP Learning Hub'); return; }
     if (e.target.id === 'mlUnsub') {
       localStorage.removeItem('sap-lh-subscription');
       paintSub();
+      renderCatalog();
+      return;
+    }
+    var ce = e.target.getAttribute && e.target.getAttribute('data-cert-enroll');
+    if (ce) {
+      e.target.disabled = true;
+      try { await ML.call('/me/learnings', { method: 'POST', body: { title: ce, kind: 'journey' } }); await load(); }
+      catch (err) { alert(err.message); e.target.disabled = false; }
+      return;
+    }
+    var cp = e.target.getAttribute && e.target.getAttribute('data-cert-pass');
+    if (cp) {
+      e.target.disabled = true;
+      try { await ML.call('/me/learnings/' + cp, { method: 'PATCH' }); await load(); }
+      catch (err) { alert(err.message); e.target.disabled = false; }
       return;
     }
     var d = e.target.getAttribute && e.target.getAttribute('data-delete');

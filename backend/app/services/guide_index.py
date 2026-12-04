@@ -166,7 +166,8 @@ SYNONYMS: dict[str, list[str]] = {
 # Curated product hints: alias substrings/tokens -> canonical local page.
 # Boost applied on top of BM25. No LLM needed. Aliases include Roman Urdu.
 PRODUCT_HINTS: list[tuple[list[str], str]] = [
-    (["erp", "s4hana", "s/4hana", "cloud erp", "business resource planning", "sap business one"], "/products/erp"),
+    (["s4hana", "s/4hana", "s4 hana"], "/products/erp/s4hana"),
+    (["erp", "cloud erp", "business resource planning"], "/products/erp"),
     (["hcm", "human capital", "hr", "human resources", "employee", "payroll", "recruiting", "talent",
       "successfactors", "naukri", "job", "staff", "attendance", "leave"], "/products/hcm"),
     (["financial management", "fico", "accounting", "accounts payable", "accounts receivable",
@@ -194,6 +195,27 @@ PRODUCT_HINTS: list[tuple[list[str], str]] = [
 ]
 
 HINT_BOOST = 6.0
+
+# "why do I need SAP" has no product term. BM25 then matches any page that
+# says "need", which is usually a customer story, not an answer. These pages
+# explain the value of SAP and are pinned for that intent.
+_WHY_INTENT = re.compile(
+    r"\b(why|need|needed|benefit|benefits|value|advantage|advantages|reason|reasons|worth)\b",
+    re.I,
+)
+_WHY_PATHS = ("/about/what-is-sap", "/products", "/about/customer-stories")
+_SAP_DEFINITION = re.compile(
+    r"\b(what is sap|what'?s sap|define sap|definition of sap|sap meaning|who is sap|what does sap mean|what does sap stand for)\b",
+    re.I,
+)
+_OPEN_REQUEST = re.compile(
+    r"\b(open|go to|goto|show me|take me|navigate|le chalo|kholo|dikhao)\b",
+    re.I,
+)
+_GENERIC_TERMS = {
+    "sap", "need", "needed", "want", "use", "using", "get", "help", "software",
+    "company", "business", "why", "benefit", "value", "reason", "worth",
+}
 
 # ---------------------------------------------------------------------------
 # tokenization
@@ -401,23 +423,42 @@ class GuideIndex:
     def _product_boosts(self, query: str, qterms: list[str]) -> list[tuple[str, float]]:
         q = query.lower()
         qset = set(qterms)
-        boosts: list[tuple[str, float]] = []
+        best: dict[str, int] = {}
         normalized_query = re.sub(r"[^a-z0-9]+", " ", q).strip()
         if (
             "sap learning class" in normalized_query
             or "learning class" in normalized_query
             or ("in person" in normalized_query and "virtual" in normalized_query and "class" in normalized_query)
         ):
-            boosts.append(("/content/sap-learning-class-in-person-virtual", HINT_BOOST))
+            best["/content/sap-learning-class-in-person-virtual"] = 80
         for aliases, path in PRODUCT_HINTS:
-            hit = any(
-                (alias in qset) or (alias in q)
-                for alias in aliases
-            )
-            if hit:
-                if path not in {item[0] for item in boosts}:
-                    boosts.append((path, HINT_BOOST))
-        return boosts
+            matched = 0
+            for alias in aliases:
+                if alias in qset or alias in q:
+                    matched = max(matched, len(alias))
+            if matched:
+                best[path] = max(best.get(path, 0), matched)
+        # Longest alias wins, so "S/4HANA" leads the generic ERP page.
+        ordered = sorted(best.items(), key=lambda item: item[1], reverse=True)
+        return [(path, HINT_BOOST) for path, _specificity in ordered]
+
+    def _definition_paths(self, query: str) -> list[str]:
+        if not _SAP_DEFINITION.search(query or ""):
+            return []
+        path = "/about/what-is-sap"
+        return [path] if self.get_by_path(path) else []
+
+    def focus_paths(self, query: str) -> list[str]:
+        """Pages that must lead retrieval for a product or definition question."""
+        _original, expanded = self.expand_query(query)
+        paths: list[str] = []
+        for path, _boost in self._product_boosts(query, expanded):
+            if self.get_by_path(path):
+                paths.append(path)
+        for path in self._definition_paths(query):
+            if path not in paths:
+                paths.append(path)
+        return paths
 
     def _section(self, doc: dict, qterms: list[str]) -> tuple[str | None, str | None]:
         headings = doc.get("headings", [])
@@ -437,6 +478,11 @@ class GuideIndex:
         text = best.get("text")
         anchor = best.get("anchor") or slugify(text or "")
         return anchor, text
+
+    def _intent_paths(self, query: str) -> list[str]:
+        if not _WHY_INTENT.search(query or ""):
+            return []
+        return [path for path in _WHY_PATHS if self.get_by_path(path)]
 
     def search(self, query: str, limit: int = 8, kind: str | None = None) -> list[dict]:
         query = (query or "").strip()
@@ -467,13 +513,34 @@ class GuideIndex:
                 if doc is not None and (not kind or doc.get("kind") == kind):
                     scored.append((boost * 0.5, doc))
 
+        intent_paths = self._intent_paths(query)
+        definition_paths = [path for path in self._definition_paths(query) if path not in hinted_paths]
+        for path in definition_paths + intent_paths:
+            if not any(doc.get("path") == path for _, doc in scored):
+                doc = self.get_by_path(path)
+                if doc is not None and (not kind or doc.get("kind") == kind):
+                    scored.append((HINT_BOOST, doc))
+            else:
+                for i, (score, doc) in enumerate(scored):
+                    if doc.get("path") == path:
+                        scored[i] = (score + HINT_BOOST, doc)
+
+        # A why/need question with no product term should not keep the noisy
+        # BM25 tail ("the world needs", "employees need", and so on).
+        content_terms = [term for term in original if term not in _GENERIC_TERMS]
+        if intent_paths and not content_terms:
+            scored = [item for item in scored if item[1].get("path") in intent_paths]
+
         # BM25 first, then pin canonical hinted product pages to the front
         # (stable), preserving BM25 order within each group.
         scored.sort(key=lambda x: x[0], reverse=True)
-        if hinted_paths:
-            pinned = [item for item in scored if item[1].get("path") in hinted_paths]
-            rest = [item for item in scored if item[1].get("path") not in hinted_paths]
-            pinned.sort(key=lambda x: hinted_paths.index(x[1].get("path", "")))
+        pin_order = hinted_paths + definition_paths + [
+            path for path in intent_paths if path not in hinted_paths and path not in definition_paths
+        ]
+        if pin_order:
+            pinned = [item for item in scored if item[1].get("path") in pin_order]
+            rest = [item for item in scored if item[1].get("path") not in pin_order]
+            pinned.sort(key=lambda x: pin_order.index(x[1].get("path", "")))
             scored = pinned + rest
 
         known = self.known_paths()
@@ -495,6 +562,10 @@ class GuideIndex:
                 "snippet": _snippet(doc),
             })
         return results
+
+
+def is_open_request(query: str) -> bool:
+    return bool(_OPEN_REQUEST.search(query or ""))
 
 
 def _snippet(doc: dict, n: int = 220) -> str:

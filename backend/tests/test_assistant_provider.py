@@ -55,6 +55,15 @@ def test_openai_without_key_falls_back_to_local():
     assert isinstance(provider, LocalProvider)
 
 
+def test_openai_without_key_uses_configured_gemini():
+    from app.ai.factory import resolve_llm
+
+    choice = resolve_llm(
+        _settings(ai_provider="openai", ai_model="gpt-4o-mini", gemini_api_key="present")
+    )
+    assert choice == ("gemini", "gemini-2.5-flash")
+
+
 def test_no_fallback_reports_unavailable():
     clear_provider_cache()
     provider = get_provider(_settings(assistant_allow_local_fallback=False))

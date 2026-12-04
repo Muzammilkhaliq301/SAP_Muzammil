@@ -10,6 +10,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -17,10 +18,13 @@ import {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  assistantWebSocketUrl,
+  getAssistantSessionId,
   getAssistantStatus,
-  streamAssistantChat,
+  readAssistantThread,
   submitAssistantFeedback,
   submitAssistantLead,
+  writeAssistantThread,
   type AssistantAction,
   type AssistantCitation,
   type AssistantStatus,
@@ -269,7 +273,7 @@ export default function AssistantWidget() {
   const allowed = isAssistantAllowed(pathname);
   const allowedRef = useRef(allowed);
 
-  const [open, setOpen] = useState(false);
+  const [open, setOpenState] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -281,7 +285,12 @@ export default function AssistantWidget() {
   const [leadError, setLeadError] = useState("");
 
   const conversationIdRef = useRef<string | undefined>(undefined);
-  const abortRef = useRef<AbortController | null>(null);
+  const socketRef = useRef<WebSocket | null>(null);
+  const openRef = useRef(false);
+  const hydratedRef = useRef(false);
+  const pendingNavIds = useRef<Set<string>>(new Set());
+  const pendingChatRef = useRef<string | null>(null);
+  const [undoPath, setUndoPath] = useState<string | null>(null);
   const pendingNavRef = useRef<{ path: string; anchor?: string | null; highlight: boolean } | null>(
     null
   );
@@ -289,7 +298,186 @@ export default function AssistantWidget() {
   const logRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
+  const setOpen = useCallback((value: boolean) => {
+    openRef.current = value;
+    setOpenState(value);
+    const socket = socketRef.current;
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      socket.send(JSON.stringify({ type: "state", open: value }));
+    }
+  }, []);
+
+  const handleSocket = useCallback((data: Record<string, unknown>) => {
+    const type = data.type;
+    if (type === "snapshot") {
+      const serverMessages = Array.isArray(data.messages)
+        ? (data.messages as ChatMessage[]).map((item) => ({
+            ...item,
+            citations: item.citations || [],
+            actions: item.actions || [],
+          }))
+        : [];
+      if (data.restored) {
+        const nextOpen = Boolean(data.open) || openRef.current;
+        openRef.current = nextOpen;
+        setOpenState(nextOpen);
+        if (!data.open && nextOpen && socketRef.current?.readyState === WebSocket.OPEN) {
+          socketRef.current.send(JSON.stringify({ type: "state", open: true }));
+        }
+        if (serverMessages.length) setMessages(serverMessages);
+        if (typeof data.conversationId === "string") {
+          conversationIdRef.current = data.conversationId;
+        }
+        const waiting = Boolean(pendingChatRef.current);
+        setBusy(waiting || serverMessages.some((item) => item.streaming));
+      } else if (openRef.current && socketRef.current?.readyState === WebSocket.OPEN) {
+        socketRef.current.send(JSON.stringify({ type: "state", open: true }));
+      }
+      const pending = pendingChatRef.current;
+      if (pending && socketRef.current?.readyState === WebSocket.OPEN) {
+        pendingChatRef.current = null;
+        socketRef.current.send(pending);
+      }
+      return;
+    }
+    if (type === "meta" && typeof data.conversationId === "string") {
+      conversationIdRef.current = data.conversationId;
+      return;
+    }
+    if ((type === "user" || type === "assistant-start") && data.message && typeof data.message === "object") {
+      const message = data.message as ChatMessage;
+      setMessages((current) =>
+        current.some((item) => item.id === message.id)
+          ? current
+          : [...current, { ...message, citations: message.citations || [], actions: message.actions || [] }]
+      );
+      if (type === "assistant-start") setBusy(true);
+      return;
+    }
+    if (type === "token" && typeof data.id === "string") {
+      const id = data.id;
+      const text = String(data.text || "");
+      setMessages((current) =>
+        current.map((item) => (item.id === id ? { ...item, content: item.content + text } : item))
+      );
+      return;
+    }
+    if (type === "citation" && typeof data.id === "string" && data.citation) {
+      const id = data.id;
+      const citation = data.citation as AssistantCitation;
+      setMessages((current) =>
+        current.map((item) =>
+          item.id === id ? { ...item, citations: dedupeCitations(item.citations, citation) } : item
+        )
+      );
+      return;
+    }
+    if (type === "action" && typeof data.id === "string" && data.action) {
+      const id = data.id;
+      const action = data.action as AssistantAction;
+      if (action.type === "navigate" && action.path) {
+        pendingNavIds.current.add(action.id || action.path);
+      }
+      setMessages((current) =>
+        current.map((item) =>
+          item.id === id ? { ...item, actions: dedupeActions(item.actions, action) } : item
+        )
+      );
+      return;
+    }
+    if (type === "done" && data.message && typeof data.message === "object") {
+      const message = data.message as ChatMessage;
+      setMessages((current) =>
+        current.some((item) => item.id === message.id)
+          ? current.map((item) =>
+              item.id === message.id
+                ? { ...item, ...message, citations: message.citations || [], actions: message.actions || [], streaming: false }
+                : item
+            )
+          : current
+      );
+      setBusy(false);
+      return;
+    }
+    if (type === "error" && typeof data.id !== "string") {
+      setBusy(false);
+      setMessages((current) => [
+        ...current,
+        {
+          id: newId("e"),
+          role: "assistant",
+          content: String(data.message || "The assistant is unavailable right now."),
+          citations: [],
+          actions: [],
+          failed: true,
+        },
+      ]);
+    }
+  }, []);
+
   const normalizedPath = normalizePath(pathname);
+
+  useLayoutEffect(() => {
+    const thread = readAssistantThread();
+    if (thread?.open) {
+      openRef.current = true;
+      setOpenState(true);
+    }
+    if (thread?.messages.length) {
+      setMessages(thread.messages);
+    }
+    if (thread?.conversationId) conversationIdRef.current = thread.conversationId;
+  }, []);
+
+  useEffect(() => {
+    if (!hydratedRef.current) {
+      hydratedRef.current = true;
+      return;
+    }
+    writeAssistantThread({
+      open,
+      conversationId: conversationIdRef.current,
+      messages,
+    });
+  }, [messages, open]);
+
+  useEffect(() => {
+    let stopped = false;
+    let socket: WebSocket | null = null;
+    let retry = 500;
+    let retryTimer = 0;
+
+    const connect = () => {
+      if (stopped) return;
+      socket = new WebSocket(assistantWebSocketUrl());
+      socketRef.current = socket;
+      socket.onmessage = (event) => {
+        try {
+          const data = JSON.parse(String(event.data)) as Record<string, unknown>;
+          handleSocket(data);
+        } catch {
+          // Ignore malformed frames.
+        }
+      };
+      socket.onopen = () => {
+        retry = 500;
+        socket?.send(JSON.stringify({ type: "hello", sessionId: getAssistantSessionId() }));
+      };
+      socket.onclose = () => {
+        if (socketRef.current === socket) socketRef.current = null;
+        if (stopped) return;
+        retryTimer = window.setTimeout(connect, retry);
+        retry = Math.min(retry * 2, 8000);
+      };
+    };
+
+    connect();
+    return () => {
+      stopped = true;
+      window.clearTimeout(retryTimer);
+      socket?.close();
+    };
+  }, [handleSocket]);
 
   useEffect(() => {
     allowedRef.current = allowed;
@@ -348,7 +536,6 @@ export default function AssistantWidget() {
   useEffect(() => {
     const timers = timersRef.current;
     return () => {
-      abortRef.current?.abort();
       timers.forEach((timer) => window.clearTimeout(timer));
     };
   }, []);
@@ -401,6 +588,25 @@ export default function AssistantWidget() {
     [applyPendingNavigation, normalizedPath, router]
   );
 
+  useEffect(() => {
+    let targetId: string | null = null;
+    let action: AssistantAction | null = null;
+    for (const message of messages) {
+      for (const item of message.actions) {
+        const id = item.id || item.path || "";
+        if (item.type === "navigate" && item.path && id && pendingNavIds.current.has(id)) {
+          targetId = id;
+          action = item;
+        }
+      }
+    }
+    if (!targetId || !action?.path) return;
+    pendingNavIds.current.delete(targetId);
+    if (normalizePath(action.path) === normalizedPath) return;
+    setUndoPath(normalizedPath);
+    navigate(action.path, action.anchor, action.highlight !== false);
+  }, [messages, navigate, normalizedPath]);
+
   const runAction = useCallback(
     (action: AssistantAction) => {
       if (action.type === "navigate") {
@@ -429,45 +635,19 @@ export default function AssistantWidget() {
   );
 
   const send = useCallback(
-    async (value: string) => {
+    (value: string) => {
       const message = value.trim();
       if (!message || busy) return;
 
-      const assistantId = newId("a");
-      const userMessage: ChatMessage = {
-        id: newId("u"),
-        role: "user",
-        content: message,
-        citations: [],
-        actions: [],
-      };
       const history = messages
-        .filter((item) => item.content.trim())
+        .filter((item) => item.content.trim() && !item.streaming)
         .slice(-(status?.limits.maxHistoryTurns ?? 8))
         .map((item) => ({ role: item.role, content: item.content.slice(0, 2000) }));
 
-      setMessages((current) => [
-        ...current,
-        userMessage,
-        {
-          id: assistantId,
-          role: "assistant",
-          content: "",
-          citations: [],
-          actions: [],
-          streaming: true,
-        },
-      ]);
-      setInput("");
-      setBusy(true);
-
-      const controller = new AbortController();
-      abortRef.current = controller;
-      let received = false;
-      let streamError = "";
       let contextPath = normalizedPath;
       let contextTitle = typeof document !== "undefined" ? document.title : undefined;
-      let contextLocale = typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
+      let contextLocale =
+        typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
       if (isEmbeddedAssistant()) {
         try {
           contextPath = safeInternalPath(window.parent.location.pathname) || contextPath;
@@ -478,109 +658,37 @@ export default function AssistantWidget() {
         }
       }
 
-      try {
-        await streamAssistantChat(
-          {
-            message,
-            conversationId: conversationIdRef.current,
-            page: { path: contextPath, title: contextTitle },
-            history,
-            locale: contextLocale,
-          },
-          {
-            onMeta: (meta) => {
-              if (meta.conversationId) conversationIdRef.current = meta.conversationId;
-            },
-            onToken: (text) => {
-              received = true;
-              setMessages((current) =>
-                current.map((item) =>
-                  item.id === assistantId
-                    ? { ...item, content: item.content + text }
-                    : item
-                )
-              );
-            },
-            onCitation: (citation) => {
-              setMessages((current) =>
-                current.map((item) =>
-                  item.id === assistantId
-                    ? { ...item, citations: dedupeCitations(item.citations, citation) }
-                    : item
-                )
-              );
-            },
-            onAction: (action) => {
-              setMessages((current) =>
-                current.map((item) =>
-                  item.id === assistantId
-                    ? { ...item, actions: dedupeActions(item.actions, action) }
-                    : item
-                )
-              );
-            },
-            onError: (error) => {
-              streamError = error.message;
-            },
-          },
-          controller.signal
-        );
-      } catch (error) {
-        if (!controller.signal.aborted) {
-          streamError =
-            error instanceof Error
-              ? error.message
-              : "The assistant is unavailable right now.";
-        }
-      } finally {
-        if (controller.signal.aborted) {
-          setMessages((current) =>
-            current.map((item) =>
-              item.id === assistantId
-                ? {
-                    ...item,
-                    content: `${item.content}${item.content ? "\n\n" : ""}(Response stopped.)`,
-                    streaming: false,
-                  }
-                : item
-            )
-          );
-        } else {
-          setMessages((current) =>
-            current.map((item) => {
-              if (item.id !== assistantId) return item;
-              let content = item.content;
-              if (streamError) {
-                content = content
-                  ? `${content}\n\n${streamError}`
-                  : streamError;
-              }
-              if (!content) {
-                content =
-                  "I couldn't find a confident answer in the website content. Try a product name, or ask me to open the contact form for a human consultation.";
-              }
-              return {
-                ...item,
-                content,
-                streaming: false,
-                failed: Boolean(streamError) && !received,
-              };
-            })
-          );
-        }
-        setBusy(false);
-        abortRef.current = null;
+      const payload = JSON.stringify({
+        type: "chat",
+        message,
+        history,
+        page: { path: contextPath, title: contextTitle },
+        locale: contextLocale,
+      });
+      setInput("");
+      setBusy(true);
+      const socket = socketRef.current;
+      if (socket && socket.readyState === WebSocket.OPEN) {
+        socket.send(payload);
+      } else {
+        pendingChatRef.current = payload;
       }
     },
     [busy, messages, normalizedPath, status?.limits.maxHistoryTurns]
   );
 
   const stop = useCallback(() => {
-    abortRef.current?.abort();
+    const socket = socketRef.current;
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      socket.send(JSON.stringify({ type: "stop" }));
+    }
   }, []);
 
   const reset = useCallback(() => {
-    abortRef.current?.abort();
+    const socket = socketRef.current;
+    if (socket && socket.readyState === WebSocket.OPEN) {
+      socket.send(JSON.stringify({ type: "reset" }));
+    }
     conversationIdRef.current = undefined;
     setMessages([]);
     setInput("");
@@ -717,6 +825,18 @@ export default function AssistantWidget() {
               <button type="button" onClick={reset} aria-label="Start a new conversation">
                 New
               </button>
+              {undoPath && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const back = undoPath;
+                    setUndoPath(null);
+                    navigate(back);
+                  }}
+                >
+                  Undo
+                </button>
+              )}
               <button type="button" onClick={() => setOpen(false)} aria-label="Close assistant">
                 &times;
               </button>
@@ -781,16 +901,21 @@ export default function AssistantWidget() {
                   <div className="sap-ai-actions">
                     {message.actions.map((action, index) => {
                       if (action.type === "suggest_pages") {
-                        return (action.items || []).map((item) => (
-                          <button
-                            key={`${message.id}-${item.path}`}
-                            type="button"
-                            className="sap-ai-chip"
-                            onClick={() => navigate(item.path, null, false)}
-                          >
-                            {item.title}
-                          </button>
-                        ));
+                        return (
+                          <div key={`${message.id}-related`} className="sap-ai-related">
+                            <span>Related pages</span>
+                            {(action.items || []).map((item) => (
+                              <button
+                                key={`${message.id}-${item.path}`}
+                                type="button"
+                                className="sap-ai-chip"
+                                onClick={() => navigate(item.path, null, false)}
+                              >
+                                {item.title}
+                              </button>
+                            ))}
+                          </div>
+                        );
                       }
                       return (
                         <button

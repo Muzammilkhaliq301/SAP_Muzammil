@@ -18,7 +18,7 @@ MAX_QUERY = 400
 MAX_REASON = 300
 MAX_LABEL = 120
 MAX_SECTION_CHARS = 1800
-MAX_SUGGESTIONS = 5
+MAX_SUGGESTIONS = 3
 
 # Localised captures rank alongside English pages in BM25. For the default
 # English assistant, show English pages first.

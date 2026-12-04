@@ -3743,6 +3743,7 @@ const nextConfig: NextConfig = {
         { source: "/trainingpath/Database-Technology-Technology-Consultant-Associate-with-Database", destination: "/captured/training/pages/trainingpath/Database-Technology-Technology-Consultant-Associate-with-Database.html" },
         { source: "/why-sap-education", destination: "/captured/training/pages/why-sap-education.html" },
         { source: "/learning", destination: "/captured/training/pages/learning/index.html" },
+        { source: "/learning/my-learning/courses", destination: "/captured/training/pages/learning/my-learning/courses.html" },
         // END TRAINING-CAPTURE REWRITES
 
         { source: "/products", destination: "/mena/products" },

@@ -1,0 +1,308 @@
+{
+ "certifications": [
+  {
+   "url": "/learning/certifications/sap-certified-associate-sap-ibp-for-supply-chain",
+   "title": "SAP Certified - SAP Integrated Business Planning"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-specialist-sap-s-4hana-cloud-private-edition-implementation-with-sap-activate",
+   "title": "SAP Certified - Implementation Consultant - SAP S/4HANA Cloud Private Edition"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-sap-s-4hana-for-financial-accounting",
+   "title": "SAP Certified - SAP S/4HANA Cloud Private Edition, Financial Accounting"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-sap-s-4hana-sourcing-and-procurement",
+   "title": "SAP Certified - SAP S/4HANA Cloud Private Edition, Sourcing and Procurement"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-extended-warehouse-management-in-sap-s-4hana",
+   "title": "SAP Certified - SAP S/4HANA Cloud Private Edition, Extended Warehouse Management"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-implementation-consultant-sap-s-4hana-cloud-public-edition-sales-1",
+   "title": "SAP Certified - Implementation Consultant - SAP S/4HANA Cloud Public Edition, Sales"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-implementation-consultant-sap-s-4hana-cloud-public-edition-financial-accounting-1",
+   "title": "SAP Certified - Implementation Consultant - SAP S/4HANA Cloud Public Edition, Financial Accounting"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-reporting-modelling-and-data-acquisition-with-sap-bw-4hana",
+   "title": "SAP Certified - Data Engineer - SAP BW/4HANA"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-sap-billing-and-revenue-innovation-mgmt-subscription-order-management",
+   "title": "SAP Certified - SAP Billing and Revenue Innovation Mgmt. - Subscription Order Management"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-sap-fieldglass-services-procurement",
+   "title": "SAP Certified - Administrator - SAP Fieldglass Services Procurement"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-business-user-sap-commerce-cloud",
+   "title": "SAP Certified - Business User - SAP Commerce Cloud"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-joule-studio-developer",
+   "title": "SAP Certified - Joule Studio Developer"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-implementation-consultant-sap-sales-cloud-version-2",
+   "title": "SAP Certified - Implementation Consultant - SAP Sales Cloud Version 2"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-developer-sap-customer-data-cloud",
+   "title": "SAP Certified - Implementation Consultant - SAP Customer Data Cloud"
+  },
+  {
+   "url": "/learning/certifications/sap-certified-associate-implementation-consultant-sap-service-cloud-version-2",
+   "title": "SAP Certified - Implementation Consultant - SAP Service Cloud Version 2"
+  }
+ ],
+ "courses": [
+  {
+   "url": "/learning/courses/exploring-sap-s-4hana-sales-essentials",
+   "title": "Exploring SAP S/4HANA Sales Essentials"
+  },
+  {
+   "url": "/learning/courses/sap-successfactors-learning-get-your-implementation-right",
+   "title": "SAP SuccessFactors Learning – Get Your Implementation Right"
+  },
+  {
+   "url": "/learning/courses/discovering-response-supply-for-sap-ibp-time-series-planning",
+   "title": "Discovering SAP IBP, advanced supply – Time-Series-Based Planning"
+  },
+  {
+   "url": "/learning/courses/configuring-sap-green-token-for-iscc",
+   "title": "Configuring SAP Green Token for ISCC Plus"
+  },
+  {
+   "url": "/learning/courses/green-token",
+   "title": "Setting up SAP Green Token"
+  },
+  {
+   "url": "/learning/courses/applying-business-processes-in-sap-s-4hana-cloud-public-edition-professional-services",
+   "title": "Applying Business Processes in SAP S/4HANA Cloud, Public Edition - Professional Services"
+  },
+  {
+   "url": "/learning/courses/applying-business-processes-in-accounting-and-financial-close",
+   "title": "Applying Business Processes in Accounting and Financial Close"
+  },
+  {
+   "url": "/learning/courses/onboarding-customers-to-sap-integrated-product-development-on-sap-business-ai-platform",
+   "title": "Onboarding Customers to SAP Integrated Product Development on SAP Business AI Platform"
+  },
+  {
+   "url": "/learning/courses/buyer-integration-for-rise-with-sap-s-4hana-cloud-private-edition-premium-plus",
+   "title": "Buyer Integration for RISE with SAP S/4HANA Cloud, private edition, premium plus"
+  },
+  {
+   "url": "/learning/courses/designing-business-models-for-the-digital-economy",
+   "title": "Designing Business Models for the Digital Economy"
+  },
+  {
+   "url": "/learning/courses/get-started-with-innovation-culture",
+   "title": "Get Started with Innovation Culture"
+  },
+  {
+   "url": "/learning/courses/enter-next-level-bot-building-with-sap-intelligent-rpa-2-0",
+   "title": "Enter Next-Level Bot Building with SAP Intelligent RPA 2.0"
+  },
+  {
+   "url": "/learning/courses/what-can-blockchain-do-for-you",
+   "title": "What Can Blockchain Do for You"
+  },
+  {
+   "url": "/learning/courses/facilitate-remote-collaboration-like-a-pro",
+   "title": "Facilitate Remote Collaboration Like a Pro"
+  },
+  {
+   "url": "/learning/courses/integration-for-the-intelligent-sustainable-enterprise",
+   "title": "Integration for the Intelligent Sustainable Enterprise"
+  },
+  {
+   "url": "/course/absw10-sap-remoteclassroom-0r1-g-en-1154b8",
+   "title": "ABSW10 - Продажи в системе SAP"
+  },
+  {
+   "url": "/course/absw10-sap-remoteclassroom-0r1-g-en",
+   "title": "ABSW10 - Продажи в системе SAP"
+  },
+  {
+   "url": "/course/act100-discovering-sap-activate-implementation-tools-and-methodology-classroom-026-be-en",
+   "title": "ACT100 - Discovering SAP Activate - Implementation Tools and Methodology"
+  },
+  {
+   "url": "/course/act100-discovering-sap-activate-implementation-tools-and-methodology-classroom-026-g-en",
+   "title": "ACT100 - Discovering SAP Activate - Implementation Tools and Methodology"
+  },
+  {
+   "url": "/course/act200-agile-project-delivery-classroom-023-be-en",
+   "title": "ACT200 - Agile Project Delivery"
+  },
+  {
+   "url": "/course/act200-agile-project-delivery-classroom-023-g-en",
+   "title": "ACT200 - Agile Project Delivery"
+  },
+  {
+   "url": "/course/ad620-sap-on-aws-fundamentals-classroom-013-g-en",
+   "title": "AD620 - SAP on AWS - Fundamentals"
+  },
+  {
+   "url": "/course/ad620-sap-on-aws-fundamentals-remoteclassroom-013-be-en",
+   "title": "AD620 - SAP on AWS - Fundamentals"
+  },
+  {
+   "url": "/course/ad621-sap-implementation-and-administration-in-aws-advanced-classroom-013-g-en",
+   "title": "AD621 - SAP Implementation and Administration in AWS - Advanced"
+  },
+  {
+   "url": "/course/ad621-sap-implementation-and-administration-in-aws-advanced-remoteclassroom-013-be-en",
+   "title": "AD621 - SAP Implementation and Administration in AWS - Advanced"
+  },
+  {
+   "url": "/course/ad640-sap-performance-infrastructure-classroom-004-g-en",
+   "title": "AD640 - SAP Performance Infrastructure"
+  },
+  {
+   "url": "/course/ad640-sap-performance-infrastructure-remoteclassroom-004-be-en",
+   "title": "AD640 - SAP Performance Infrastructure"
+  },
+  {
+   "url": "/course/ad660-linux-for-sap-system-and-sap-hana-administration-basic-topics-classroom-004-g-en",
+   "title": "AD660 - Linux for SAP System- and SAP HANA Administration - Basic Topics"
+  },
+  {
+   "url": "/course/ad660-linux-for-sap-system-and-sap-hana-administration-basic-topics-remoteclassroom-004-be-en",
+   "title": "AD660 - Linux for SAP System- and SAP HANA Administration - Basic Topics"
+  },
+  {
+   "url": "/course/ad691-sap-ase-161-on-linux-classroom-004-g-en",
+   "title": "AD691 - SAP ASE 16.1 on Linux"
+  },
+  {
+   "url": "/course/ad691-sap-ase-161-on-linux-remoteclassroom-004-be-en",
+   "title": "AD691 - SAP ASE 16.1 on Linux"
+  },
+  {
+   "url": "/course/adm001-introduction-to-sap-s-4hana-cloud-public-edition-administration-remoteclassroom-063-be-en",
+   "title": "ADM001 - Introduction to SAP S/4HANA Cloud Public Edition Administration"
+  },
+  {
+   "url": "/course/adm001-introduction-to-sap-s4hana-cloud-public-edition-administration-classroom-063-g-en",
+   "title": "ADM001 - Introduction to SAP S/4HANA Cloud Public Edition Administration"
+  },
+  {
+   "url": "/course/adm100-system-administration-i-of-sap-s-4hana-and-sap-business-suite-classroom-024-be-en",
+   "title": "ADM100 - System Administration I of SAP S/4HANA and SAP Business Suite"
+  },
+  {
+   "url": "/course/adm100-system-administration-i-of-sap-s4hana-and-sap-business-suite-classroom-024-g-en",
+   "title": "ADM100 - System Administration I of SAP S/4HANA and SAP Business Suite"
+  },
+  {
+   "url": "/course/adm103-system-administration-ii-of-sap-s-4hana-and-sap-business-suite-classroom-024-be-en",
+   "title": "ADM103 - System Administration II of SAP S/4HANA and SAP Business Suite"
+  },
+  {
+   "url": "/course/adm103-system-administration-ii-of-sap-s4hana-and-sap-business-suite-classroom-024-g-en",
+   "title": "ADM103 - System Administration II of SAP S/4HANA and SAP Business Suite"
+  },
+  {
+   "url": "/course/adm110-installing-and-updating-sap-s-4hana-and-sap-business-suite-systems-classroom-025-be-en",
+   "title": "ADM110 - Installing and Updating SAP S/4HANA and SAP Business Suite Systems"
+  },
+  {
+   "url": "/course/adm110-installing-and-updating-sap-s4hana-and-sap-business-suite-systems-classroom-025-g-en",
+   "title": "ADM110 - Installing and Updating SAP S/4HANA and SAP Business Suite Systems"
+  },
+  {
+   "url": "/course/adm325-software-logistics-of-sap-s-4hana-and-sap-business-suite-classroom-024-be-en",
+   "title": "ADM325 - Software Logistics of SAP S/4HANA and SAP Business Suite"
+  },
+  {
+   "url": "/course/adm325-software-logistics-of-sap-s4hana-and-sap-business-suite-classroom-024-g-en",
+   "title": "ADM325 - Software Logistics of SAP S/4HANA and SAP Business Suite"
+  },
+  {
+   "url": "/course/adm328-sap-s-4hana-conversion-and-sap-system-upgrade-classroom-026-be-en",
+   "title": "ADM328 - SAP S/4HANA Conversion and SAP System Upgrade"
+  },
+  {
+   "url": "/course/adm328-sap-s4hana-conversion-and-sap-system-upgrade-classroom-026-g-en",
+   "title": "ADM328 - SAP S/4HANA Conversion and SAP System Upgrade"
+  },
+  {
+   "url": "/course/adm415-sap-s-4hana-performance-analysis-classroom-023-be-en",
+   "title": "ADM415 - SAP S/4HANA – Performance Analysis"
+  },
+  {
+   "url": "/course/adm415-sap-s4hana-performance-analysis-classroom-023-g-en",
+   "title": "ADM415 - SAP S/4HANA – Performance Analysis"
+  }
+ ],
+ "journeys": [
+  {
+   "url": "/learning/learning-journeys/implementing-sap-green-token",
+   "title": "Implementing SAP Green Token"
+  },
+  {
+   "url": "/learning/learning-journeys/exploring-sap-integrated-product-development",
+   "title": "Exploring SAP Integrated Product Development"
+  },
+  {
+   "url": "/learning/learning-journeys/exploring-the-sap-autonomous-enterprise-for-logistics-management",
+   "title": "Exploring the SAP Autonomous Enterprise for Logistics Management"
+  },
+  {
+   "url": "/learning/learning-journeys/converting-and-upgrading-sap-s-4hana-systems",
+   "title": "Converting and Upgrading SAP S/4HANA Systems"
+  },
+  {
+   "url": "/learning/learning-journeys/developing-with-sap-integration-suite",
+   "title": "Developing with SAP Integration Suite"
+  },
+  {
+   "url": "/learning/learning-journeys/implementing-document-management-in-sap-s-4hana-cloud-private-edition",
+   "title": "Implementing Document Management in SAP S/4HANA Cloud Private Edition"
+  },
+  {
+   "url": "/learning/learning-journeys/describing-the-receivables-management-process",
+   "title": "Describing the Receivables Management Process"
+  },
+  {
+   "url": "/learning/learning-journeys/mastering-customer-conversations-about-product-design-assistant",
+   "title": "Mastering customer conversations  about Product Design Assistant"
+  },
+  {
+   "url": "/learning/learning-journeys/sap-tech-spotlight-ai-integration-data-agents-in-5-minutes",
+   "title": "SAP Tech Spotlight: AI, Integration, Data &amp; Agents in 5 Minutes"
+  },
+  {
+   "url": "/learning/learning-journeys/implementing-sap-ariba-procurement",
+   "title": "Implementing SAP Ariba Procurement"
+  },
+  {
+   "url": "/learning/learning-journeys/becoming-a-certified-solution-architect-in-sap-customer-experience",
+   "title": "Becoming a Certified Solution Architect in SAP Customer Experience"
+  },
+  {
+   "url": "/learning/learning-journeys/exploring-the-sap-autonomous-enterprise-for-sap-integrated-business-planning",
+   "title": "Exploring the SAP Autonomous Enterprise for SAP Integrated Business Planning"
+  },
+  {
+   "url": "/learning/learning-journeys/implementing-sales-in-sap-s-4hana-cloud-private-edition",
+   "title": "Implementing Sales in SAP S/4HANA Cloud Private Edition"
+  },
+  {
+   "url": "/learning/learning-journeys/implementing-sap-service-cloud-version-2",
+   "title": "Implementing SAP Service Cloud Version 2"
+  },
+  {
+   "url": "/learning/learning-journeys/positioning-sap-business-ai-platform",
+   "title": "Positioning SAP Business AI Platform"
+  }
+ ]
+}

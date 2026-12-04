@@ -95,6 +95,74 @@ export type LeadPayload = {
 };
 
 const SESSION_KEY = "sap-assistant-session";
+const THREAD_KEY = "sap-assistant-thread";
+
+export type StoredChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  citations: AssistantCitation[];
+  actions: AssistantAction[];
+  streaming?: boolean;
+  failed?: boolean;
+  feedback?: "up" | "down";
+};
+
+export type StoredThread = {
+  open: boolean;
+  conversationId?: string;
+  messages: StoredChatMessage[];
+};
+
+export function assistantWebSocketUrl(): string {
+  return `${ASSISTANT_API_URL.replace(/^http/i, "ws")}/assistant/ws`;
+}
+
+export function readAssistantThread(): StoredThread | null {
+  try {
+    const raw = window.localStorage.getItem(THREAD_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw) as StoredThread;
+    if (!data || typeof data !== "object" || !Array.isArray(data.messages)) return null;
+    return {
+      open: Boolean(data.open),
+      conversationId: typeof data.conversationId === "string" ? data.conversationId : undefined,
+      messages: data.messages
+        .filter(
+          (item) =>
+            item && (item.role === "user" || item.role === "assistant") && typeof item.content === "string"
+        )
+        .map((item) => ({
+          ...item,
+          citations: Array.isArray(item.citations) ? item.citations : [],
+          actions: Array.isArray(item.actions) ? item.actions : [],
+        })),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function writeAssistantThread(thread: StoredThread): void {
+  try {
+    const messages = thread.messages.slice(-30).map((item) => ({
+      ...item,
+      content: item.content.slice(0, 4000),
+      citations: Array.isArray(item.citations) ? item.citations.slice(0, 3) : [],
+      actions: Array.isArray(item.actions) ? item.actions : [],
+    }));
+    window.localStorage.setItem(
+      THREAD_KEY,
+      JSON.stringify({
+        open: thread.open,
+        conversationId: thread.conversationId,
+        messages,
+      })
+    );
+  } catch {
+    // Private browsing can reject storage; the websocket session still restores the chat.
+  }
+}
 
 export function getAssistantSessionId(): string {
   try {

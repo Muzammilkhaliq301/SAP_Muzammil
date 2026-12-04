@@ -8,6 +8,7 @@ to/from their vendor SDK.
 from __future__ import annotations
 
 import json
+import re
 import uuid
 from typing import Any, AsyncIterator
 
@@ -22,7 +23,7 @@ from ..schemas_assistant import (
     Citation,
     UsageModel,
 )
-from ..services.guide_index import GuideIndex, get_index
+from ..services.guide_index import GuideIndex, get_index, is_open_request
 from .base import (
     AIError,
     AINotConfigured,
@@ -49,6 +50,29 @@ from .tools import (
 
 MAX_TOOL_ITERATIONS = 3
 MAX_CONTEXT_PASSAGES = 6
+SOURCE_LIMIT = 3
+_REFUSAL = re.compile(
+    r"couldn.?t find a confident|cannot confirm|can.?t confirm|not enough information in the website|do not have enough|don.?t have enough",
+    re.I,
+)
+
+
+def _plain_answer(doc: dict[str, Any]) -> str:
+    """A short grounded reply that does not quote the page title."""
+    description = " ".join(str(doc.get("description") or doc.get("body") or "").split())
+    title = " ".join(str(doc.get("title") or "").split())
+    if title and description.lower().startswith(title.lower()):
+        description = description[len(title) :].strip(" .:-")
+    if len(description) > 280:
+        description = description[:280].rsplit(" ", 1)[0].strip()
+    lead = description.rstrip(" .")
+    lead = f"{lead}." if lead else "This SAP software helps a company run its daily work in one system."
+    return (
+        f"{lead} "
+        "Think of it like a shared control room, where every team sees the same numbers instead of keeping separate spreadsheets. "
+        "A change in one area shows up for the other teams, so people are not reconciling different versions of the truth. "
+        "Which part of the business do you want this to help with first?"
+    )
 
 
 class AssistantService:
@@ -141,10 +165,18 @@ class AssistantService:
         seen: set[tuple[str, str | None]] = set()
 
         page = self._page_doc(request)
-        if page:
-            key = (page.get("path", ""), None)
-            seen.add(key)
-            passages.append(
+
+        results = self.index.search(request.message, limit=MAX_CONTEXT_PASSAGES)
+        results = [english_variant(self.index, item) for item in results]
+        if not request.locale or request.locale.lower().startswith("en"):
+            results = prefer_english(results)
+        focus = self.index.focus_paths(request.message)
+        focused = [item for path in focus for item in results if item.get("path") == path]
+        rest = [item for item in results if item.get("path") not in focus]
+        ordered = focused + rest
+
+        if page and page.get("path") not in {item.get("path") for item in ordered}:
+            ordered.append(
                 {
                     "path": page.get("path", ""),
                     "title": page.get("title", ""),
@@ -154,11 +186,7 @@ class AssistantService:
                 }
             )
 
-        results = self.index.search(request.message, limit=MAX_CONTEXT_PASSAGES)
-        results = [english_variant(self.index, item) for item in results]
-        if not request.locale or request.locale.lower().startswith("en"):
-            results = prefer_english(results)
-        for item in results:
+        for item in ordered:
             key = (item.get("path", ""), item.get("anchor"))
             if key in seen:
                 continue
@@ -222,7 +250,9 @@ class AssistantService:
         passages = self._passages(request)
         citations: list[Citation] = []
         seen_citations: set[str] = set()
-        for item in passages[:4]:
+        for item in passages:
+            if len(citations) >= SOURCE_LIMIT:
+                break
             citation = self._citation(item)
             key = citation.path
             if key in seen_citations or not citation.path:
@@ -236,6 +266,13 @@ class AssistantService:
         if request.locale and request.locale != "en":
             system += f"\nVisitor locale: {request.locale}."
         messages = self._messages(request, system)
+        focus = self.index.focus_paths(request.message)
+        if focus:
+            system += (
+                "\nThe visitor named a topic covered in WEBSITE_CONTEXT. "
+                "Answer it directly. Do not say you cannot find a confident answer."
+            )
+            messages[0] = Message(role="system", content=system)
 
         usage = Usage()
         actions: list[dict[str, Any]] = []
@@ -265,7 +302,8 @@ class AssistantService:
                     if event.type == "text" and event.text:
                         text_parts.append(event.text)
                         answer_parts.append(event.text)
-                        yield {"event": "token", "data": {"text": event.text}}
+                        if not focus:
+                            yield {"event": "token", "data": {"text": event.text}}
                     elif event.type == "tool_call" and event.tool_call is not None:
                         tool_calls.append(event.tool_call)
                     elif event.type == "done":
@@ -310,7 +348,7 @@ class AssistantService:
                             snippet=" ".join(str(doc.get("description") or "").split())[:240],
                         )
                         citation_key = citation.path
-                        if citation_key in seen_citations:
+                        if citation_key in seen_citations or len(citations) >= SOURCE_LIMIT:
                             continue
                         seen_citations.add(citation_key)
                         citations.append(citation)
@@ -355,6 +393,34 @@ class AssistantService:
                                 "event": "citation",
                                 "data": citation.model_dump(by_alias=True),
                             }
+
+            # A named product or a "what is SAP?" question must not end on the
+            # low-confidence refusal. Hold that reply until we can replace it.
+            text = "".join(answer_parts).strip()
+            if focus and (not text or _REFUSAL.search(text)):
+                text = _plain_answer(self.index.get_by_path(focus[0]) or {})
+            if focus and text:
+                answer_parts = [text]
+                yield {"event": "token", "data": {"text": text}}
+
+            if is_open_request(request.message) and focus:
+                target = focus[0]
+                if not any(
+                    action.get("type") == "navigate" and action.get("path") == target
+                    for action in actions
+                ):
+                    actions.insert(
+                        0,
+                        {
+                            "id": "auto-open",
+                            "type": "navigate",
+                            "path": target,
+                            "anchor": None,
+                            "highlight": True,
+                            "label": "Open page",
+                            "reason": "The visitor asked to open this page.",
+                        },
+                    )
 
             # Emit validated actions only after the final model turn.
             for action in actions:
