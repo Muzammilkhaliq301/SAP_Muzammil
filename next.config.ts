@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+
         // TRAINING-CAPTURE REWRITES (auto-generated)
         { source: "/belgie/training-certification/learning-hub", destination: "/captured/training/pages/belgie/training-certification/learning-hub.html" },
         { source: "/belgie/training-certification/sap-certification", destination: "/captured/training/pages/belgie/training-certification/sap-certification.html" },
@@ -3707,6 +3708,7 @@ const nextConfig: NextConfig = {
         { source: "/why-sap-education", destination: "/captured/training/pages/why-sap-education.html" },
         { source: "/learning", destination: "/captured/training/pages/learning/index.html" },
         // END TRAINING-CAPTURE REWRITES
+
         { source: "/products", destination: "/mena/products" },
         // community.sap.com's stylesheets and captures reference media by
         // site-relative paths. Those would otherwise resolve to the clone and
@@ -3738,5 +3740,7 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+
 
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 // SAP's captured pages contain declarative shadow DOM templates and custom
 // elements that the browser rewrites while parsing HTML. Rendering that markup
@@ -16,9 +16,10 @@ export default function ClientCapturedContent({
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (ref.current) ref.current.innerHTML = html;
   }, [html]);
 
   return <div ref={ref} className={className} />;
 }
+

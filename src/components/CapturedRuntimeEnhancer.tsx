@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { CONTACT_FLYOUT_CONTENT } from "@/data/contact-flyout";
 import VIDEO_SOURCES from "@/data/video-sources.json";
 import { handleSliderClick, layoutSliders } from "@/lib/captured-slider";
@@ -196,7 +196,9 @@ export default function CapturedRuntimeEnhancer() {
   const playersRef = useRef<VideoJsPlayer[]>([]);
 
   // Per page: scroll-linked scrollbars, and a video named in ?video=.
-  useEffect(() => {
+  // useLayoutEffect: apply responsive variants + reveal images + sizes before
+  // first paint so the captured CSS doesn't visibly flip (reduces CLS/FOUC).
+  useLayoutEffect(() => {
     let frame = 0;
     let timer = 0;
 
@@ -547,3 +549,4 @@ function openVideo(anchor: HTMLAnchorElement, players: VideoJsPlayer[]) {
     }
   })();
 }
+
