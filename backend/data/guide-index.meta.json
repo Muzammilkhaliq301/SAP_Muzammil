@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-04T01:30:03.392Z",
+  "pageCount": 2955,
+  "manifestCount": 2955,
+  "bodyMissing": 0,
+  "headingsTotal": 42434,
+  "pagesWithSectionAnchors": 2287,
+  "indexBytes": 8401633,
+  "buildMs": 10311,
+  "warningsCount": 0,
+  "indexPath": "backend\\data\\guide-index.json"
+}

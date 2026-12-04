@@ -5,7 +5,7 @@ from fastapi.responses import JSONResponse
 from . import __version__
 from .config import get_settings
 from .errors import ServiceError
-from .routers import admin, auth, catalog, dashboard, health, inbox, me, profile
+from .routers import admin, auth, catalog, dashboard, guide, health, inbox, me, profile
 from .supabase_client import reset_request_token, set_request_token
 
 settings = get_settings()
@@ -59,6 +59,7 @@ async def service_error_handler(_: Request, exc: ServiceError) -> JSONResponse:
 
 
 app.include_router(health.router, prefix=settings.api_prefix)
+app.include_router(guide.router, prefix=settings.api_prefix)
 app.include_router(auth.router, prefix=settings.api_prefix)
 app.include_router(profile.router, prefix=settings.api_prefix)
 app.include_router(dashboard.router, prefix=settings.api_prefix)
