@@ -1863,7 +1863,7 @@ svg { width: 100%; height: 100%; }
       localStorage.setItem('sap-lh-sub-reset', '1');
     }
   } catch (e) {}
-  var API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'http://127.0.0.1:8001/api/v1' : '/api/v1';
+  var API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'http://127.0.0.1:8000/api/v1' : '/api/v1';
   function readSession() {
     try { return JSON.parse(localStorage.getItem('sap-clone-session') || sessionStorage.getItem('sap-clone-session') || 'null'); } catch (e) { return null; }
   }
@@ -1889,7 +1889,7 @@ svg { width: 100%; height: 100%; }
   async function call(path, opts) {
     opts = opts || {};
     var s = readSession();
-    if (!s) { loginRedirect(); throw new Error('no session'); }
+    if (!s) { return null; }
     if (s.expires_at && s.expires_at * 1000 - Date.now() < 60000) {
       s = await refresh(s);
       if (!s) { loginRedirect(); throw new Error('expired'); }
@@ -1913,10 +1913,20 @@ svg { width: 100%; height: 100%; }
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  function showSignedOut() {
+    var next = encodeURIComponent(location.pathname);
+    var link = '<a href="/login?next=' + next + '">sign in</a>';
+    document.querySelectorAll('.ml-empty').forEach(function (el) {
+      if (/loading/i.test(el.textContent || '')) el.innerHTML = 'Please ' + link + ' to view your learning.';
+    });
+    var seat = document.getElementById('mlSeat');
+    if (seat && /loading/i.test(seat.textContent || '')) seat.textContent = 'Sign in to see your progress';
+  }
+
   window.ML = { call: call, esc: esc, readSession: readSession, loginRedirect: loginRedirect };
 
   document.addEventListener('DOMContentLoaded', async function () {
-    if (!readSession()) { loginRedirect(); return; }
+    /* local clone: public page, no sign-in required */
     try {
       var profile = await call('/profile');
       var name = profile.first_name || (profile.display_name || '').split(' ')[0] || profile.email.split('@')[0];
