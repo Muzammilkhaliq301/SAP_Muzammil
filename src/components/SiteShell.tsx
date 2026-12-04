@@ -114,6 +114,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     normalizedPath === "/notifications" ||
     normalizedPath === "/sap-for-me" ||
     normalizedPath.startsWith("/sap-for-me/");
+  const isAssistantEmbed = normalizedPath === "/assistant-embed";
   const [query, setQuery] = useState("");
   const [countryBannerVisible, setCountryBannerVisible] = useState(true);
   // "Stay on the local site" / close is remembered, as on sap.com.
@@ -508,7 +509,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  if (isStandaloneApp) return <>{children}</>;
+  if (isStandaloneApp || isAssistantEmbed) return <>{children}</>;
 
   if (isSupportPortal || isInvestorCapture || isCareersCapture) {
     return (

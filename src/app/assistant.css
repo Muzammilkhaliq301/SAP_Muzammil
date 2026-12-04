@@ -579,3 +579,24 @@
     max-width: 170px;
   }
 }
+
+/* In a captured training-page iframe, the parent page hosts the compact
+   assistant frame. Keep the launcher at the iframe's lower edge and make the
+   embed's document transparent so it does not cover the captured page. */
+html[data-sap-assistant-embed="true"],
+html[data-sap-assistant-embed="true"] body {
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+html[data-sap-assistant-embed="true"] .sap-ai-launcher {
+  right: 12px;
+  bottom: 12px;
+}
+
+html[data-sap-assistant-embed="true"] .sap-ai-panel {
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100vw);
+  height: min(660px, calc(100vh - 20px));
+}

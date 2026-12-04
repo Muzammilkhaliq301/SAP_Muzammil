@@ -54,7 +54,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return {
+    const routes = {
       beforeFiles: [
 
         // TRAINING-CAPTURE REWRITES (auto-generated)
@@ -3783,6 +3783,21 @@ const nextConfig: NextConfig = {
       ],
       fallback: [],
     };
+
+    // Training captures are full static documents and would bypass the React
+    // root layout. Route them through a small HTML handler that adds the same
+    // assistant iframe loader to every captured training page.
+    const beforeFiles = routes.beforeFiles.map((rewrite) => {
+      const destination = rewrite.destination;
+      const match = destination.match(/^\/captured\/training\/pages\/(.+)\.html$/);
+      if (!match) return rewrite;
+      return {
+        ...rewrite,
+        destination: `/assistant-capture/${match[1]}`,
+      };
+    });
+
+    return { ...routes, beforeFiles };
   },
   turbopack: {
     rules: {

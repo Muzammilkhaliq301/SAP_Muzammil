@@ -183,6 +183,18 @@ function newId(prefix: string): string {
   return `${prefix}-${random}`;
 }
 
+function isEmbeddedAssistant(): boolean {
+  return typeof window !== "undefined" && window.parent !== window;
+}
+
+function postEmbeddedNavigation(path: string, anchor?: string | null, highlight = true): void {
+  if (!isEmbeddedAssistant()) return;
+  window.parent.postMessage(
+    { type: "sap-assistant-navigate", path, anchor: safeAnchor(anchor), highlight },
+    window.location.origin
+  );
+}
+
 function modeLabel(status: AssistantStatus | null): string {
   if (!status) return "Website assistant";
   if (status.mode === "local") return "Website index mode";
@@ -298,6 +310,30 @@ export default function AssistantWidget() {
   }, []);
 
   useEffect(() => {
+    if (!isEmbeddedAssistant()) return;
+    document.documentElement.dataset.sapAssistantEmbed = "true";
+    document.body.dataset.sapAssistantEmbed = "true";
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin || event.source !== window.parent) return;
+      if (event.data?.type === "sap-assistant-open") setOpen(true);
+    };
+    window.addEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      delete document.documentElement.dataset.sapAssistantEmbed;
+      delete document.body.dataset.sapAssistantEmbed;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isEmbeddedAssistant()) return;
+    window.parent.postMessage(
+      { type: "sap-assistant-size", open },
+      window.location.origin
+    );
+  }, [open]);
+
+  useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -351,6 +387,10 @@ export default function AssistantWidget() {
       const target = safeInternalPath(path);
       if (!target) return;
       const safeSection = safeAnchor(anchor);
+      if (isEmbeddedAssistant()) {
+        postEmbeddedNavigation(target, safeSection, highlight);
+        return;
+      }
       pendingNavRef.current = { path: target, anchor: safeSection, highlight };
       if (target === normalizedPath) {
         applyPendingNavigation();
@@ -366,6 +406,14 @@ export default function AssistantWidget() {
       if (action.type === "navigate") {
         navigate(action.path, action.anchor, action.highlight !== false);
       } else if (action.type === "scroll_to") {
+        if (isEmbeddedAssistant() && action.anchor) {
+          postEmbeddedNavigation(
+            safeInternalPath(action.path) || normalizedPath,
+            action.anchor,
+            action.highlight !== false
+          );
+          return;
+        }
         if (action.path && normalizePath(action.path) !== normalizedPath) {
           navigate(action.path, action.anchor, action.highlight !== false);
         } else if (action.anchor) {
@@ -417,18 +465,27 @@ export default function AssistantWidget() {
       abortRef.current = controller;
       let received = false;
       let streamError = "";
+      let contextPath = normalizedPath;
+      let contextTitle = typeof document !== "undefined" ? document.title : undefined;
+      let contextLocale = typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
+      if (isEmbeddedAssistant()) {
+        try {
+          contextPath = safeInternalPath(window.parent.location.pathname) || contextPath;
+          contextTitle = window.parent.document.title || contextTitle;
+          contextLocale = window.parent.document.documentElement.lang || contextLocale;
+        } catch {
+          // A cross-origin parent is ignored; captured pages are normally same-origin.
+        }
+      }
 
       try {
         await streamAssistantChat(
           {
             message,
             conversationId: conversationIdRef.current,
-            page: {
-              path: normalizedPath,
-              title: typeof document !== "undefined" ? document.title : undefined,
-            },
+            page: { path: contextPath, title: contextTitle },
             history,
-            locale: typeof document !== "undefined" ? document.documentElement.lang || "en" : "en",
+            locale: contextLocale,
           },
           {
             onMeta: (meta) => {
