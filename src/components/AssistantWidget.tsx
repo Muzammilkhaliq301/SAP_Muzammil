@@ -199,14 +199,6 @@ function postEmbeddedNavigation(path: string, anchor?: string | null, highlight 
   );
 }
 
-function modeLabel(status: AssistantStatus | null): string {
-  if (!status) return "Website assistant";
-  if (status.mode === "local") return "Website index mode";
-  if (status.mode === "gemini") return `Gemini · ${status.model}`;
-  if (status.mode === "openai") return `OpenAI · ${status.model}`;
-  return status.provider || "Website assistant";
-}
-
 function renderAnswer(content: string) {
   const blocks = content.split(/\n{2,}/);
   return blocks.map((block, blockIndex) => {
@@ -815,10 +807,6 @@ export default function AssistantWidget() {
               </span>
               <span>
                 <strong>SAP Assistant</strong>
-                <small>
-                  {statusError ? "Offline" : modeLabel(status)}
-                  {status ? " · grounded in this site" : ""}
-                </small>
               </span>
             </div>
             <div className="sap-ai-header-tools">
