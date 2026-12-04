@@ -128,18 +128,80 @@
     try { localStorage.removeItem("sap-lh-subscription"); } catch (e) {}
   }
 
+  function money(value) {
+    return "€" + Number(value || 0).toLocaleString("en-US", { minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  }
+
+  function planValue(plan) {
+    if (/professional/i.test(plan)) return 1200;
+    if (/student/i.test(plan)) return 0;
+    return 249;
+  }
+
   function planPrice(plan) {
-    if (/professional/i.test(plan)) return { amount: "€1,200", note: "per user / year" };
-    if (/student/i.test(plan)) return { amount: "€0", note: "student edition" };
-    return { amount: "€249", note: "per user / year" };
+    var value = planValue(plan);
+    return { value: value, amount: money(value), note: /student/i.test(plan) ? "student edition" : "per user / year" };
+  }
+
+  /* What the signed-in learner may open: a Learning Hub subscription unlocks
+     every premium course, a one-time purchase unlocks that course. */
+  var ACCESS_KEY = "sap-lh-access";
+
+  function access() {
+    var a = null;
+    try { a = JSON.parse(localStorage.getItem(ACCESS_KEY) || "null"); } catch (e) {}
+    a = a || {};
+    a.courses = a.courses || [];
+    if (!a.subscription) {
+      var sub = subscription();
+      if (sub) a.subscription = sub;
+    }
+    return a;
+  }
+
+  function saveAccess(a) {
+    try { localStorage.setItem(ACCESS_KEY, JSON.stringify({ courses: a.courses || [], subscription: a.subscription || null })); } catch (e) {}
+    if (a.subscription && !subscription()) setSubscription(a.subscription.plan);
+  }
+
+  function subscribed() {
+    var a = access();
+    return !!(readSession() && a.subscription && !/student/i.test(a.subscription.plan));
+  }
+
+  function hasAccess(course) {
+    if (!course || !course.premium) return true;
+    if (!readSession()) return false;
+    return subscribed() || access().courses.indexOf(course.slug) >= 0;
+  }
+
+  async function syncAccess() {
+    if (!readSession()) return;
+    var state = await call("/me/state", { quiet: true });
+    var remote = state && state.learningAccess;
+    if (!remote) return;
+    var here = access();
+    (remote.courses || []).forEach(function (slug) { if (here.courses.indexOf(slug) < 0) here.courses.push(slug); });
+    if (remote.subscription) here.subscription = remote.subscription;
+    saveAccess(here);
+  }
+
+  function signInModal(what) {
+    openModal(
+      '<p class="hub-kicker">Checkout</p><h2>Sign in to continue</h2>' +
+      '<p class="hub-lead">Sign in with your SAP account to buy ' + esc(what) + ". Your purchase is saved to your account and your courses open on any device.</p>" +
+      '<div class="hub-actions"><button class="hub-btn secondary" type="button" id="hub-si-cancel">Not now</button><button class="hub-btn" type="button" id="hub-si-go">Sign in</button></div>'
+    );
+    document.getElementById("hub-si-cancel").onclick = closeModal;
+    document.getElementById("hub-si-go").onclick = loginRedirect;
   }
 
   function cardDigits(value) {
-    return String(value || "").replace(/\D/g, "").slice(0, 16);
+    return String(value || "").replace(/\D/g, "").slice(0, 19);
   }
 
   function luhn(num) {
-    if (num.length !== 16) return false;
+    if (num.length < 13 || num.length > 19) return false;
     var sum = 0;
     var alt = false;
     for (var i = num.length - 1; i >= 0; i--) {
@@ -170,56 +232,163 @@
     return end > new Date();
   }
 
-  function paymentPopup(plan) {
-    var price = planPrice(plan);
-    openModal(
-      '<p class="hub-kicker">Payment</p><h2>' + esc(plan) + "</h2>" +
-      '<div class="hub-pay"><strong>' + esc(price.amount) + "</strong><span>" + esc(price.note) + "</span></div>" +
-      '<label class="hub-field">Name on card<input id="hub-pay-name" autocomplete="off"></label>' +
-      '<label class="hub-field hub-card-line">Card number<input id="hub-pay-card" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="•••• •••• •••• ••••"><span class="hub-brand" id="hub-pay-brand"></span></label>' +
-      '<div class="hub-pay-row"><label class="hub-field">Expiry<input id="hub-pay-exp" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY"></label>' +
-      '<label class="hub-field">CVV<input id="hub-pay-cvc" type="password" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="•••"></label></div>' +
-      '<div class="hub-actions"><button class="hub-btn secondary" type="button" id="hub-pay-cancel" style="width:auto">Cancel</button>' +
-      '<button class="hub-btn" type="button" id="hub-pay-stop" style="width:auto" disabled>Pay ' + esc(price.amount) + "</button></div>"
-    );
-    var card = document.getElementById("hub-pay-card");
-    var exp = document.getElementById("hub-pay-exp");
-    var cvc = document.getElementById("hub-pay-cvc");
-    var brand = document.getElementById("hub-pay-brand");
-    var pay = document.getElementById("hub-pay-stop");
-    function paint() {
-      var num = cardDigits(card.value);
-      brand.textContent = cardBrand(num);
-      pay.disabled = !(luhn(num) && expiryOk(exp.value) && /^\d{3}$/.test(cvc.value));
+  /* Checkout for a subscription plan or one premium course. Card details are
+     only checked here in the browser: the card number, expiry and CVV are never
+     sent or stored. The order keeps the card brand and last four digits. */
+  function paymentPopup(plan, item) {
+    item = item || { kind: "subscription", product: plan, plan: plan, value: planValue(plan) };
+    var subscriptionBuy = item.kind === "subscription";
+    var label = item.product;
+    if (!readSession()) { signInModal(label); return; }
+    var price = subscriptionBuy ? planPrice(item.plan) : { value: item.value, amount: money(item.value), note: "one-time purchase · lifetime access" };
+    var vat = Math.round((price.value - price.value / 1.19) * 100) / 100;
+    var includes = subscriptionBuy
+      ? ["Every premium course and video lesson", "Live sessions and practice systems", (/professional/i.test(item.plan) ? "6" : "4") + " certification exam attempts", "Renews yearly · cancel anytime"]
+      : ["All " + (item.lessons || "") + " lessons in this course", "Video lessons, readings and knowledge checks", "Record of completion in My Learning", "Lifetime access"];
+    if (price.value === 0) {
+      openModal(
+        '<p class="hub-kicker">Checkout</p><h2>' + esc(label) + "</h2>" +
+        '<p class="hub-lead">The student edition is free for students at participating universities. No card is needed.</p>' +
+        '<div class="hub-actions"><button class="hub-btn secondary" type="button" id="hub-pay-cancel">Cancel</button><button class="hub-btn" type="button" id="hub-pay-free">Activate free edition</button></div>'
+      );
+      document.getElementById("hub-pay-cancel").onclick = closeModal;
+      document.getElementById("hub-pay-free").onclick = function () { finish(this, "", ""); };
+    } else {
+      openModal(
+        '<p class="hub-kicker">Secure checkout</p><h2>' + esc(label) + "</h2>" +
+        '<div class="hub-checkout"><div class="hub-summary">' +
+        '<div class="hub-sum-row"><span>' + esc(subscriptionBuy ? "Subscription" : "Premium course") + '</span><strong>' + esc(price.amount) + "</strong></div>" +
+        '<div class="hub-sum-row hub-muted"><span>' + esc(price.note) + '</span><span>VAT incl. ' + esc(money(vat)) + "</span></div>" +
+        '<ul class="hub-includes">' + includes.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
+        '<div class="hub-sum-row hub-total"><span>Total due today</span><strong>' + esc(price.amount) + "</strong></div></div>" +
+        '<form class="hub-cardform" id="hub-pay-form" autocomplete="off" novalidate>' +
+        '<div class="hub-cards" aria-label="Accepted cards"><span>VISA</span><span>Mastercard</span><span>AMEX</span></div>' +
+        '<label class="hub-field">Name on card<input id="hub-pay-name" autocomplete="off" placeholder="Full name"></label>' +
+        '<label class="hub-field hub-card-line">Card number<input id="hub-pay-card" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="1234 1234 1234 1234"><span class="hub-brand" id="hub-pay-brand"></span></label>' +
+        '<div class="hub-pay-row"><label class="hub-field">Expiry<input id="hub-pay-exp" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY"></label>' +
+        '<label class="hub-field">CVV<input id="hub-pay-cvc" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="•••"></label></div>' +
+        '<p class="hub-error" id="hub-pay-error" role="alert"></p>' +
+        '<div class="hub-actions"><button class="hub-btn secondary" type="button" id="hub-pay-cancel">Cancel</button>' +
+        '<button class="hub-btn" type="submit" id="hub-pay-go" disabled>Pay ' + esc(price.amount) + "</button></div>" +
+        '<p class="hub-secure">Demo checkout: no payment is taken. Card details are checked in your browser and never sent or saved. Only the card type and last 4 digits appear on your receipt.</p>' +
+        "</form></div>",
+        "wide"
+      );
+      var name = document.getElementById("hub-pay-name");
+      var card = document.getElementById("hub-pay-card");
+      var exp = document.getElementById("hub-pay-exp");
+      var cvc = document.getElementById("hub-pay-cvc");
+      var brand = document.getElementById("hub-pay-brand");
+      var pay = document.getElementById("hub-pay-go");
+      var error = document.getElementById("hub-pay-error");
+      var cvvLength = function () { return cardBrand(cardDigits(card.value)) === "Amex" ? 4 : 3; };
+      var valid = function () {
+        return name.value.trim().length > 1 && luhn(cardDigits(card.value)) && expiryOk(exp.value) && new RegExp("^\\d{" + cvvLength() + "}$").test(cvc.value);
+      };
+      var paint = function () {
+        brand.textContent = cardBrand(cardDigits(card.value));
+        pay.disabled = !valid();
+        error.textContent = "";
+      };
+      card.addEventListener("input", function () {
+        card.value = cardDigits(card.value).replace(/(\d{4})(?=\d)/g, "$1 ");
+        paint();
+      });
+      card.addEventListener("blur", function () {
+        var n = cardDigits(card.value);
+        if (n && !luhn(n)) error.textContent = "Check the card number.";
+      });
+      exp.addEventListener("input", function () {
+        var digits = cardDigits(exp.value).slice(0, 4);
+        exp.value = digits.length > 2 ? digits.slice(0, 2) + "/" + digits.slice(2) : digits;
+        paint();
+      });
+      exp.addEventListener("blur", function () { if (exp.value && !expiryOk(exp.value)) error.textContent = "Check the expiry date."; });
+      cvc.addEventListener("input", function () { cvc.value = cardDigits(cvc.value).slice(0, cvvLength()); paint(); });
+      name.addEventListener("input", paint);
+      document.getElementById("hub-pay-cancel").onclick = function () { wipe(); closeModal(); };
+      document.getElementById("hub-pay-form").onsubmit = function (e) {
+        e.preventDefault();
+        if (!valid()) return;
+        var digits = cardDigits(card.value);
+        var cardBrandName = cardBrand(digits) || "Card";
+        var last4 = digits.slice(-4);
+        digits = "";
+        wipe();
+        [name, card, exp, cvc].forEach(function (el) { el.disabled = true; });
+        finish(pay, cardBrandName, last4);
+      };
     }
-    card.addEventListener("input", function () {
-      card.value = cardDigits(card.value).replace(/(\d{4})(?=\d)/g, "$1 ");
-      paint();
-    });
-    exp.addEventListener("input", function () {
-      var digits = cardDigits(exp.value).slice(0, 4);
-      exp.value = digits.length > 2 ? digits.slice(0, 2) + "/" + digits.slice(2) : digits;
-      paint();
-    });
-    cvc.addEventListener("input", function () {
-      cvc.value = cardDigits(cvc.value).slice(0, 3);
-      paint();
-    });
+
     function wipe() {
-      card.value = "";
-      exp.value = "";
-      cvc.value = "";
-      brand.textContent = "";
-      pay.disabled = true;
+      ["hub-pay-card", "hub-pay-exp", "hub-pay-cvc", "hub-pay-name"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.value = "";
+      });
     }
-    document.getElementById("hub-pay-cancel").onclick = function () {
-      wipe();
-      closeModal();
-    };
-    pay.onclick = function () {
-      if (pay.disabled) return;
-      wipe();
-    };
+
+    async function finish(button, cardBrandName, last4) {
+      button.disabled = true;
+      button.innerHTML = '<span class="hub-spin"></span>Processing…';
+      try {
+        await new Promise(function (r) { setTimeout(r, 900); });
+        var order = await call("/me/purchase", {
+          body: {
+            kind: item.kind,
+            product: label,
+            slug: item.slug || "",
+            plan: subscriptionBuy ? item.plan : "",
+            unit_price: price.value,
+            currency: "EUR",
+            card_brand: cardBrandName,
+            card_last4: last4,
+          },
+        });
+        var a = access();
+        if (order && order.access) {
+          (order.access.courses || []).forEach(function (s) { if (a.courses.indexOf(s) < 0) a.courses.push(s); });
+          if (order.access.subscription) a.subscription = order.access.subscription;
+        } else if (subscriptionBuy) {
+          a.subscription = { plan: item.plan, since: new Date().toISOString() };
+        } else if (item.slug && a.courses.indexOf(item.slug) < 0) {
+          a.courses.push(item.slug);
+        }
+        if (subscriptionBuy) setSubscription(item.plan);
+        saveAccess(a);
+        receipt(order, cardBrandName, last4);
+      } catch (err) {
+        button.disabled = false;
+        button.textContent = "Pay " + price.amount;
+        var box = document.getElementById("hub-pay-error");
+        if (box) box.textContent = (err && err.message) || "The payment could not be completed. Try again.";
+        else toast((err && err.message) || "The payment could not be completed.");
+      }
+    }
+
+    function receipt(order, cardBrandName, last4) {
+      var number = (order && order.order_number) || "";
+      openModal(
+        '<div class="hub-receipt"><div class="hub-check" aria-hidden="true">✓</div>' +
+        '<p class="hub-kicker">Payment successful</p><h2>Thank you for your order</h2>' +
+        '<p class="hub-lead">' + (subscriptionBuy
+          ? "Your " + esc(item.plan) + " subscription is active. Every premium course is now unlocked."
+          : esc(label) + " is unlocked. You can start the first lesson now.") + "</p>" +
+        '<dl class="hub-dl">' +
+        (number ? "<dt>Order number</dt><dd>" + esc(number) + "</dd>" : "") +
+        "<dt>" + (subscriptionBuy ? "Plan" : "Course") + "</dt><dd>" + esc(label) + "</dd>" +
+        "<dt>Amount</dt><dd>" + esc(price.amount) + (subscriptionBuy && price.value ? " / year" : "") + "</dd>" +
+        (last4 ? "<dt>Paid with</dt><dd>" + esc(cardBrandName) + " •••• " + esc(last4) + "</dd>" : "") +
+        "<dt>Date</dt><dd>" + esc(new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })) + "</dd></dl>" +
+        '<p class="hub-seat">A confirmation was sent to your SAP inbox.</p></div>' +
+        '<div class="hub-actions"><button class="hub-btn secondary" type="button" id="hub-rc-close">Close</button><button class="hub-btn" type="button" id="hub-rc-go">' + (item.onDone ? (item.slug ? "Start learning" : "Continue") : "Browse premium courses") + "</button></div>"
+      );
+      document.getElementById("hub-rc-close").onclick = function () { closeModal(); if (item.onDone) item.onDone(false); };
+      document.getElementById("hub-rc-go").onclick = function () {
+        closeModal();
+        if (item.onDone) item.onDone(true);
+        else if (!item.slug) location.href = "/learning/courses?access=premium";
+      };
+    }
   }
 
   function toast(message) {
@@ -312,7 +481,125 @@
       ".hub-cert{border:1px solid #d1efff;background:#f5fbff;border-radius:12px;padding:18px}",
       ".hub-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1d2d3e;color:#fff;padding:12px 18px;border-radius:8px;z-index:100001;display:none;font-family:72,Arial,Helvetica,sans-serif}",
       ".hub-toast.open{display:block}",
+      ".hub-modal.wide{max-width:760px}",
+      ".hub-modal.video{max-width:960px;padding:20px 24px 24px}",
+      ".hub-actions .hub-btn.secondary{margin-top:0}",
+      ".hub-player-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin:0 0 12px}",
+      ".hub-player-head h2{font-size:22px;margin:0}",
+      ".hub-x{border:0;background:#f0f2f4;border-radius:50%;width:36px;height:36px;font-size:22px;line-height:1;cursor:pointer;color:#1d2d3e;flex:none}",
+      ".hub-player{background:#000;border-radius:12px;overflow:hidden}",
+      ".hub-player .video-js{width:100%}",
+      ".hub-vdesc{margin-top:14px!important;font-size:15px}",
+      ".hub-checkout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}",
+      ".hub-summary{background:#f5f6f7;border-radius:12px;padding:18px}",
+      ".hub-sum-row{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:15px}",
+      ".hub-muted{color:#556b82;font-size:13px}",
+      ".hub-total{border-top:1px solid #d5dadd;padding-top:12px;margin-top:12px;font-size:17px}",
+      ".hub-includes{list-style:none;padding:0;margin:12px 0;font-size:14px}",
+      ".hub-includes li{padding:4px 0 4px 22px;position:relative}",
+      ".hub-includes li:before,.hub-incl li:before,.hub-learn li:before{content:'✓';position:absolute;left:0;color:#188918;font-weight:700}",
+      ".hub-cards{display:flex;gap:6px;margin:0 0 12px}",
+      ".hub-cards span{border:1px solid #d5dadd;border-radius:4px;padding:2px 6px;font-size:10px;font-weight:800;letter-spacing:.04em;color:#556b82}",
+      ".hub-error{color:#aa0808;font-size:13px;min-height:18px;margin:0}",
+      ".hub-secure{color:#556b82;font-size:12px;line-height:1.45;margin:14px 0 0}",
+      ".hub-spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;margin-right:8px;animation:hubspin .8s linear infinite}",
+      "@keyframes hubspin{to{transform:rotate(360deg)}}",
+      ".hub-receipt{text-align:center}",
+      ".hub-check{width:56px;height:56px;border-radius:50%;background:#e8f6ec;color:#188918;font-size:30px;line-height:56px;margin:0 auto 12px}",
+      ".hub-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;text-align:left;background:#f5f6f7;border-radius:12px;padding:16px 18px;margin:0 0 12px;font-size:14px}",
+      ".hub-dl dt{color:#556b82}.hub-dl dd{margin:0;font-weight:700;text-align:right}",
+      ".hub-plan strong b{float:right;font-weight:700;color:#1d2d3e}",
+      ".hub-strip{margin:0 0 28px;background:linear-gradient(135deg,#0a2a52,#0057d2);color:#fff;border-radius:16px;padding:24px;font-family:72,Arial,Helvetica,sans-serif}",
+      ".hub-strip .hub-kicker{color:#9fd4ff}",
+      ".hub-strip h2,.hub-strip-head p{color:#fff!important}.hub-vlib .hub-strip-head h2{color:#1d2d3e!important}.hub-vlib .hub-strip-head p{color:#3b4d60!important}",
+      ".hub-strip-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap;margin:0 0 18px}",
+      ".hub-strip-head h2{font-size:26px;font-weight:400;margin:0 0 6px}",
+      ".hub-strip-head p{margin:0;max-width:640px;line-height:1.5}",
+      ".hub-strip-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}",
+      ".hub-strip-cta .hub-btn{width:auto;margin:0}",
+      ".hub-strip .hub-btn.secondary{background:transparent;color:#fff;border-color:#fff}",
+      ".hub-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:16px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}",
+      ".hub-rail .hub-pcard{scroll-snap-align:start}",
+      ".hub-pcard a{display:flex;flex-direction:column;height:100%;background:#fff;color:#1d2d3e;border-radius:12px;overflow:hidden;text-decoration:none;box-shadow:0 1px 4px rgba(30,45,60,.12);transition:box-shadow .15s,transform .15s}",
+      ".hub-pcard a:hover{box-shadow:0 6px 18px rgba(30,45,60,.18);transform:translateY(-2px)}",
+      ".hub-pimg{position:relative;display:block;aspect-ratio:16/9;background:#dfe6ee}",
+      ".hub-pimg img{width:100%;height:100%;object-fit:cover;display:block}",
+      ".hub-ptag{position:absolute;left:10px;top:10px;background:#ffd94a;color:#1d2d3e;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:3px 7px}",
+      ".hub-pbody{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}",
+      ".hub-pmeta{font-size:12px;color:#556b82}",
+      ".hub-ptitle{font-size:17px;font-weight:700;line-height:1.3}",
+      ".hub-pdesc{font-size:14px;color:#3b4d60;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
+      ".hub-pfoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}",
+      ".hub-pfoot strong{font-size:18px}",
+      ".hub-owned{color:#188918;font-size:14px!important}",
+      ".hub-rating{color:#b25b00;font-size:13px;font-weight:700}.hub-rating em{color:#556b82;font-style:normal;font-weight:400}",
+      ".hub-buy{padding:0;overflow:hidden}",
+      ".hub-buy > *:not(.hub-buy-img){margin-left:22px;margin-right:22px}",
+      ".hub-buy > .hub-btn{width:calc(100% - 44px)}",
+      ".hub-buy > :last-child{margin-bottom:22px}",
+      ".hub-buy-img{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#0a2a52;cursor:pointer;margin:0 0 16px}",
+      ".hub-buy-img img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}",
+      ".hub-buy-cap{position:absolute;left:0;right:0;bottom:10px;color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}",
+      ".hub-price{font-size:32px;font-weight:700;margin:0 0 4px}",
+      ".hub-buy h3{font-size:15px;margin:20px 22px 8px}",
+      ".hub-incl,.hub-learn{list-style:none;padding:0!important;font-size:14px}",
+      ".hub-incl li,.hub-learn li{position:relative;padding:3px 0 3px 22px;margin:0!important}",
+      ".hub-learn{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}",
+      ".hub-lessons{border-top:1px solid #eee}",
+      ".hub-unit .hub-lesson{display:flex;align-items:center;gap:12px;padding:11px 16px;font-weight:400;border-top:1px solid #f2f2f2}",
+      ".hub-lesson:hover{background:#f5f9ff}",
+      ".hub-lesson.locked{color:#6a7d90}",
+      ".hub-lesson.done .hub-ltitle{color:#556b82}",
+      ".hub-licon{flex:none;width:26px;height:26px;border-radius:50%;background:#eaf3ff;color:#0070f2;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}",
+      ".hub-lesson.locked .hub-licon{background:#f0f2f4;color:#8396a8}",
+      ".hub-ltitle{flex:1}",
+      ".hub-lmeta{display:flex;align-items:center;gap:10px;font-size:13px;color:#556b82;flex:none}",
+      ".hub-free{background:#eaf3ff;color:#0070f2;border-radius:10px;padding:1px 8px;font-weight:700;font-size:12px}",
+      ".hub-ok{color:#188918;font-weight:700}",
+      ".hub-lock{display:inline-flex}",
+      ".hub-reading{font-size:15px;line-height:1.6}",
+      ".hub-reading h3{font-size:17px;margin:18px 0 6px}",
+      ".hub-reading ul{padding-left:20px}",
+      ".hub-lesson-actions{border-top:1px solid #eee;padding-top:16px}",
+      ".hub-vlib{background:#f5f6f7;font-family:72,Arial,Helvetica,sans-serif;color:#1d2d3e}",
+      ".hub-vlib .hub-strip-head h2{font-size:30px}",
+      ".hub-chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;margin:0 0 8px}",
+      ".hub-chips button{flex:none;border:1px solid #d5dadd;background:#fff;border-radius:16px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:#1d2d3e}",
+      ".hub-chips button.on{background:#0070f2;border-color:#0070f2;color:#fff}",
+      ".hub-vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}",
+      ".hub-vcard{display:flex;flex-direction:column;gap:6px;text-align:left;border:0;background:#fff;border-radius:12px;overflow:hidden;padding:0 0 14px;cursor:pointer;font:inherit;color:#1d2d3e;box-shadow:0 1px 4px rgba(30,45,60,.1)}",
+      ".hub-vcard:hover{box-shadow:0 6px 18px rgba(30,45,60,.16)}",
+      ".hub-vthumb{position:relative;display:block;aspect-ratio:16/9;background:#0a2a52}",
+      ".hub-vthumb img{width:100%;height:100%;object-fit:cover;display:block}",
+      ".hub-vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px;box-sizing:border-box}",
+      ".hub-vtopic{font-size:12px;color:#0070f2;font-weight:700;padding:4px 14px 0}",
+      ".hub-vtitle{font-size:15px;font-weight:700;line-height:1.35;padding:0 14px}",
+      ".hub-vin{align-self:flex-start;margin:0 14px;background:#fff6d6;color:#7a5a00;border-radius:4px;font-size:11px;font-weight:700;padding:2px 6px}",
+      ".hub-cross{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;border-top:1px solid #eee;margin-top:14px;padding-top:14px}",
+      ".hub-cross a{color:#0070f2;font-weight:700;text-decoration:none}.hub-cross a.hub-btn{color:#fff}",
+      ".hub-ml{max-width:1180px;margin:0 auto 32px;padding:0 28px;font-family:72,Arial,Helvetica,sans-serif;color:#1d2d3e;box-sizing:border-box}",
+      ".hub-ml .hub-block{margin-top:20px}",
+      ".ml-body > .hub-ml{padding:0;max-width:none;margin-bottom:24px}",
+      ".hub-plancard{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#0a2a52,#0057d2);color:#fff;border-radius:16px;padding:22px 26px}",
+      ".hub-plancard h3{font-size:22px;font-weight:400;margin:0 0 6px;color:#fff}",
+      ".hub-plancard .hub-kicker{color:#9fd4ff}.hub-plancard .hub-seat{color:#e3efff;margin:0;max-width:640px}",
+      ".hub-plancard .hub-btn{width:auto;margin:0}.hub-plancard .hub-btn.secondary{background:transparent;color:#fff;border-color:#fff}",
+      ".hub-ml-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}",
+      ".hub-ml-head h2{margin:0!important}",
+      ".hub-ml-head a{color:#0070f2;font-weight:700;text-decoration:none;font-size:14px}",
+      ".hub-ml-row{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #eee;text-decoration:none;color:#1d2d3e}",
+      ".hub-ml-row img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}",
+      ".hub-ml-info{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}",
+      ".hub-ml-info .hub-seat{margin:0}.hub-ml-info .hub-progress{display:block;margin:0;max-width:360px}",
+      ".hub-vrail{grid-auto-columns:minmax(230px,1fr)}",
+      ".hub-table{font-size:14px;overflow-x:auto}",
+      ".hub-tr{display:grid;grid-template-columns:1.1fr 2.4fr 1fr .8fr 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #eee;align-items:center;min-width:560px}",
+      ".hub-th{color:#556b82;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}",
+      "@media(max-width:640px){.hub-ml{padding:0 16px}.hub-ml-row img{width:88px}.hub-ml-row .hub-btn{display:none}.hub-plancard{padding:18px}}",
       "@media(max-width:900px){.hub-layout{grid-template-columns:1fr}.hub-side{position:static}}",
+      "@media(max-width:640px){.hub-wrap{padding:16px 16px 48px}.hub-hero{padding:20px 18px 8px}.hub-hero h1{font-size:26px}.hub-panel{padding:8px 18px 22px}" +
+        ".hub-modal{padding:20px 18px}.hub-modal.video{padding:14px 12px 18px}.hub-checkout{grid-template-columns:1fr}.hub-learn{grid-template-columns:1fr}" +
+        ".hub-strip{padding:18px}.hub-strip-head h2{font-size:22px}.hub-actions{flex-wrap:wrap}.hub-actions .hub-btn{flex:1}.hub-lmeta span:last-child{display:none}.hub-overlay{padding:10px}}",
     ].join("");
     document.head.appendChild(style);
   }
@@ -324,31 +611,128 @@
     overlay.id = "hub-overlay";
     overlay.className = "hub-overlay";
     overlay.innerHTML = '<div class="hub-modal" id="hub-modal"></div>';
-    overlay.addEventListener("click", function (e) { if (e.target === overlay) overlay.classList.remove("open"); });
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && overlay.classList.contains("open")) closeModal(); });
     document.body.appendChild(overlay);
     return overlay;
   }
 
-  function openModal(html) {
+  function openModal(html, cls) {
     ensureStyles();
     var overlay = modalShell();
-    document.getElementById("hub-modal").innerHTML = html;
+    stopPlayer();
+    var modal = document.getElementById("hub-modal");
+    modal.className = "hub-modal" + (cls ? " " + cls : "");
+    modal.innerHTML = html;
     overlay.classList.add("open");
     return overlay;
   }
 
   function closeModal() {
+    stopPlayer();
     var overlay = document.getElementById("hub-overlay");
     if (overlay) overlay.classList.remove("open");
+  }
+
+  var VENDOR = "/captured/training/assets/learning/vendor/";
+  var player = null;
+  var vjsPromise = null;
+  var LOCK = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9h-2zm-8 0V7a3 3 0 0 1 6 0v2H9z"/></svg>';
+
+  function stopPlayer() {
+    if (player) {
+      try { player.dispose(); } catch (e) {}
+      player = null;
+    }
+  }
+
+  function loadVideoJs() {
+    if (window.videojs) return Promise.resolve(window.videojs);
+    if (!vjsPromise) {
+      vjsPromise = new Promise(function (resolve, reject) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = VENDOR + "video-js.min.css";
+        document.head.appendChild(link);
+        var script = document.createElement("script");
+        script.src = VENDOR + "video.min.js";
+        script.onload = function () { resolve(window.videojs); };
+        script.onerror = function () { vjsPromise = null; reject(new Error("The video player could not load.")); };
+        document.head.appendChild(script);
+      });
+    }
+    return vjsPromise;
+  }
+
+  var videosPromise = null;
+  function videoLibrary() {
+    if (!videosPromise) {
+      videosPromise = fetch("/captured/training/assets/learning/hub-videos.json")
+        .then(function (r) { if (!r.ok) throw new Error("videos"); return r.json(); })
+        .catch(function () { videosPromise = null; return []; });
+    }
+    return videosPromise;
+  }
+
+  function playVideo(video, opts) {
+    opts = opts || {};
+    openModal(
+      '<div class="hub-player-head"><div><p class="hub-kicker">' + esc(opts.kicker || video.topicLabel || "Video") + "</p><h2>" + esc(opts.title || video.title) + "</h2></div>" +
+      '<button type="button" class="hub-x" id="hub-player-close" aria-label="Close">×</button></div>' +
+      '<div class="hub-player"><video id="hub-vjs" class="video-js vjs-big-play-centered" controls playsinline preload="auto"' +
+      (video.poster ? ' poster="' + esc(video.poster) + '"' : "") + "></video></div>" +
+      (opts.body || (video.description ? '<p class="hub-lead hub-vdesc">' + esc(video.description) + "</p>" : "")) +
+      (opts.footer || ""),
+      "video"
+    );
+    document.getElementById("hub-player-close").onclick = closeModal;
+    if (opts.bind) opts.bind();
+    loadVideoJs().then(function (videojs) {
+      var el = document.getElementById("hub-vjs");
+      if (!el) return;
+      player = videojs(el, {
+        fluid: true,
+        aspectRatio: "16:9",
+        playbackRates: [0.75, 1, 1.25, 1.5, 2],
+        html5: { vhs: { overrideNative: !(videojs.browser && videojs.browser.IS_SAFARI) } },
+      });
+      player.src({ src: video.source, type: "application/x-mpegURL" });
+      player.on("ended", function () { if (opts.onEnded) opts.onEnded(); });
+      player.ready(function () {
+        var p = player.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+    }).catch(function (err) { toast(err.message); });
+  }
+
+  function lessonCount(course) {
+    return (course.modules || []).reduce(function (n, m) { return n + m.lessons.length; }, 0);
+  }
+
+  function premiumCard(course) {
+    var owned = hasAccess(course);
+    var tag = owned ? (subscribed() ? "Included" : "Purchased") : money(course.price);
+    return '<div class="hub-card hub-pcard"><a href="/learning/courses/' + esc(course.slug) + '">' +
+      '<span class="hub-pimg">' + (course.poster ? '<img loading="lazy" alt="" src="' + esc(course.poster) + '">' : "") +
+      '<span class="hub-ptag">Premium</span></span>' +
+      '<span class="hub-pbody"><span class="hub-pmeta">' + esc([course.level, course.hours ? course.hours + " hr" : "", lessonCount(course) + " lessons"].filter(Boolean).join(" · ")) + "</span>" +
+      '<span class="hub-ptitle">' + esc(course.title) + "</span>" +
+      '<span class="hub-pdesc">' + esc(course.description) + "</span>" +
+      '<span class="hub-pfoot"><span class="hub-rating">★ ' + esc(course.rating || "4.6") + " <em>(" + Number(course.learners || 0).toLocaleString("en-US") + ")</em></span>" +
+      '<strong class="' + (owned ? "hub-owned" : "") + '">' + esc(tag) + "</strong></span></span></a></div>";
   }
 
   var catalogPromise = null;
   function catalog() {
     if (!catalogPromise) {
-      catalogPromise = fetch("/captured/training/assets/learning/hub-courses.json").then(function (r) {
-        if (!r.ok) throw new Error("catalog");
-        return r.json();
-      });
+      var base = "/captured/training/assets/learning/";
+      catalogPromise = Promise.all([
+        fetch(base + "hub-courses.json").then(function (r) {
+          if (!r.ok) throw new Error("catalog");
+          return r.json();
+        }),
+        fetch(base + "hub-premium.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
+      ]).then(function (res) { return res[1].concat(res[0]); });
     }
     return catalogPromise;
   }
@@ -369,6 +753,7 @@
   }
 
   function card(course) {
+    if (course.premium) return premiumCard(course);
     var bits = [course.level, course.code, course.hours ? course.hours + " hr" : ""].filter(Boolean);
     var mine = enrolledByTitle[normTitle(course.title)];
     var progress = progressFor(course);
@@ -458,14 +843,14 @@
 
   async function addCourse(course) {
     var key = normTitle(course.title);
-    if (!enrolledByTitle[key] && seatsUsed() >= ENROLL_LIMIT) {
+    if (!course.premium && !enrolledByTitle[key] && seatsUsed() >= ENROLL_LIMIT) {
       throw new Error("You can have 3 courses in progress. Complete or remove one before adding another.");
     }
     var row = await call("/me/learnings", { method: "POST", body: { title: course.title, kind: course.type === "Learning Journey" ? "journey" : "course" } });
     await call("/me/saved", { method: "POST", body: { title: course.title, url: "/learning/courses/" + course.slug } });
     enrolledByTitle[key] = row;
     if (!progressMap[course.slug]) {
-      await saveProgress(course.slug, { done: [], total: 8, title: course.title, lastUnit: 0 });
+      await saveProgress(course.slug, { done: [], total: course.modules ? lessonCount(course) : 8, title: course.title, lastUnit: 0 });
     }
     return row;
   }
@@ -487,23 +872,57 @@
     var courses = [];
     try { courses = await catalog(); } catch (e) { return; }
     await loadLearningState();
+    try { await syncAccess(); } catch (e) {}
+    var premium = courses.filter(function (c) { return c.premium; });
+    var strip = document.createElement("section");
+    strip.className = "hub-strip";
+    function paintStrip() {
+      strip.innerHTML = '<div class="hub-strip-head"><div><p class="hub-kicker">SAP Learning Hub premium</p>' +
+        "<h2>Professional programs with expert video lessons</h2>" +
+        "<p>Buy a single program, or subscribe to SAP Learning Hub to unlock all " + premium.length + " programs, live sessions, practice systems and certification attempts.</p></div>" +
+        '<div class="hub-strip-cta">' + (subscribed()
+          ? '<span class="hub-badge">Subscription active</span>'
+          : '<button class="hub-btn" type="button" id="hub-strip-sub">Subscribe · €249/year</button>') +
+        '<button class="hub-btn secondary" type="button" id="hub-strip-all">View all premium</button></div></div>' +
+        '<div class="hub-rail">' + premium.slice(0, 8).map(premiumCard).join("") + "</div>";
+    }
+    if (premium.length) {
+      paintStrip();
+      grid.parentNode.insertBefore(strip, grid);
+    }
     var toolbar = document.createElement("div");
     toolbar.className = "hub-toolbar";
     toolbar.innerHTML = '<input id="hub-q" type="search" placeholder="Search courses" aria-label="Search courses">' +
       '<select id="hub-level" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>' +
       '<select id="hub-type" aria-label="Type"><option value="">All types</option><option>Course</option><option>Learning Journey</option></select>' +
+      '<select id="hub-access" aria-label="Access"><option value="">Free and premium</option><option value="free">Free courses</option><option value="premium">Premium courses</option></select>' +
       '<label class="hub-mini" style="position:static"><input type="checkbox" id="hub-mine"> My courses</label>';
     grid.parentNode.insertBefore(toolbar, grid);
+    var params = new URLSearchParams(location.search);
+    if (params.get("access") === "premium" || params.get("access") === "free") toolbar.querySelector("#hub-access").value = params.get("access");
+    if (params.get("q")) toolbar.querySelector("#hub-q").value = params.get("q");
+    strip.addEventListener("click", function (e) {
+      if (e.target.closest("#hub-strip-sub")) subscribeModal(function () { paintStrip(); render(); });
+      if (e.target.closest("#hub-strip-all")) {
+        toolbar.querySelector("#hub-access").value = "premium";
+        shown = PAGE;
+        render();
+        toolbar.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
     var shown = PAGE;
     function render() {
       var q = toolbar.querySelector("#hub-q").value.trim().toLowerCase();
       var level = toolbar.querySelector("#hub-level").value;
       var type = toolbar.querySelector("#hub-type").value;
       var onlyMine = toolbar.querySelector("#hub-mine").checked;
+      var accessFilter = toolbar.querySelector("#hub-access").value;
       var filtered = courses.filter(function (c) {
         if (onlyMine && !enrolledByTitle[normTitle(c.title)]) return false;
         if (level && c.level !== level) return false;
         if (type && c.type !== type) return false;
+        if (accessFilter === "premium" && !c.premium) return false;
+        if (accessFilter === "free" && c.premium) return false;
         if (!q) return true;
         return (c.title + " " + c.description + " " + c.product + " " + c.code).toLowerCase().indexOf(q) >= 0;
       });
@@ -590,6 +1009,7 @@
       product: "SAP",
       type: "Course",
     };
+    if (course.premium) { mountPremium(root, course, courses); return; }
     var units = unitsFor(course);
     var openUnit = 0;
     var currentTab = "overview";
@@ -803,25 +1223,447 @@
     } catch (e) {}
   }
 
+  async function mountPremium(root, course, courses) {
+    var flat = [];
+    course.modules.forEach(function (m, mi) {
+      m.lessons.forEach(function (l) { flat.push({ module: mi, lesson: l, index: flat.length }); });
+    });
+    var videos = {};
+    (await videoLibrary()).forEach(function (v) { videos[v.id] = v; });
+    var done = [];
+    var enrolled = null;
+    var openModule = 0;
+    var tab = "overview";
+    document.title = course.title + " | SAP Learning";
+
+    function totalMinutes() { return flat.reduce(function (n, x) { return n + (x.lesson.minutes || 0); }, 0); }
+    function duration(min) { var h = Math.floor(min / 60), m = min % 60; return (h ? h + " h " : "") + (m ? m + " min" : ""); }
+    function unlocked(i) { return i === 0 || hasAccess(course); }
+    function nextIndex() { for (var i = 0; i < flat.length; i++) if (done.indexOf(i) < 0) return i; return -1; }
+    function pct() { return flat.length ? Math.round(done.length / flat.length * 100) : 0; }
+    function count(type) { return flat.filter(function (x) { return x.lesson.type === type; }).length; }
+    function goals() {
+      return (course.objectives || "").split(/(?<=\.)\s+/).map(function (t) { return t.trim(); }).filter(function (t) { return t.length > 20; });
+    }
+
+    function buy() {
+      paymentPopup(course.title, {
+        kind: "course", product: course.title, slug: course.slug, value: course.price, lessons: flat.length,
+        onDone: function (go) { paint(); if (go) openLesson(Math.max(nextIndex(), 0)); },
+      });
+    }
+    function subscribe() {
+      subscribeModal(function (go) { paint(); if (go) openLesson(Math.max(nextIndex(), 0)); });
+    }
+
+    function lockedModal(i) {
+      openModal(
+        '<p class="hub-kicker">' + LOCK + " Premium lesson</p><h2>" + esc(flat[i].lesson.title) + "</h2>" +
+        '<p class="hub-lead">This lesson is part of <strong>' + esc(course.title) + "</strong>. Buy the course for " + esc(money(course.price)) +
+        ", or subscribe to SAP Learning Hub to unlock every premium course.</p>" +
+        '<div class="hub-actions"><button class="hub-btn secondary" type="button" id="hub-lk-sub">Subscribe</button><button class="hub-btn" type="button" id="hub-lk-buy">Buy now · ' + esc(money(course.price)) + "</button></div>"
+      );
+      document.getElementById("hub-lk-buy").onclick = buy;
+      document.getElementById("hub-lk-sub").onclick = subscribe;
+    }
+
+    function footer(i) {
+      var owned = hasAccess(course);
+      var finished = done.indexOf(i) >= 0;
+      return '<div class="hub-actions hub-lesson-actions">' +
+        (i > 0 ? '<button class="hub-btn secondary" type="button" id="hub-l-prev">Previous</button>' : "") +
+        (owned
+          ? '<button class="hub-btn" type="button" id="hub-l-done">' + (i === flat.length - 1 ? (finished ? "Close" : "Complete course") : (finished ? "Next lesson" : "Mark complete and continue")) + "</button>"
+          : '<button class="hub-btn" type="button" id="hub-l-buy">Unlock full course · ' + esc(money(course.price)) + "</button>") +
+        "</div>";
+    }
+    function bindFooter(i) {
+      var prev = document.getElementById("hub-l-prev");
+      if (prev) prev.onclick = function () { openLesson(i - 1); };
+      var next = document.getElementById("hub-l-done");
+      if (next) next.onclick = function () { complete(i); };
+      var unlock = document.getElementById("hub-l-buy");
+      if (unlock) unlock.onclick = buy;
+    }
+    function kicker(i) {
+      return course.modules[flat[i].module].title + " · Lesson " + (i + 1) + " of " + flat.length;
+    }
+
+    function openLesson(i) {
+      if (i < 0 || i >= flat.length) return;
+      if (!unlocked(i)) { lockedModal(i); return; }
+      var lesson = flat[i].lesson;
+      var video = lesson.type === "video" && videos[lesson.video];
+      if (video) {
+        playVideo(video, {
+          kicker: kicker(i),
+          title: lesson.title,
+          footer: footer(i),
+          bind: function () { bindFooter(i); },
+          onEnded: function () { if (hasAccess(course) && done.indexOf(i) < 0) mark(i, true); },
+        });
+        return;
+      }
+      if (lesson.type === "quiz") { quiz(i); return; }
+      var points = goals();
+      var mod = course.modules[flat[i].module].title.replace(/^\d+\.\s*/, "");
+      openModal(
+        '<p class="hub-kicker">' + esc(kicker(i)) + "</p><h2>" + esc(lesson.title) + "</h2>" +
+        '<div class="hub-reading"><p>This reading summarizes the <strong>' + esc(mod.toLowerCase()) + "</strong> module of " + esc(course.title) +
+        ". Use it to review the ideas from the videos before you continue.</p>" +
+        "<h3>Key takeaways</h3><ul>" + points.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>" +
+        "<h3>Apply it</h3><p>Think of one business process in your organization that uses " + esc(course.product || "SAP solutions") +
+        ". Write down where the capabilities shown in this module would remove manual steps, and who would benefit first.</p>" +
+        '<p class="hub-seat">Estimated reading time: ' + esc(lesson.minutes || 10) + " min</p></div>" + footer(i),
+        "wide"
+      );
+      bindFooter(i);
+    }
+
+    function quiz(i) {
+      var questions = [
+        { q: "Which solution area does this module focus on?", options: [course.product || "SAP solutions", "Consumer video games", "Office printing"], answer: 0 },
+        { q: "What is the best next step after a module?", options: ["Apply what you learned in a guided scenario", "Skip the remaining lessons", "Uninstall the system"], answer: 0 },
+        { q: "Where is your progress saved?", options: ["In My Learning, on your SAP account", "Nowhere", "Only on a printed certificate"], answer: 0 },
+      ];
+      openModal(
+        '<p class="hub-kicker">' + esc(kicker(i)) + "</p><h2>" + esc(flat[i].lesson.title) + "</h2>" +
+        '<p class="hub-lead">Answer at least 2 of 3 questions correctly to complete this lesson.</p>' +
+        questions.map(function (item, qi) {
+          return '<div class="hub-q"><strong>' + (qi + 1) + ". " + esc(item.q) + "</strong>" +
+            item.options.map(function (opt, oi) { return '<label><input type="radio" name="hub-q' + qi + '" value="' + oi + '"> ' + esc(opt) + "</label>"; }).join("") + "</div>";
+        }).join("") +
+        '<p class="hub-error" id="hub-quiz-msg" role="status"></p>' +
+        '<div class="hub-actions"><button class="hub-btn secondary" type="button" id="hub-quiz-close">Close</button><button class="hub-btn" type="button" id="hub-quiz-go">Submit answers</button></div>',
+        "wide"
+      );
+      document.getElementById("hub-quiz-close").onclick = closeModal;
+      document.getElementById("hub-quiz-go").onclick = function () {
+        var right = 0, answered = 0;
+        questions.forEach(function (item, qi) {
+          var picked = document.querySelector('input[name="hub-q' + qi + '"]:checked');
+          if (picked) { answered++; if (Number(picked.value) === item.answer) right++; }
+        });
+        var msg = document.getElementById("hub-quiz-msg");
+        if (answered < questions.length) { msg.textContent = "Answer every question."; return; }
+        if (right < 2) { msg.textContent = "You got " + right + " of 3. Review the module and try again."; return; }
+        toast("Passed: " + right + " of 3 correct.");
+        complete(i);
+      };
+    }
+
+    async function mark(i, quiet) {
+      if (done.indexOf(i) < 0) done = done.concat([i]).sort(function (a, b) { return a - b; });
+      try {
+        if (!enrolled) enrolled = await addCourse(course);
+        var nxt = nextIndex();
+        await saveProgress(course.slug, { done: done, total: flat.length, title: course.title, lastUnit: nxt < 0 ? flat.length - 1 : nxt });
+        if (nxt < 0 && enrolled && enrolled.status !== "completed") {
+          enrolled = await call("/me/learnings/" + enrolled.id, { method: "PATCH", body: { status: "completed" } });
+          enrolledByTitle[normTitle(course.title)] = enrolled;
+        }
+      } catch (err) { if (!quiet && err.message) toast(err.message); }
+      paint();
+    }
+
+    async function complete(i) {
+      if (!hasAccess(course)) { buy(); return; }
+      await mark(i);
+      if (i + 1 < flat.length) openLesson(i + 1);
+      else { closeModal(); toast(nextIndex() < 0 ? "Course completed. Well done!" : "Saved."); }
+    }
+
+    function paint() {
+      var owned = hasAccess(course);
+      var nxt = nextIndex();
+      var p = pct();
+      var meta = [course.level, course.code, duration(totalMinutes()), flat.length + " lessons", "★ " + (course.rating || "4.6") + " (" + Number(course.learners || 0).toLocaleString("en-US") + " learners)"];
+      var side = owned
+        ? '<span class="hub-badge">' + (subscribed() ? "Included in your subscription" : "Purchased") + "</span>" +
+          '<h2 style="margin-top:12px">' + (p === 100 ? "Completed" : p ? "In progress" : "Ready to start") + "</h2>" +
+          '<div class="hub-progress" aria-hidden="true"><span style="width:' + p + '%"></span></div>' +
+          "<p>" + done.length + " of " + flat.length + " lessons · " + p + "% complete</p>" +
+          (nxt >= 0 ? "<p>Next: " + esc(flat[nxt].lesson.title) + "</p>" : "") +
+          '<button class="hub-btn" type="button" id="hub-p-go">' + (nxt < 0 ? "Review course" : done.length ? "Continue learning" : "Start course") + "</button>"
+        : '<div class="hub-price">' + esc(money(course.price)) + "</div><p>One-time purchase · lifetime access</p>" +
+          '<button class="hub-btn" type="button" id="hub-p-buy">Buy now</button>' +
+          '<button class="hub-btn secondary" type="button" id="hub-p-sub">Subscribe to SAP Learning Hub</button>' +
+          '<p class="hub-seat" style="margin-top:12px">Or get this course and every other premium course with an SAP Learning Hub subscription from €249 per year.</p>';
+      var related = courses.filter(function (c) { return c.premium && c.slug !== course.slug; });
+      related.sort(function (a, b) { return (b.category === course.category) - (a.category === course.category); });
+      root.innerHTML =
+        '<div class="hub-wrap"><p class="hub-crumbs"><a href="/learning">Home</a> / <a href="/learning/courses">Courses</a> / <a href="/learning/courses?access=premium">Premium</a> / ' + esc(course.title) + "</p>" +
+        '<div class="hub-layout"><div><div class="hub-hero"><p class="hub-kicker">Premium course · ' + esc(course.product || "SAP") + "</p><h1>" + esc(course.title) + "</h1>" +
+        '<p class="hub-lead" style="font-size:18px">' + esc(course.description) + "</p>" +
+        '<ul class="hub-meta">' + meta.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" +
+        '<p class="hub-seat">Created by ' + esc(course.instructor || "SAP Learning experts") + " · English · Updated " + esc(new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" })) + "</p>" +
+        '<div class="hub-tabs"><button type="button" data-tab="overview">Overview</button><button type="button" data-tab="content">Course content</button></div></div>' +
+        '<div class="hub-panel" id="hub-panel"></div></div>' +
+        '<aside class="hub-side hub-buy"><button type="button" class="hub-buy-img" data-lesson="0" aria-label="Preview this course">' +
+        (course.poster ? '<img alt="" src="' + esc(course.poster) + '">' : "") + '<span class="hub-vplay">▶</span><span class="hub-buy-cap">Preview this course</span></button>' +
+        side +
+        "<h3>This course includes</h3><ul class=\"hub-incl\">" +
+        "<li>" + count("video") + " expert video lessons</li><li>" + count("reading") + " readings</li><li>" + count("quiz") + " knowledge checks</li>" +
+        "<li>Record of completion in My Learning</li><li>Access on desktop and mobile</li></ul></aside></div>" +
+        '<section class="hub-block"><h2>More premium courses</h2><p class="hub-seat">Included with an SAP Learning Hub subscription.</p>' +
+        '<div class="hub-rail">' + related.slice(0, 4).map(premiumCard).join("") + "</div></section></div>";
+
+      var panel = document.getElementById("hub-panel");
+      function show(next) {
+        tab = next;
+        root.querySelectorAll(".hub-tabs button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-tab") === tab); });
+        if (tab === "content") {
+          panel.innerHTML = "<h2>Course content</h2><p class=\"hub-seat\">" + course.modules.length + " modules · " + flat.length + " lessons · " + duration(totalMinutes()) + " total" +
+            (owned ? "" : " · The first lesson is a free preview") + "</p>" +
+            course.modules.map(function (m, mi) {
+              var items = flat.filter(function (x) { return x.module === mi; });
+              var finished = items.filter(function (x) { return done.indexOf(x.index) >= 0; }).length;
+              var mins = items.reduce(function (n, x) { return n + (x.lesson.minutes || 0); }, 0);
+              return '<div class="hub-unit' + (openModule === mi ? " current" : "") + '"><button type="button" data-module="' + mi + '"><span>' + esc(m.title) + "</span>" +
+                '<span class="hub-seat" style="margin:0">' + (owned ? finished + "/" : "") + items.length + " lessons · " + duration(mins) + " " + (openModule === mi ? "−" : "+") + "</span></button>" +
+                (openModule === mi ? '<div class="hub-lessons">' + items.map(function (x) {
+                  var free = x.index === 0 && !owned;
+                  var isDone = done.indexOf(x.index) >= 0;
+                  var icon = x.lesson.type === "video" ? "▶" : x.lesson.type === "quiz" ? "?" : "≡";
+                  var right = isDone ? '<span class="hub-ok">✓</span>' : free ? '<span class="hub-free">Preview</span>' : unlocked(x.index) ? "" : '<span class="hub-lock">' + LOCK + "</span>";
+                  return '<button type="button" class="hub-lesson' + (unlocked(x.index) ? "" : " locked") + (isDone ? " done" : "") + '" data-lesson="' + x.index + '">' +
+                    '<span class="hub-licon">' + icon + '</span><span class="hub-ltitle">' + esc(x.lesson.title) + '</span><span class="hub-lmeta">' + right + "<span>" + esc(x.lesson.minutes || 5) + " min</span></span></button>";
+                }).join("") + "</div>" : "") + "</div>";
+            }).join("");
+        } else {
+          panel.innerHTML = "<h2>What you'll learn</h2><ul class=\"hub-learn\">" + goals().map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>" +
+            "<h2>About this course</h2><p>" + esc(course.description) + " The course combines short expert videos from SAP with readings and knowledge checks, organized into " +
+            course.modules.length + " modules you can finish at your own pace.</p>" +
+            "<h2>Who this course is for</h2><ul><li>Business and IT professionals working with " + esc(course.product || "SAP solutions") + "</li><li>Consultants and partners preparing customer projects</li><li>Anyone preparing for related SAP Certification exams</li></ul>" +
+            "<h2>Requirements</h2><p>Basic familiarity with business processes. No SAP system access is needed.</p>";
+        }
+      }
+      show(tab);
+      root.onclick = function (e) {
+        var t = e.target.closest ? e.target : e.target.parentNode;
+        var tabBtn = t.closest("[data-tab]");
+        if (tabBtn) { show(tabBtn.getAttribute("data-tab")); return; }
+        var modBtn = t.closest("[data-module]");
+        if (modBtn) { var mi = Number(modBtn.getAttribute("data-module")); openModule = openModule === mi ? -1 : mi; show("content"); return; }
+        var lessonBtn = t.closest("[data-lesson]");
+        if (lessonBtn) { openLesson(Number(lessonBtn.getAttribute("data-lesson"))); return; }
+        if (t.closest("#hub-p-buy")) { buy(); return; }
+        if (t.closest("#hub-p-sub")) { subscribe(); return; }
+        if (t.closest("#hub-p-go")) {
+          var n = nextIndex();
+          openModule = flat[Math.max(n, 0)].module;
+          show("content");
+          openLesson(Math.max(n, 0));
+        }
+      };
+    }
+
+    paint();
+    if (readSession()) {
+      try {
+        await loadLearningState();
+        await syncAccess();
+        enrolled = enrolledByTitle[normTitle(course.title)] || null;
+        var saved = progressFor(course);
+        done = ((saved && saved.done) || []).map(Number).filter(function (n, i, all) { return n >= 0 && n < flat.length && all.indexOf(n) === i; });
+        if (done.length) { var nx = nextIndex(); openModule = flat[Math.max(nx, 0)].module; }
+      } catch (e) {}
+      paint();
+    }
+  }
+
+  /* Video library on /learning/videos: search, topic filter and an in-page player. */
+  async function mountVideos() {
+    if (location.pathname.replace(/\/$/, "") !== "/learning/videos") return;
+    var grid = document.querySelector(".Grid_gridWrapper__zbeq0");
+    var anchor = grid ? grid.closest("section") || grid.parentNode : document.querySelector("main");
+    if (!anchor) return;
+    ensureStyles();
+    var list = await videoLibrary();
+    if (!list.length) return;
+    var courses = [];
+    try { courses = await catalog(); } catch (e) {}
+    var courseFor = {};
+    courses.forEach(function (c) {
+      (c.modules || []).forEach(function (m) { m.lessons.forEach(function (l) { if (l.video && !courseFor[l.video]) courseFor[l.video] = c; }); });
+    });
+    var topics = {};
+    list.forEach(function (v) { topics[v.topic] = topics[v.topic] || { label: v.topicLabel, n: 0 }; topics[v.topic].n++; });
+    var keys = Object.keys(topics).sort(function (a, b) { return topics[b].n - topics[a].n; });
+    var box = document.createElement("section");
+    box.className = "hub-vlib";
+    box.innerHTML = '<div class="hub-wrap" style="padding-bottom:24px"><div class="hub-strip-head"><div><p class="hub-kicker">Video library</p><h2>Watch SAP expert videos</h2>' +
+      "<p>" + list.length + " product demos, solution overviews and customer stories. Free to watch, right here.</p></div></div>" +
+      '<div class="hub-toolbar"><input id="hub-vq" type="search" placeholder="Search videos" aria-label="Search videos">' +
+      '<select id="hub-vsort" aria-label="Sort"><option value="">Most relevant</option><option value="az">Title A–Z</option></select></div>' +
+      '<div class="hub-chips" role="group" aria-label="Topics"><button type="button" class="on" data-topic="">All (' + list.length + ")</button>" +
+      keys.map(function (k) { return '<button type="button" data-topic="' + esc(k) + '">' + esc(topics[k].label) + " (" + topics[k].n + ")</button>"; }).join("") + "</div>" +
+      '<div class="hub-vgrid" id="hub-vgrid"></div><div class="hub-more" id="hub-vmore"></div></div>';
+    anchor.parentNode.insertBefore(box, anchor);
+    var topic = "";
+    var shown = 12;
+    var q = new URLSearchParams(location.search).get("q");
+    if (q) box.querySelector("#hub-vq").value = q;
+    function render() {
+      var term = box.querySelector("#hub-vq").value.trim().toLowerCase();
+      var rows = list.filter(function (v) {
+        if (topic && v.topic !== topic) return false;
+        return !term || (v.title + " " + v.description + " " + v.topicLabel).toLowerCase().indexOf(term) >= 0;
+      });
+      if (box.querySelector("#hub-vsort").value === "az") rows = rows.slice().sort(function (a, b) { return a.title.localeCompare(b.title); });
+      box.querySelector("#hub-vgrid").innerHTML = rows.slice(0, shown).map(function (v) {
+        return '<button type="button" class="hub-vcard" data-vid="' + esc(v.id) + '"><span class="hub-vthumb">' +
+          (v.poster ? '<img loading="lazy" alt="" src="' + esc(v.poster) + '">' : "") + '<span class="hub-vplay">▶</span></span>' +
+          '<span class="hub-vtopic">' + esc(v.topicLabel) + '</span><span class="hub-vtitle">' + esc(v.title) + "</span>" +
+          (courseFor[v.id] ? '<span class="hub-vin">In premium course</span>' : "") + "</button>";
+      }).join("") || '<p class="hub-seat">No videos match that search.</p>';
+      box.querySelector("#hub-vmore").innerHTML = rows.length > shown
+        ? '<button class="hub-btn" style="width:auto" type="button" id="hub-vshow">Show more (' + Math.min(shown, rows.length) + " of " + rows.length + ")</button>"
+        : '<p class="hub-seat">' + rows.length + " videos</p>";
+    }
+    box.addEventListener("input", function () { shown = 12; render(); });
+    box.addEventListener("click", function (e) {
+      var chip = e.target.closest("[data-topic]");
+      if (chip) {
+        topic = chip.getAttribute("data-topic");
+        box.querySelectorAll("[data-topic]").forEach(function (b) { b.classList.toggle("on", b === chip); });
+        shown = 12;
+        render();
+        return;
+      }
+      if (e.target.closest("#hub-vshow")) { shown += 12; render(); return; }
+      var cardEl = e.target.closest("[data-vid]");
+      if (!cardEl) return;
+      var v = list.find(function (x) { return x.id === cardEl.getAttribute("data-vid"); });
+      if (!v) return;
+      var c = courseFor[v.id];
+      playVideo(v, {
+        footer: c ? '<div class="hub-cross"><div><p class="hub-kicker">Part of a premium course</p><a href="/learning/courses/' + esc(c.slug) + '">' + esc(c.title) + "</a></div>" +
+          '<a class="hub-btn" style="width:auto" href="/learning/courses/' + esc(c.slug) + '">' + (hasAccess(c) ? "Continue course" : "View course · " + esc(money(c.price))) + "</a></div>" : "",
+      });
+    });
+    render();
+  }
+
+  /* My Learning: plan, premium courses, videos and order history. */
+  async function mountMyLearning() {
+    if (location.pathname.replace(/\/$/, "") !== "/learning/my-learning") return;
+    ensureStyles();
+    var heading = Array.prototype.find.call(document.querySelectorAll("h2"), function (h) { return /Enrolled courses/i.test(h.textContent); });
+    var anchor = heading ? (heading.closest("section") || heading.parentNode) : document.querySelector("main");
+    if (!anchor || document.getElementById("hub-ml")) return;
+    var box = document.createElement("section");
+    box.id = "hub-ml";
+    box.className = "hub-ml";
+    if (heading) anchor.parentNode.insertBefore(box, anchor);
+    else anchor.insertBefore(box, anchor.firstChild);
+
+    var courses = [];
+    try { courses = await catalog(); } catch (e) {}
+    var premium = courses.filter(function (c) { return c.premium; });
+    var videos = await videoLibrary();
+    var signedIn = !!readSession();
+    var orders = [];
+    if (signedIn) {
+      try {
+        await loadLearningState();
+        await syncAccess();
+      } catch (e) {}
+      orders = ((await call("/me/orders", { quiet: true })) || []).filter(function (o) {
+        return (o.items || []).some(function (it) { return it.plan === "Course" || /Learning Hub/i.test(it.product + " " + it.plan); });
+      });
+    }
+
+    function date(value) {
+      if (!value) return "";
+      var d = new Date(value);
+      return isNaN(d) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function paint() {
+      var a = access();
+      var sub = signedIn && a.subscription && !/student/i.test(a.subscription.plan) ? a.subscription : null;
+      var mine = premium.filter(function (c) { return hasAccess(c); });
+      var plan = sub
+        ? '<div class="hub-plancard on"><div><p class="hub-kicker">Your subscription</p><h3>' + esc(sub.plan) + "</h3>" +
+          '<p class="hub-seat">Active' + (sub.since ? " since " + esc(date(sub.since)) : "") + (sub.renews ? " · Renews " + esc(date(sub.renews)) : "") +
+          " · " + (/professional/i.test(sub.plan) ? 6 : 4) + " certification attempts · All " + premium.length + " premium courses</p></div>" +
+          '<a class="hub-btn secondary" href="/learning/my-learning/subscription">Manage subscription</a></div>'
+        : '<div class="hub-plancard"><div><p class="hub-kicker">Your plan</p><h3>' + (signedIn ? "Free learning" : "Sign in to see your plan") + "</h3>" +
+          '<p class="hub-seat">Upgrade to SAP Learning Hub to unlock every premium course, expert video lessons, live sessions and certification attempts.</p></div>' +
+          '<div class="hub-strip-cta">' + (signedIn ? "" : '<a class="hub-btn secondary" href="/login?next=' + encodeURIComponent(location.pathname) + '">Sign in</a>') +
+          '<button class="hub-btn" type="button" id="hub-ml-sub">Subscribe · from €249/year</button></div></div>';
+
+      var myCourses = mine.length
+        ? '<div class="hub-ml-list">' + mine.map(function (c) {
+            var prog = progressFor(c);
+            var total = lessonCount(c);
+            var n = prog && prog.done ? prog.done.length : 0;
+            var p = total ? Math.round(n / total * 100) : 0;
+            return '<a class="hub-ml-row" href="/learning/courses/' + esc(c.slug) + '">' +
+              (c.poster ? '<img alt="" loading="lazy" src="' + esc(c.poster) + '">' : "") +
+              '<span class="hub-ml-info"><span class="hub-ptitle">' + esc(c.title) + "</span>" +
+              '<span class="hub-seat">' + n + " of " + total + " lessons · " + p + "% complete · " + (sub ? "Included in subscription" : "Purchased") + "</span>" +
+              '<span class="hub-progress"><span style="width:' + p + '%"></span></span></span>' +
+              '<span class="hub-btn" style="width:auto">' + (p === 100 ? "Review" : n ? "Continue" : "Start") + "</span></a>";
+          }).join("") + "</div>"
+        : '<p class="hub-seat">' + (signedIn ? "You haven't bought a premium course yet. Pick one below, or subscribe to unlock them all." : "Sign in to see the premium courses you bought.") + "</p>" +
+          '<div class="hub-rail">' + premium.slice(0, 6).map(premiumCard).join("") + "</div>";
+
+      var orderRows = signedIn
+        ? (orders.length
+          ? '<div class="hub-table" role="table"><div class="hub-tr hub-th" role="row"><span>Order</span><span>Item</span><span>Date</span><span>Total</span><span>Status</span></div>' +
+            orders.map(function (o) {
+              var item = (o.items || [])[0] || {};
+              return '<div class="hub-tr" role="row"><span>' + esc(o.order_number) + "</span><span>" + esc(item.product || "") + "</span><span>" + esc(date(o.created_at)) +
+                "</span><span>" + esc(money(o.total)) + '</span><span><span class="hub-badge">' + esc(o.status || "Completed") + "</span></span></div>";
+            }).join("") + "</div>"
+          : '<p class="hub-seat">No Learning Hub orders yet.</p>')
+        : '<p class="hub-seat">Sign in to see your orders and receipts.</p>';
+
+      var picks = videos.slice(0, 8);
+      box.innerHTML =
+        plan +
+        '<div class="hub-block"><div class="hub-ml-head"><h2>My premium courses</h2><a href="/learning/courses?access=premium">Browse premium courses</a></div>' + myCourses + "</div>" +
+        '<div class="hub-block"><div class="hub-ml-head"><h2>Videos for you</h2><a href="/learning/videos">Open video library (' + videos.length + ")</a></div>" +
+        '<div class="hub-rail hub-vrail">' + picks.map(function (v) {
+          return '<button type="button" class="hub-vcard" data-vid="' + esc(v.id) + '"><span class="hub-vthumb">' +
+            (v.poster ? '<img loading="lazy" alt="" src="' + esc(v.poster) + '">' : "") + '<span class="hub-vplay">▶</span></span>' +
+            '<span class="hub-vtopic">' + esc(v.topicLabel) + '</span><span class="hub-vtitle">' + esc(v.title) + "</span></button>";
+        }).join("") + "</div></div>" +
+        '<div class="hub-block"><div class="hub-ml-head"><h2>Orders and receipts</h2></div>' + orderRows + "</div>";
+    }
+
+    box.addEventListener("click", function (e) {
+      if (e.target.closest("#hub-ml-sub")) { subscribeModal(function () { paint(); }); return; }
+      var v = e.target.closest("[data-vid]");
+      if (v) {
+        var video = videos.find(function (x) { return x.id === v.getAttribute("data-vid"); });
+        if (video) playVideo(video);
+      }
+    });
+    paint();
+  }
+
   function certTitle() {
     var h1 = document.querySelector("h1");
     return h1 ? h1.textContent.trim() : document.title.replace(/\s*\|.*$/, "");
   }
 
-  function subscribeModal(onDone) {
+  function subscribeModal(onDone, intro) {
     openModal(
-      "<h2>Subscribe to get certified</h2>" +
-      '<p class="hub-lead">SAP Certification exam attempts are included with an SAP Learning Hub subscription. Choose a plan, then take the assessment for this certification.</p>' +
-      '<label class="hub-plan"><input type="radio" name="hub-plan" value="SAP Learning Hub" checked> <strong>SAP Learning Hub</strong><span>Digital learning, practice systems, live sessions, and 4 certification attempts.</span></label>' +
-      '<label class="hub-plan"><input type="radio" name="hub-plan" value="SAP Learning Hub, professional edition"> <strong>SAP Learning Hub, professional edition</strong><span>Everything in Learning Hub, plus 6 certification attempts and a cloud practice system.</span></label>' +
-      '<div class="hub-actions"><button class="hub-btn secondary" type="button" id="hub-sub-cancel" style="width:auto">Cancel</button><button class="hub-btn" type="button" id="hub-sub-go" style="width:auto">Subscribe</button></div>'
+      '<p class="hub-kicker">SAP Learning Hub</p><h2>Choose your subscription</h2>' +
+      '<p class="hub-lead">' + esc(intro || "One subscription unlocks every premium course and video lesson, plus live sessions, practice systems and SAP Certification exam attempts.") + "</p>" +
+      '<label class="hub-plan"><input type="radio" name="hub-plan" value="SAP Learning Hub" checked> <strong>SAP Learning Hub <b>€249 / year</b></strong><span>All premium courses and video lessons, live sessions, and 4 certification attempts.</span></label>' +
+      '<label class="hub-plan"><input type="radio" name="hub-plan" value="SAP Learning Hub, professional edition"> <strong>Professional edition <b>€1,200 / year</b></strong><span>Everything in SAP Learning Hub, plus 6 certification attempts, cloud practice systems and expert-led sessions.</span></label>' +
+      '<div class="hub-actions"><button class="hub-btn secondary" type="button" id="hub-sub-cancel">Cancel</button><button class="hub-btn" type="button" id="hub-sub-go">Continue to payment</button></div>'
     );
     document.getElementById("hub-sub-cancel").onclick = closeModal;
     document.getElementById("hub-sub-go").onclick = function () {
       var picked = document.querySelector('input[name="hub-plan"]:checked');
-      paymentPopup(picked ? picked.value : "SAP Learning Hub");
+      var plan = picked ? picked.value : "SAP Learning Hub";
+      paymentPopup(plan, { kind: "subscription", product: plan, plan: plan, value: planValue(plan), onDone: onDone });
     };
-    void onDone;
   }
 
   function assessmentModal(title) {
@@ -874,7 +1716,7 @@
     if (!readSession()) { loginRedirect(); return; }
     var sub = subscription();
     if (!sub) {
-      subscribeModal(function () { assessmentModal(title); });
+      subscribeModal(function (go) { if (go) assessmentModal(title); });
       return;
     }
     assessmentModal(title);
@@ -910,7 +1752,7 @@
       if (!plan) return;
       e.preventDefault();
       e.stopPropagation();
-      paymentPopup(plan);
+      paymentPopup(plan, { kind: "subscription", product: plan, plan: plan, value: planValue(plan) });
     }, true);
   }
 
@@ -972,6 +1814,8 @@
     releaseCookieBanner();
     mountCatalog();
     mountCourse();
+    mountVideos();
+    mountMyLearning();
     bindCertification();
     bindSubscriptions();
   }

@@ -76,3 +76,17 @@ def get_current_user(authorization: str | None = Header(default=None)) -> Curren
         _verified.clear()
     _verified[token] = (time.monotonic() + _TTL_SECONDS, current)
     return current
+
+
+def get_optional_user(authorization: str | None = Header(default=None)) -> CurrentUser | None:
+    """Return the signed-in user when a valid token is present, else ``None``.
+
+    The assistant is usable anonymously; this is only used to attach a lead to
+    an account when the visitor happens to be signed in.
+    """
+    if not authorization:
+        return None
+    try:
+        return get_current_user(authorization)
+    except HTTPException:
+        return None

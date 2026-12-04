@@ -7,7 +7,7 @@ read or change their own rows."""
 import contextvars
 import random
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
 
 import httpx
@@ -58,6 +58,19 @@ class CartIn(_Model):
 
 class QuantityIn(_Model):
     quantity: int = Field(ge=1, le=999)
+
+
+class PurchaseIn(_Model):
+    """A single Learning Hub purchase: one course or a subscription plan.
+    Only the card brand and last four digits are ever sent or stored."""
+    kind: Literal["course", "subscription"]
+    product: str = Field(min_length=1, max_length=300)
+    slug: str = Field(default="", max_length=300)
+    plan: str = Field(default="", max_length=200)
+    unit_price: float = Field(ge=0, le=100000)
+    currency: Literal["EUR", "USD"] = "EUR"
+    card_brand: str = Field(default="", max_length=20)
+    card_last4: str = Field(default="", pattern=r"^\d{0,4}$")
 
 
 # ---------------------------------------------------------------------------
@@ -302,6 +315,55 @@ def checkout(user: CurrentUser = Depends(get_current_user)) -> dict:
     ]
     _save_state(user.id, data)
     return order
+
+
+@router.post("/purchase")
+def purchase(payload: PurchaseIn, user: CurrentUser = Depends(get_current_user)) -> dict:
+    """Buy one Learning Hub course or subscription (demo: no payment is taken).
+    Creates the order and its confirmation, and records the access it grants,
+    without touching the shopping cart."""
+    ensure_profile(user)
+    total = round(payload.unit_price, 2)
+    number = f"SAP-{random.randint(100000, 999999)}"
+    order = first(run(
+        "create the order",
+        lambda c: c.table("orders").insert(
+            {"user_id": user.id, "order_number": number, "status": "Completed", "total": total}
+        ).execute(),
+    ))
+    symbol = "€" if payload.currency == "EUR" else "$"
+    paid_with = f"{payload.card_brand or 'Card'} ending {payload.card_last4}" if payload.card_last4 else "card"
+    what = "Subscription" if payload.kind == "subscription" else "Course"
+    run(
+        "send the confirmation",
+        lambda c: c.table("inbox_messages").insert({
+            "user_id": user.id,
+            "subject": f"Order confirmation {number}",
+            "sender": "SAP Learning",
+            "body": (
+                f"Thank you for your order.\n\n{what}: {payload.product}"
+                + (f"\nPlan: {payload.plan}" if payload.plan else "")
+                + f"\n\nTotal: {symbol}{total:,.2f}\nPaid with {paid_with}."
+            ),
+        }).execute(),
+    )
+    data = _state(user.id)
+    data.setdefault("orderItems", {})[number] = [
+        {"product": payload.product, "plan": payload.plan or what, "quantity": 1, "unit_price": total}
+    ]
+    access = data.setdefault("learningAccess", {"courses": [], "subscription": None})
+    now = datetime.now(timezone.utc)
+    if payload.kind == "subscription":
+        access["subscription"] = {
+            "plan": payload.plan or payload.product,
+            "since": now.isoformat(),
+            "renews": (now + timedelta(days=365)).isoformat(),
+            "order": number,
+        }
+    elif payload.slug and payload.slug not in access.setdefault("courses", []):
+        access["courses"].append(payload.slug)
+    _save_state(user.id, data)
+    return {**order, "access": access}
 
 
 @router.get("/orders")

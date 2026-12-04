@@ -56,7 +56,26 @@ def _session_out(session) -> AuthSessionOut:
 def _clean_error(exc: Exception) -> str:
     # supabase-py errors carry GoTrue's message (e.g. "Invalid login
     # credentials", "Email not confirmed"); show that, not the class name.
-    return getattr(exc, "message", None) or str(exc)
+    message = getattr(exc, "message", None) or str(exc)
+    if _is_unreachable(exc, message):
+        return UNREACHABLE
+    return message
+
+
+UNREACHABLE = (
+    "The sign-in service can't be reached from this network right now. "
+    "Check your internet connection, or try another network, then try again."
+)
+
+
+def _is_unreachable(exc: Exception, message: str) -> bool:
+    """Network failures reaching Supabase (reset, refused, timeout, TLS)."""
+    if isinstance(exc, (ConnectionError, TimeoutError)):
+        return True
+    name = type(exc).__name__
+    if name in {"ConnectError", "ConnectTimeout", "ReadTimeout", "ReadError", "RemoteProtocolError"}:
+        return True
+    return any(s in message for s in ("10054", "10060", "10061", "forcibly closed", "Connection reset", "SSL", "handshake"))
 
 
 @router.post("/check-email", response_model=EmailCheckOut)
@@ -67,7 +86,8 @@ def check_email(payload: EmailCheckRequest) -> EmailCheckOut:
         # No session involved, so the shared client (and its open connection) is fine.
         result = get_auth_client().rpc("email_registered", {"p_email": email}).execute()
     except Exception as exc:
-        raise ServiceError(f"Could not check e-mail: {_clean_error(exc)}", status_code=502) from exc
+        message = _clean_error(exc)
+        raise ServiceError(message if message == UNREACHABLE else f"Could not check e-mail: {message}", status_code=502) from exc
     return EmailCheckOut(email=email, registered=bool(result.data))
 
 

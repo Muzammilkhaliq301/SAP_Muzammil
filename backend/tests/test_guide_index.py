@@ -139,3 +139,25 @@ def test_load_roundtrip(tmp_path):
     assert idx.page_count == 1
     assert idx.built_at == "2026-01-01"
     assert idx.get("products/erp")["title"] == "ERP"
+
+
+def test_load_merges_training_capture_supplement(tmp_path):
+    import json
+
+    base = tmp_path / "guide-index.json"
+    base.write_text(json.dumps({"version": 1, "pages": [_doc("about", "About SAP")]}))
+    supplement = tmp_path / "guide-index-training.json"
+    training_doc = _doc(
+        "content/sap-learning-class-in-person-virtual",
+        "SAP Learning Class: In-Person and Virtual",
+        body="Scheduled live instructor-led SAP courses in a classroom or virtual setting.",
+        kind="learning",
+        description="Learn about SAP Learning Class, with in-person and virtual training.",
+    )
+    supplement.write_text(json.dumps({"version": 1, "pages": [training_doc]}))
+
+    idx = GuideIndex.load(base)
+
+    assert idx.page_count == 2
+    result = idx.search("SAP Learning Class in-person virtual", limit=1)
+    assert result[0]["path"] == "/content/sap-learning-class-in-person-virtual"

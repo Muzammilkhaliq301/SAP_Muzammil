@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AuthProvider } from "@/components/AuthProvider";
+import AssistantWidget from "@/components/AssistantWidget";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import SiteShell from "@/components/SiteShell";
+import { STYLESHEET_GATE_CSS, STYLESHEET_GATE_SCRIPT } from "@/lib/stylesheet-gate";
 // SAP loads this component CSS in a late JS chunk on the live site.
 import "../../public/captured/styles/2d8b0e7ff5c84878.css";
 import "../../public/captured/styles/live/doc-97005306.css";
 import "./globals.css";
 import "./auth.css";
 import "./account-live.css";
+import "./assistant.css";
 
 export const metadata: Metadata = {
   title: "SAP Software Solutions | Business Applications and Technology",
@@ -34,9 +37,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               'font-family:"72 Brand Variable","72",Arial,Helvetica,sans-serif}' +
               "img{max-width:100%;height:auto}" +
               ".captured-page{background:#fff}" +
-              ".captured-page:empty{min-height:1px}",
+              ".captured-page:empty{min-height:1px}" +
+              STYLESHEET_GATE_CSS,
           }}
         />
+        {/* Before any body HTML is parsed: hide captured blocks until their
+            in-body stylesheets load, so they never paint unstyled. */}
+        <script dangerouslySetInnerHTML={{ __html: STYLESHEET_GATE_SCRIPT }} />
         {/* Preload the main font; @font-face uses font-display: swap. */}
         <link
           rel="preload"
@@ -69,6 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <LocaleProvider>
           <AuthProvider>
             <SiteShell>{children}</SiteShell>
+            <AssistantWidget />
           </AuthProvider>
         </LocaleProvider>
       </body>

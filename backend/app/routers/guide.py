@@ -29,9 +29,9 @@ def guide_status() -> GuideStatus:
         builtAt=idx.built_at,
         version=idx.version,
         apiPrefix=settings.api_prefix,
-        llmConfigured=False,  # Phase 3 reads GUIDE_LLM_*; no key is read here
-        analyzeModel=None,
-        answerModel=None,
+        llmConfigured=bool(settings.gemini_api_key or settings.openai_api_key),
+        analyzeModel=settings.ai_model if settings.gemini_api_key or settings.openai_api_key else None,
+        answerModel=settings.ai_model if settings.gemini_api_key or settings.openai_api_key else None,
         retrieval="bm25f+synonyms",
     )
 
