@@ -39,6 +39,7 @@ yarn-error.log*
 **/__pycache__/
 **/*.py[cod]
 **/.pytest_cache/
+backend/data/assistant-leads.local.jsonl
 
 # vercel
 .vercel

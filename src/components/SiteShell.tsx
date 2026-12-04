@@ -17,9 +17,26 @@ import { useLocale } from "@/components/LocaleProvider";
 import ProfileMenu from "@/components/ProfileMenu";
 import RecentTracker from "@/components/RecentTracker";
 import RegionSwitcher from "@/components/RegionSwitcher";
-import { localizedHref } from "@/data/regions";
+import { localizedHref, regionFromPathname, stripRegionPrefix } from "@/data/regions";
 
 const COUNTRY_BANNER_KEY = "sap-country-banner";
+
+// Captures that include sap.com's own header, footer and main landmark.
+const EXACT_CAPTURED_PAGES = new Set([
+  "/products/spend-management",
+  "/canada/products/spend-management",
+  "/industries/autonomous-adaptive-production",
+  "/industries/autonomous-asset-management",
+  "/industries/autonomous-commodity-management",
+]);
+// Country versions of those pages captured separately, without that header.
+const LOCALIZED_CAPTURES = new Set([
+  "/africa/products/spend-management",
+  "/mena-ar/products/spend-management",
+  "/mena-ar/industries/autonomous-adaptive-production",
+  "/mena-ar/industries/autonomous-asset-management",
+  "/mena-ar/industries/autonomous-commodity-management",
+]);
 import SecondaryNavSticky from "@/components/SecondaryNavSticky";
 import ShadowRootHydrator from "@/components/ShadowRootHydrator";
 import { useAuth } from "@/components/AuthProvider";
@@ -73,12 +90,13 @@ export default function SiteShell({ children }: { children: ReactNode }) {
   // These routes are rendered from their exact sap.com captures, including
   // their own header, footer, and main landmark. The clone shell would
   // duplicate them (and inject the MENA country banner), so it is omitted here.
+  // A country path without its own capture (e.g. /mena/products/spend-management)
+  // shows the global capture, header included, so it is treated the same;
+  // countries with their own capture (no SAP header in it) keep the shell.
+  const regionPath = regionFromPathname(normalizedPath) ? stripRegionPrefix(normalizedPath) : normalizedPath;
   const isExactCapturedPage =
-    normalizedPath === "/products/spend-management" ||
-    normalizedPath === "/canada/products/spend-management" ||
-    normalizedPath === "/industries/autonomous-adaptive-production" ||
-    normalizedPath === "/industries/autonomous-asset-management" ||
-    normalizedPath === "/industries/autonomous-commodity-management";
+    EXACT_CAPTURED_PAGES.has(normalizedPath) ||
+    (EXACT_CAPTURED_PAGES.has(regionPath) && !LOCALIZED_CAPTURES.has(normalizedPath));
   // Full-document support portal captures (support.sap.com / help.sap.com) ship their
   // own header, footer, CSS and fonts; the sap.com shell would duplicate them.
   const isSupportPortal =
@@ -96,6 +114,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     normalizedPath === "/notifications" ||
     normalizedPath === "/sap-for-me" ||
     normalizedPath.startsWith("/sap-for-me/");
+  const isAssistantEmbed = normalizedPath === "/assistant-embed";
   const [query, setQuery] = useState("");
   const [countryBannerVisible, setCountryBannerVisible] = useState(true);
   // "Stay on the local site" / close is remembered, as on sap.com.
@@ -490,7 +509,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  if (isStandaloneApp) return <>{children}</>;
+  if (isStandaloneApp || isAssistantEmbed) return <>{children}</>;
 
   if (isSupportPortal || isInvestorCapture || isCareersCapture) {
     return (

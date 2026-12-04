@@ -108,6 +108,14 @@ function seedChat(panel: HTMLElement) {
 }
 
 export function openJouleChat() {
+  // The real assistant is a React widget. It listens for this cancelable event
+  // and calls preventDefault() when it takes over. Routes where it is hidden
+  // (standalone apps) keep the original static chat as a fallback.
+  if (typeof window !== "undefined") {
+    const event = new CustomEvent("sap:assistant-open", { cancelable: true });
+    const handled = !window.dispatchEvent(event);
+    if (handled) return;
+  }
   const panel = ensureChat();
   seedChat(panel);
   panel.hidden = false;

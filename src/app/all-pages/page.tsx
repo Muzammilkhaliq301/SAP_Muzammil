@@ -86,7 +86,9 @@ export default function AllPagesPage() {
             </div>
             <div className="grid grid-3">
               {items.map(([label, href, description]) => (
-                <Link className="card" key={href} href={href}>
+                // 1,600+ cards: prefetching each one as it scrolls into view
+                // would flood the server, so load a page only when clicked.
+                <Link className="card" key={href} href={href} prefetch={false}>
                   <h3>{label}</h3>
                   <p>{description || href}</p>
                   <span className="btn-link">Open page →</span>

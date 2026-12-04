@@ -321,6 +321,22 @@ export default function CapturedRuntimeEnhancer() {
     const onClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
       if (handleContactOverlayClick(target, event)) return;
+      const headerJoule = target.closest<HTMLElement>("#askJouleProxy");
+      if (headerJoule) {
+        event.preventDefault();
+        openJouleChat();
+        return;
+      }
+
+      // The captured footer renders its Ask Joule item as a role=link span
+      // inside an advisor column (not the #askJouleProxy button above).
+      const footerJoule = target.closest<HTMLElement>(".advisor");
+      if (footerJoule?.textContent?.trim() === "Ask Joule") {
+        event.preventDefault();
+        openJouleChat();
+        return;
+      }
+
       if (!target.closest(".captured-page")) {
         closePopovers();
         closeEventFilterMenus();
@@ -385,13 +401,6 @@ export default function CapturedRuntimeEnhancer() {
       }
       if (!target.closest(".dropdown-nested-nav-tabs-popover, .dropdown-breadcrumbs-popover")) {
         closePopovers();
-      }
-
-      const headerJoule = target.closest<HTMLElement>("#askJouleProxy");
-      if (headerJoule) {
-        event.preventDefault();
-        openJouleChat();
-        return;
       }
 
       const contactAction = target.closest<HTMLElement>("[data-contact-action]");

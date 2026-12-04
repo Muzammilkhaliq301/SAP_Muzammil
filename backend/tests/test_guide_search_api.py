@@ -39,14 +39,17 @@ def synthetic_index(monkeypatch):
     return idx
 
 
-def test_status_shape_without_key(synthetic_index):
+def test_status_shape_reflects_provider_configuration(synthetic_index):
     r = client.get("/api/v1/guide/status")
     assert r.status_code == 200
     body = r.json()
     assert body["enabled"] is True
     assert body["indexLoaded"] is True
     assert body["pageCount"] == 2
-    assert body["llmConfigured"] is False  # no key in Phases 1-2
+    settings = routers.guide.get_settings()
+    configured = bool(settings.gemini_api_key or settings.openai_api_key)
+    assert body["llmConfigured"] is configured
+    assert body["analyzeModel"] == (settings.ai_model if configured else None)
     assert body["apiPrefix"] == "/api/v1"
     assert "bm25" in body["retrieval"]
 

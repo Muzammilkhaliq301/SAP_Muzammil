@@ -16,6 +16,20 @@ const nextConfig: NextConfig = {
   // This is the MENA site: /products shows the captured sap.com/mena products
   // page (sub-nav, portfolio categories) rather than the global US capture.
   // Same redirects as sap.com for these short addresses.
+  // Captured pages link 20-40 stylesheets each. Public files default to
+  // `max-age=0`, so every page view re-asked the server about all of them
+  // before the page could show. Files named by their content hash never
+  // change in place, so the browser may keep them; other files keep the
+  // default and still pick up edits immediately.
+  async headers() {
+    const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+    return [
+      { source: "/captured/styles/:file([0-9a-f]{16}\\.css)", headers: immutable },
+      { source: "/captured/styles/live/:file(.+\\.[0-9a-f]{16,}\\.css)", headers: immutable },
+      { source: "/captured/styles/live/:file(doc-[0-9a-f]{8}\\.css)", headers: immutable },
+      { source: "/captured/training/assets/learning/:file(_next_static_.+)", headers: immutable },
+    ];
+  },
   async redirects() {
     return [
       { source: "/contact", destination: "/registration/contact", permanent: false },
@@ -26,10 +40,21 @@ const nextConfig: NextConfig = {
       { source: "/jobs.sap.com/:path*", destination: "/careers", permanent: false },
       { source: "/news.sap.com/mena", destination: "/news", permanent: false },
       { source: "/news.sap.com/mena/:path*", destination: "/news", permanent: false },
+      // Learning header and About pages also link the bare news center.
+      { source: "/news.sap.com", destination: "/news", permanent: false },
+      { source: "/news.sap.com/:path*", destination: "/news", permanent: false },
+      // Other SAP sub-sites linked from captured pages, sent to their local
+      // equivalents instead of a 404.
+      { source: "/registration/request-demo.rdl", destination: "/registration/request-demo", permanent: false },
+      { source: "/about/legal/cookie-statement", destination: "/about/legal/privacy/cookies", permanent: false },
+      { source: "/events.sap.com/:path*", destination: "/events", permanent: false },
+      { source: "/partneredge.sap.com/:path*", destination: "/partners", permanent: false },
+      { source: "/partnercockpit.store.sap.com/:path*", destination: "/store", permanent: false },
+      { source: "/solutionhub.store.sap.com/:path*", destination: "/store", permanent: false },
     ];
   },
   async rewrites() {
-    return {
+    const routes = {
       beforeFiles: [
 
         // TRAINING-CAPTURE REWRITES (auto-generated)
@@ -3738,9 +3763,41 @@ const nextConfig: NextConfig = {
         { source: "/dam/:path*", destination: "https://www.sap.com/dam/:path*" },
         { source: "/etc.clientlibs/:path*", destination: "https://www.sap.com/etc.clientlibs/:path*" },
         { source: "/content/dam/:path*", destination: "https://www.sap.com/content/dam/:path*" },
+        // Documents (PDFs) the captured pages link to: about 2,000 of them, so
+        // they are served through this server from SAP's document hosts rather
+        // than copied into the repo. The address the visitor sees stays local.
+        { source: "/docs/download/:path*", destination: "https://www.sap.com/docs/download/:path*" },
+        { source: "/dmc/:path*", destination: "https://www.sap.com/dmc/:path*" },
+        { source: "/index.html/content/dam/:path*", destination: "https://www.sap.com/content/dam/:path*" },
+        { source: "/agreements/:path(.*\\.pdf)", destination: "https://assets.cdn.sap.com/agreements/:path" },
+        { source: "/doc/:path(.*\\.pdf)", destination: "https://help.sap.com/doc/:path" },
+        { source: "/a/:path(.*\\.pdf)", destination: "https://d.dam.sap.com/a/:path" },
+        { source: "/help.sap.com/:path(.*\\.pdf)", destination: "https://help.sap.com/:path" },
+        { source: "/d.dam.sap.com/:path(.*\\.pdf)", destination: "https://d.dam.sap.com/:path" },
+        { source: "/support.sap.com/:path(.*\\.pdf)", destination: "https://support.sap.com/:path" },
+        { source: "/assets.cdn.sap.com/:path(.*\\.pdf)", destination: "https://assets.cdn.sap.com/:path" },
+        { source: "/learninghub.sap.com/:path(.*\\.pdf)", destination: "https://learninghub.sap.com/:path" },
+        { source: "/developer.concur.com/:path(.*\\.pdf)", destination: "https://developer.concur.com/:path" },
+        { source: "/caldocs.cfapps.eu01.hana.ondemand.com/:path(.*\\.pdf)", destination: "https://caldocs.cfapps.eu01.hana.ondemand.com/:path" },
+        { source: "/caldocs.hana.ondemand.com/:path(.*\\.pdf)", destination: "https://caldocs.hana.ondemand.com/:path" },
       ],
       fallback: [],
     };
+
+    // Training captures are full static documents and would bypass the React
+    // root layout. Route them through a small HTML handler that adds the same
+    // assistant iframe loader to every captured training page.
+    const beforeFiles = routes.beforeFiles.map((rewrite) => {
+      const destination = rewrite.destination;
+      const match = destination.match(/^\/captured\/training\/pages\/(.+)\.html$/);
+      if (!match) return rewrite;
+      return {
+        ...rewrite,
+        destination: `/assistant-capture/${match[1]}`,
+      };
+    });
+
+    return { ...routes, beforeFiles };
   },
   turbopack: {
     rules: {

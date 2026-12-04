@@ -1911,10 +1911,20 @@ svg { width: 100%; height: 100%; }
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  function showSignedOut() {
+    var next = encodeURIComponent(location.pathname);
+    var link = '<a href="/login?next=' + next + '">sign in</a>';
+    document.querySelectorAll('.ml-empty').forEach(function (el) {
+      if (/loading/i.test(el.textContent || '')) el.innerHTML = 'Please ' + link + ' to view your learning.';
+    });
+    var seat = document.getElementById('mlSeat');
+    if (seat && /loading/i.test(seat.textContent || '')) seat.textContent = 'Sign in to see your progress';
+  }
+
   window.ML = { call: call, esc: esc, readSession: readSession, loginRedirect: loginRedirect };
 
   document.addEventListener('DOMContentLoaded', async function () {
-    if (!readSession()) { return; }
+    if (!readSession()) { showSignedOut(); return; }
     try {
       var profile = await call('/profile');
       var name = profile.first_name || (profile.display_name || '').split(' ')[0] || profile.email.split('@')[0];

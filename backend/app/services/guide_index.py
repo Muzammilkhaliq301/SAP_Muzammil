@@ -296,6 +296,21 @@ class GuideIndex:
         idx.version = int(data.get("version", INDEX_VERSION))
         idx.built_at = data.get("generatedAt") or data.get("builtAt")
         idx.docs = list(data.get("pages", []))
+        # A small companion index covers the separately captured SAP Training
+        # pages under /content/*, which are routed from public assets rather
+        # than content/manifest.json.
+        supplement_path = p.with_name("guide-index-training.json")
+        if supplement_path.exists():
+            try:
+                supplement = json.loads(supplement_path.read_text(encoding="utf-8"))
+                known_paths = {doc.get("path") for doc in idx.docs}
+                idx.docs.extend(
+                    doc
+                    for doc in supplement.get("pages", [])
+                    if doc.get("path") not in known_paths
+                )
+            except (OSError, json.JSONDecodeError):
+                pass
         idx.build()
         idx.loaded = True
         return idx
@@ -315,6 +330,14 @@ class GuideIndex:
     def get(self, key: str) -> dict | None:
         for d in self.docs:
             if d.get("key") == key:
+                return d
+        return None
+
+    def get_by_path(self, path: str) -> dict | None:
+        """Find a page document by its public path (trailing slash tolerant)."""
+        wanted = (path or "").rstrip("/") or "/"
+        for d in self.docs:
+            if (d.get("path", "").rstrip("/") or "/") == wanted:
                 return d
         return None
 
@@ -379,13 +402,21 @@ class GuideIndex:
         q = query.lower()
         qset = set(qterms)
         boosts: list[tuple[str, float]] = []
+        normalized_query = re.sub(r"[^a-z0-9]+", " ", q).strip()
+        if (
+            "sap learning class" in normalized_query
+            or "learning class" in normalized_query
+            or ("in person" in normalized_query and "virtual" in normalized_query and "class" in normalized_query)
+        ):
+            boosts.append(("/content/sap-learning-class-in-person-virtual", HINT_BOOST))
         for aliases, path in PRODUCT_HINTS:
             hit = any(
                 (alias in qset) or (alias in q)
                 for alias in aliases
             )
             if hit:
-                boosts.append((path, HINT_BOOST))
+                if path not in {item[0] for item in boosts}:
+                    boosts.append((path, HINT_BOOST))
         return boosts
 
     def _section(self, doc: dict, qterms: list[str]) -> tuple[str | None, str | None]:

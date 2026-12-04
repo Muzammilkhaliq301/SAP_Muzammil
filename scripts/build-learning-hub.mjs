@@ -55,7 +55,7 @@ const outJson = path.join(root, "public/captured/training/assets/learning/hub-co
 fs.writeFileSync(outJson, JSON.stringify(courses));
 console.log("courses", courses.length);
 
-const tag = '<script src="/captured/training/assets/learning/hub.js?v=8" defer></script>';
+const tag = '<script src="/captured/training/assets/learning/hub.js?v=10" defer></script>';
 const coursePage = `${head.replace(/<title>[^<]*<\/title>/, "<title>Course | SAP Learning</title>")}
 <main id="hub-course" class="hub-course"><p style="padding:48px;font-family:72,Arial,sans-serif">Loading course…</p></main>
 ${foot.includes("</body>") ? foot.replace("</body>", `${tag}</body>`) : foot + tag}
@@ -76,6 +76,8 @@ let injected = 0;
 const targets = [
   path.join(pagesDir, "learning/courses.html"),
   path.join(pagesDir, "learning/learninghub-subscriptions.html"),
+  path.join(pagesDir, "learning/videos.html"),
+  path.join(pagesDir, "learning/my-learning.html"),
 ];
 const certDir = path.join(pagesDir, "learning/certifications");
 for (const name of fs.readdirSync(certDir)) {

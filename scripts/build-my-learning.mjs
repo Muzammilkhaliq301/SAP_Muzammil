@@ -150,7 +150,7 @@ const SHARED_JS = `
       localStorage.setItem('sap-lh-sub-reset', '1');
     }
   } catch (e) {}
-  var API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'http://127.0.0.1:8001/api/v1' : '/api/v1';
+  var API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'http://127.0.0.1:8000/api/v1' : '/api/v1';
   function readSession() {
     try { return JSON.parse(localStorage.getItem('sap-clone-session') || sessionStorage.getItem('sap-clone-session') || 'null'); } catch (e) { return null; }
   }
@@ -162,7 +162,7 @@ const SHARED_JS = `
     } catch (e) {}
   }
   function loginRedirect() {
-    location.href = '/login?next=' + encodeURIComponent(location.pathname);
+    /* local clone: no /login bounce on missing session */
   }
   async function refresh(s) {
     try {
@@ -176,7 +176,7 @@ const SHARED_JS = `
   async function call(path, opts) {
     opts = opts || {};
     var s = readSession();
-    if (!s) { loginRedirect(); throw new Error('no session'); }
+    if (!s) { return null; }
     if (s.expires_at && s.expires_at * 1000 - Date.now() < 60000) {
       s = await refresh(s);
       if (!s) { loginRedirect(); throw new Error('expired'); }
@@ -200,10 +200,25 @@ const SHARED_JS = `
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
+  function showSignedOut() {
+    var next = encodeURIComponent(location.pathname);
+    var link = '<a href="/login?next=' + next + '">sign in</a>';
+    document.querySelectorAll('.ml-empty').forEach(function (el) {
+      if (/loading/i.test(el.textContent || '')) el.innerHTML = 'Please ' + link + ' to view your learning.';
+    });
+    var seat = document.getElementById('mlSeat');
+    if (seat && /loading/i.test(seat.textContent || '')) seat.textContent = 'Sign in to see your progress';
+  }
+
   window.ML = { call: call, esc: esc, readSession: readSession, loginRedirect: loginRedirect };
 
   document.addEventListener('DOMContentLoaded', async function () {
-    if (!readSession()) { loginRedirect(); return; }
+    if (!readSession()) {
+      var initPublic = window.ML_PAGE_INIT;
+      if (__ML_PUBLIC__ && typeof initPublic === 'function') initPublic();
+      else showSignedOut();
+      return;
+    }
     try {
       var profile = await call('/profile');
       var name = profile.first_name || (profile.display_name || '').split(' ')[0] || profile.email.split('@')[0];
@@ -478,6 +493,13 @@ window.ML_PAGE_INIT = function () {
 };
 </script>`;
 
+const PUBLIC_PAGES = new Set([
+  'subscription',
+  'practice-systems',
+  'live-sessions',
+  'instructor-led-training',
+]);
+
 function page({ title, active, content, js }) {
   const headWithTitle = HEAD.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
   return `${headWithTitle}<main class="ml-main">
@@ -489,7 +511,7 @@ ${content}
 </div>
 </main>${FOOT}
 ${CSS}
-${SHARED_JS}
+${SHARED_JS.replace('__ML_PUBLIC__', PUBLIC_PAGES.has(active) ? 'true' : 'false')}
 ${js || ''}`;
 }
 

@@ -10,7 +10,8 @@
     "import:pages": "node scripts/import-pages.mjs",
     "split:pages": "node scripts/split-pages.mjs",
     "renormalize:pages": "node scripts/renormalize-pages.mjs",
-    "guide:index": "node scripts/build-guide-index.mjs",
+    "guide:index": "node scripts/build-guide-index.mjs && node scripts/build-training-guide-index.mjs",
+    "guide:index:training": "node scripts/build-training-guide-index.mjs",
     "guide:check": "node scripts/check-guide-index.mjs"
   },
   "dependencies": {
