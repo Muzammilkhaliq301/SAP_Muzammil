@@ -51,6 +51,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             __html: "try{document.documentElement.dataset.theme='light';}catch(e){}",
           }}
         />
+        {/* color-scheme + avoid flash; match the inlined critical CSS. */}
+        <meta name="color-scheme" content="light" />
+        {/* Warm up third-party origins used by captured assets (DNS+TLS, not render-blocking). */}
+        <link rel="preconnect" href="https://www.sap.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.sap.com" />
+        <link rel="preconnect" href="https://cdn.udex.services.sap.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://cdn.udex.services.sap.com" />
+        <link rel="preconnect" href="https://support.sap.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://support.sap.com" />
+        <link rel="preconnect" href="https://help.sap.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://help.sap.com" />
+        <link rel="preconnect" href="https://community.sap.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://community.sap.com" />
       </head>
       <body className="appear">
         <LocaleProvider>

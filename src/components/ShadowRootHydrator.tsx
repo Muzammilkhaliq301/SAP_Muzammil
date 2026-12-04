@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
 // Captured SAP pages serialize web-component shadow DOM as declarative
 // <template shadowrootmode="open"> elements. The browser's HTML parser turns
@@ -12,7 +12,7 @@ import { useEffect } from "react";
 export default function ShadowRootHydrator() {
   const pathname = usePathname();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     // Templates for nested components sit inside their parent's shadow root,
     // so recurse into each root once it's attached.
     const attach = (scope: ParentNode) => {
@@ -60,3 +60,4 @@ export default function ShadowRootHydrator() {
 
   return null;
 }
+

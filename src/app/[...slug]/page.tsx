@@ -85,9 +85,16 @@ export default async function SitePageRoute({ params }: Props) {
       if (key !== region.href.slice(1)) redirect(region.href);
       notFound();
     }
+
     // Everything stays on localhost: an SAP page that isn't part of the local
     // clone (sap.com, community, training, news, jobs, ...) shows the local
     // "not part of this clone" page instead of sending the visitor to SAP.
+    // SAP Community pages are cloned locally; never bounce community clicks
+    // off to sap.com / community.sap.com / pages.community.sap.com. Uncloned
+    // community pages 404 here instead of redirecting away.
+    if (key === "community" || key.startsWith("community/") || key.startsWith("t5/")) {
+      notFound();
+    }
     notFound();
   }
   // Country home pages (/mena-ar, /germany, ...) share the global home's
@@ -101,3 +108,4 @@ export default async function SitePageRoute({ params }: Props) {
   }
   return <PageContent page={page} slug={key} />;
 }
+
